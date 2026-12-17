@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khales · خالص — Egypt Resale Escrow &amp; Clearing Ecosystem (v1 Prototype)</title>
+  <title>khales. — Egypt Real Estate Resale Escrow &amp; Clearing Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap');
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; }
-    .font-ar { font-family: 'Cairo', sans-serif; }
+    html[dir="rtl"] body { font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif; }
     .step-pulse { animation: pulse-ring 2s infinite; }
     @keyframes pulse-ring {
       0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
@@ -19,27 +19,30 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- Top Institutional Header -->
+  <!-- Top Header -->
   <header class="bg-[#0F2347] text-white border-b border-white/10 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5 min-w-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
         <div class="min-w-0">
           <div class="flex items-center gap-2.5">
-            <span class="text-2xl sm:text-[26px] font-extrabold tracking-[-0.04em] leading-none text-white select-none">khales<span class="text-emerald-400">.</span></span>
-            <span class="hidden md:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/10 text-emerald-200 border border-emerald-400/25">v1 Prototype</span>
+            <span id="brandMark" class="text-2xl sm:text-[26px] font-extrabold tracking-[-0.04em] leading-none text-white select-none">khales<span class="text-emerald-400">.</span></span>
+            <span id="protoBadge" class="hidden md:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/10 text-emerald-200 border border-emerald-400/25">v1 Prototype</span>
           </div>
-          <p class="text-[11px] text-slate-300 truncate mt-1">Egypt's Real Estate Resale Escrow, Commission Protection &amp; Auto-Tax Clearing Rail</p>
+          <p id="headerSub" class="text-[11px] text-slate-300 truncate mt-1"></p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
+        <button onclick="toggleLang()" id="langBtn" class="px-3 py-1.5 rounded-lg bg-white/12 hover:bg-white/20 text-white text-xs font-bold border border-white/20 cursor-pointer transition-colors">
+          العربية
+        </button>
         <button onclick="resetDemo()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Reset</span>
+          <span id="resetLabel" class="hidden sm:inline"></span>
         </button>
         <button onclick="runAutoDemo()" id="autoBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm">
           <i data-lucide="play" class="w-3.5 h-3.5"></i>
-          <span>Run Full Demo</span>
+          <span id="autoLabel"></span>
         </button>
       </div>
     </div>
@@ -49,317 +52,300 @@
   <div class="bg-white border-b border-slate-200 sticky top-16 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3 overflow-x-auto">
       <div class="flex items-center gap-1.5">
-        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">View as:</span>
+        <span id="viewAsLabel" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0"></span>
         <div id="roleTabs" class="flex items-center gap-1.5"></div>
       </div>
       <a href="#simulator" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 whitespace-nowrap shrink-0">
-        <span>Jump to Live Simulator</span>
+        <span id="jumpLabel"></span>
         <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
       </a>
     </div>
   </div>
 
-  <!-- Plain-Language Platform Introduction (Beginner-Friendly) -->
-  <section class="bg-gradient-to-b from-[#0F2347] via-[#132C58] to-[#0F2347] text-white border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            Egypt's Safe Real Estate Resale Platform
-          </div>
-          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            Buy or sell a resale property in Egypt — <span class="text-emerald-400">with zero risk for anyone.</span>
-          </h1>
-          <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-            In Egypt today, property resales happen with cash, post-dated cheques, and informal paperwork — leaving buyers worried about ownership, sellers worried about payment, brokers worried about losing their commission, and the state missing its 2.5% tax.
-            <strong class="text-white">khales.</strong> fixes all of that in one simple, bank-protected digital process.
-          </p>
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#simulator" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-colors shadow-md">
-              <i data-lucide="play-circle" class="w-4 h-4"></i>
-              <span>Try the Interactive Demo Below</span>
-            </a>
-            <span class="text-xs text-slate-300">No banking or legal knowledge needed — takes 30 seconds to try.</span>
-          </div>
-        </div>
+  <!-- Beginner-Friendly Platform Introduction -->
+  <section id="introSection" class="bg-gradient-to-b from-[#0F2347] via-[#132C58] to-[#0F2347] text-white border-b border-slate-200"></section>
 
-        <!-- Simple 4-Step Visual Explainer -->
-        <div class="lg:col-span-5 bg-white/8 backdrop-blur rounded-2xl border border-white/15 p-5 space-y-3.5">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">How khales. works in 4 simple steps</div>
-          <div class="space-y-3 text-xs">
-            <div class="flex items-start gap-3">
-              <div class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0">1</div>
-              <div>
-                <div class="font-bold text-white">Verify the unit first</div>
-                <div class="text-slate-300">The developer confirms the seller truly owns the unit with no hidden issues.</div>
-              </div>
-            </div>
-            <div class="flex items-start gap-3">
-              <div class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0">2</div>
-              <div>
-                <div class="font-bold text-white">Lock the money safely in a bank</div>
-                <div class="text-slate-300">The buyer pays into a licensed Egyptian bank escrow account — nobody can touch it until the transfer is done.</div>
-              </div>
-            </div>
-            <div class="flex items-start gap-3">
-              <div class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0">3</div>
-              <div>
-                <div class="font-bold text-white">Complete the official transfer &amp; tax</div>
-                <div class="text-slate-300">The developer transfers the contract (Tanazul) and the bank automatically pays the 2.5% tax to the Tax Authority.</div>
-              </div>
-            </div>
-            <div class="flex items-start gap-3">
-              <div class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0">4</div>
-              <div>
-                <div class="font-bold text-white">Everyone gets paid at the exact same moment</div>
-                <div class="text-slate-300">The seller gets their cash, the broker gets their commission, the state gets its tax, and the buyer gets the unit.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- How Every Person Is Protected -->
-      <div>
-        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-3">Who does khales. protect?</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-          <div class="rounded-xl bg-white/8 border border-white/12 p-3.5">
-            <div class="flex items-center gap-2 font-bold text-white mb-1">
-              <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-400"></i>
-              <span>The Buyer</span>
-            </div>
-            <p class="text-slate-300 leading-relaxed">Your money stays safe in the bank until the unit is officially transferred to your name.</p>
-          </div>
-          <div class="rounded-xl bg-white/8 border border-white/12 p-3.5">
-            <div class="flex items-center gap-2 font-bold text-white mb-1">
-              <i data-lucide="wallet" class="w-4 h-4 text-emerald-400"></i>
-              <span>The Seller</span>
-            </div>
-            <p class="text-slate-300 leading-relaxed">Guaranteed bank transfer with zero bounced cheques, plus an official tax clearance certificate.</p>
-          </div>
-          <div class="rounded-xl bg-white/8 border border-white/12 p-3.5">
-            <div class="flex items-center gap-2 font-bold text-white mb-1">
-              <i data-lucide="briefcase" class="w-4 h-4 text-emerald-400"></i>
-              <span>The Broker</span>
-            </div>
-            <p class="text-slate-300 leading-relaxed">We never compete with brokers — your commission is locked in escrow and paid automatically.</p>
-          </div>
-          <div class="rounded-xl bg-white/8 border border-white/12 p-3.5">
-            <div class="flex items-center gap-2 font-bold text-white mb-1">
-              <i data-lucide="building-2" class="w-4 h-4 text-emerald-400"></i>
-              <span>The Developer</span>
-            </div>
-            <p class="text-slate-300 leading-relaxed">Clean, verified ownership records and automatic collection of official transfer fees.</p>
-          </div>
-          <div class="rounded-xl bg-white/8 border border-white/12 p-3.5">
-            <div class="flex items-center gap-2 font-bold text-white mb-1">
-              <i data-lucide="landmark" class="w-4 h-4 text-emerald-400"></i>
-              <span>The State &amp; Banks</span>
-            </div>
-            <p class="text-slate-300 leading-relaxed">100% automatic collection of the 2.5% disposal tax on real prices and full bank traceability.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Plain-English Fee Note -->
-      <div class="rounded-xl bg-emerald-500/12 border border-emerald-400/25 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 text-emerald-100">
-          <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-          <span><strong class="text-white">Simple, tiny clearing fee:</strong> Just <strong>0.25% total</strong> (0.125% buyer + 0.125% seller, capped on luxury homes) — khales. is a neutral clearing rail, never a broker.</span>
-        </div>
-        <span class="text-[11px] text-emerald-300 font-semibold whitespace-nowrap">Escrow held by CBE-licensed banks</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Main Content -->
+  <!-- Interactive Simulator -->
   <main id="simulator" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 scroll-mt-28">
-    <!-- Interactive Simulator Heading -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-      <div>
-        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Interactive Live Walkthrough</span>
-        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">See a Real Resale Happen Step by Step</h2>
-        <p class="text-xs text-slate-500 mt-1">Change the resale price or commission split below, then click each blue action button — or press <strong>Run Full Demo</strong> at the top — to watch the money move safely.</p>
-      </div>
-    </div>
+    <div id="simHeader"></div>
+
     <!-- Deal Summary & Live Escrow KPIs -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <!-- Property Card -->
       <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
-              <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
-              Veranda Sahl Hasheesh · Unit GA01-001
-            </span>
-            <span id="permitBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500">
-              Unverified
-            </span>
+            <span id="unitPill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200"></span>
+            <span id="permitBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500"></span>
           </div>
-          <h3 class="text-lg font-extrabold text-slate-900">2-Bedroom Garden Residence — Resale</h3>
-          <p class="text-xs text-slate-500 mt-1">Court G · Building GA01 · Ground Floor · 125 m² BUA + 56 m² Garden · Selena Development</p>
+          <h3 id="unitTitle" class="text-lg font-extrabold text-slate-900"></h3>
+          <p id="unitMeta" class="text-xs text-slate-500 mt-1"></p>
 
           <div class="grid grid-cols-2 gap-3 mt-4">
             <label class="block">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Resale Price (EGP)</span>
+              <span id="priceLabel" class="text-[10px] font-bold uppercase tracking-wider text-slate-400"></span>
               <input id="priceInput" type="number" step="100000" value="12500000" onchange="updateDealParams()"
                 class="mt-1 w-full h-9 px-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:border-blue-600" />
             </label>
             <label class="block">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Commission Split (Buyer + Seller)</span>
+              <span id="commLabel" class="text-[10px] font-bold uppercase tracking-wider text-slate-400"></span>
               <select id="commSelect" onchange="updateDealParams()"
                 class="mt-1 w-full h-9 px-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 bg-white focus:outline-none focus:border-blue-600 cursor-pointer">
-                <option value="2.5">2.5% + 2.5% (5.0% total)</option>
-                <option value="2.0">2.0% + 2.0% (4.0% total)</option>
-                <option value="1.5">1.5% + 1.5% (3.0% total)</option>
+                <option value="2.5" id="opt25"></option>
+                <option value="2.0" id="opt20"></option>
+                <option value="1.5" id="opt15"></option>
               </select>
             </label>
           </div>
         </div>
 
-        <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-          <div class="text-slate-500">Escrow Bank: <strong class="text-slate-800">CIB / Banque Misr (CBE-Regulated)</strong></div>
-          <div class="font-mono text-[11px] text-slate-500">IBAN: EG89-0010-KHL-0481</div>
+        <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs gap-2 flex-wrap">
+          <div id="bankNote" class="text-slate-500"></div>
+          <div class="font-mono text-[11px] text-slate-500" dir="ltr">IBAN: EG89-0010-KHL-0481</div>
         </div>
       </div>
 
-      <!-- Live Escrow Vault & Split Cards -->
-      <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-[#0F2347] text-white rounded-2xl p-4 flex flex-col justify-between shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-200">Escrow Vault</span>
-            <i data-lucide="vault" class="w-4 h-4 text-emerald-400"></i>
-          </div>
-          <div class="my-2">
-            <div id="kpiVault" class="text-lg sm:text-xl font-extrabold tracking-tight">EGP 0</div>
-            <div id="kpiVaultSub" class="text-[11px] text-slate-300 mt-0.5">Awaiting deposits</div>
-          </div>
-          <div id="kpiVaultStatus" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 w-fit text-blue-100">Pending</div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Broker (5%)</span>
-            <i data-lucide="briefcase" class="w-4 h-4 text-indigo-600"></i>
-          </div>
-          <div class="my-2">
-            <div id="kpiBroker" class="text-lg sm:text-xl font-extrabold text-slate-900">EGP 625,000</div>
-            <div id="kpiBrokerSub" class="text-[11px] text-slate-500 mt-0.5">2.5% Buyer + 2.5% Seller</div>
-          </div>
-          <div id="kpiBrokerStatus" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600 w-fit">Not Locked</div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">ETA Tax (2.5%)</span>
-            <i data-lucide="landmark" class="w-4 h-4 text-amber-600"></i>
-          </div>
-          <div class="my-2">
-            <div id="kpiTax" class="text-lg sm:text-xl font-extrabold text-slate-900">EGP 312,500</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">Auto-withheld · Law 91/2005</div>
-          </div>
-          <div id="kpiTaxStatus" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600 w-fit">Pending</div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Seller Net</span>
-            <i data-lucide="wallet" class="w-4 h-4 text-emerald-600"></i>
-          </div>
-          <div class="my-2">
-            <div id="kpiSeller" class="text-lg sm:text-xl font-extrabold text-slate-900">EGP 11,875,000</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">After 2.5% comm &amp; 2.5% tax</div>
-          </div>
-          <div id="kpiSellerStatus" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600 w-fit">Awaiting Close</div>
-        </div>
-      </div>
+      <div id="kpiGrid" class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
     </section>
 
-    <!-- Main Interactive Workflow + Live Ledger -->
+    <!-- 7-Step Workflow + Right Column -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- 7-Step Escrow State Machine -->
       <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-2xs p-5">
         <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
           <div>
-            <h2 class="text-sm font-extrabold text-slate-900">End-to-End Resale Clearing Workflow</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Click the active stakeholder action at each stage to move funds and approvals through the rail.</p>
+            <h2 id="wfTitle" class="text-sm font-extrabold text-slate-900"></h2>
+            <p id="wfSub" class="text-xs text-slate-500 mt-0.5"></p>
           </div>
-          <span id="progressBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 shrink-0">0 / 7 Done</span>
+          <span id="progressBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 shrink-0"></span>
         </div>
-
         <div id="stepsList" class="mt-4 space-y-3"></div>
       </div>
 
-      <!-- Right Column: Audit Trail + Digital Certificates -->
       <div class="lg:col-span-5 space-y-5">
-        <!-- Digital Clearance Certificates -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5">
-          <h3 class="text-sm font-extrabold text-slate-900 mb-3 flex items-center gap-2">
-            <i data-lucide="file-check-2" class="w-4 h-4 text-blue-600"></i>
-            Issued Digital Certificates &amp; Permits
-          </h3>
+          <h3 id="certsHeading" class="text-sm font-extrabold text-slate-900 mb-3 flex items-center gap-2"></h3>
           <div id="certsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
 
-        <!-- Immutable Audit Ledger -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-              <i data-lucide="scroll-text" class="w-4 h-4 text-emerald-600"></i>
-              Live Multi-Party Clearing Ledger
-            </h3>
-            <span class="text-[10px] font-mono text-slate-400">CBE · ETA · MoJ Read-Only Feed</span>
+          <div class="flex items-center justify-between mb-3 gap-2">
+            <h3 id="ledgerHeading" class="text-sm font-extrabold text-slate-900 flex items-center gap-2"></h3>
+            <span id="ledgerBadge" class="text-[10px] font-mono text-slate-400"></span>
           </div>
           <div id="auditLog" class="space-y-2 max-h-[340px] overflow-y-auto pr-1 text-xs"></div>
         </div>
       </div>
     </section>
 
-    <!-- Best-Practice DNA Strip -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-5">
-      <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Global Best Practices Combined in This Rail</h3>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-          <div class="font-bold text-slate-900">Dubai (DLD / Madhmoun)</div>
-          <p class="text-slate-500 mt-1">Verified QR listing permit, developer e-NOC, and instant digital ownership transfer.</p>
-        </div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-          <div class="font-bold text-slate-900">Saudi Arabia (REGA / ZATCA)</div>
-          <p class="text-slate-500 mt-1">Registered GOEIC brokerage contract with locked fee and tax clearance tied to transfer.</p>
-        </div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-          <div class="font-bold text-slate-900">France (Notaire)</div>
-          <p class="text-slate-500 mt-1">2.5% real estate disposal tax withheld automatically from seller proceeds and remitted to ETA.</p>
-        </div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-          <div class="font-bold text-slate-900">US + Norway (Closing Escrow)</div>
-          <p class="text-slate-500 mt-1">Neutral bank escrow holds funds and releases seller net, 5% broker fee, and tax atomically.</p>
-        </div>
-      </div>
-    </section>
+    <!-- Global Best Practices Strip -->
+    <section id="dnaSection" class="bg-white rounded-2xl border border-slate-200 p-5"></section>
   </main>
 
   <script>
-    const ROLES = [
-      { id: 'all', label: 'All Parties (Control Tower)', icon: 'layout-grid' },
-      { id: 'seller', label: 'Seller', icon: 'user' },
-      { id: 'buyer', label: 'Buyer', icon: 'shopping-bag' },
-      { id: 'broker', label: 'GOEIC Broker', icon: 'briefcase' },
-      { id: 'developer', label: 'Developer', icon: 'building-2' },
-      { id: 'bank', label: 'Escrow Bank', icon: 'landmark' },
-      { id: 'eta', label: 'ETA (Tax)', icon: 'receipt' },
-      { id: 'registry', label: 'Registry', icon: 'stamp' },
-    ];
-
-    const BRANDS = {
-      'tanazul': { en: 'Tanazul', ar: 'تنازل' },
-      'maqassa': { en: 'Maqassa Aqar', ar: 'مقاصة عقار' },
-      'taswiya': { en: 'Taswiya', ar: 'تسوية' },
-      'mulkx': { en: 'MulkX', ar: 'ملك إكس' },
+    const I18N = {
+      en: {
+        dir: 'ltr',
+        langToggle: 'العربية',
+        brandHtml: 'khales<span class="text-emerald-400">.</span>',
+        protoBadge: 'v1 Prototype',
+        headerSub: "Egypt's Real Estate Resale Escrow, Commission Protection & Auto-Tax Clearing Rail",
+        reset: 'Reset',
+        runDemo: 'Run Full Demo',
+        viewAs: 'View as:',
+        jumpSim: 'Jump to Live Simulator',
+        heroPill: "Egypt's Safe Real Estate Resale Platform",
+        heroH1: 'Buy or sell a resale property in Egypt — <span class="text-emerald-400">with zero risk for anyone.</span>',
+        heroBody: 'In Egypt today, property resales happen with cash, post-dated cheques, and informal paperwork — leaving buyers worried about ownership, sellers worried about payment, brokers worried about losing their commission, and the state missing its 2.5% tax. <strong class="text-white">khales.</strong> fixes all of that in one simple, bank-protected digital process.',
+        heroCta: 'Try the Interactive Demo Below',
+        heroNote: 'No banking or legal knowledge needed — takes 30 seconds to try.',
+        howTitle: 'How khales. works in 4 simple steps',
+        howSteps: [
+          ['Verify the unit first', 'The developer confirms the seller truly owns the unit with no hidden issues.'],
+          ['Lock the money safely in a bank', 'The buyer pays into a licensed Egyptian bank escrow account — nobody can touch it until the transfer is done.'],
+          ['Complete the official transfer & tax', 'The developer transfers the contract (Tanazul) and the bank automatically pays the 2.5% tax to the Tax Authority.'],
+          ['Everyone gets paid at the exact same moment', 'The seller gets their cash, the broker gets their commission, the state gets its tax, and the buyer gets the unit.'],
+        ],
+        whoTitle: 'Who does khales. protect?',
+        whoCards: [
+          ['shopping-bag', 'The Buyer', 'Your money stays safe in the bank until the unit is officially transferred to your name.'],
+          ['wallet', 'The Seller', 'Guaranteed bank transfer with zero bounced cheques, plus an official tax clearance certificate.'],
+          ['briefcase', 'The Broker', 'We never compete with brokers — your commission is locked in escrow and paid automatically.'],
+          ['building-2', 'The Developer', 'Clean, verified ownership records and automatic collection of official transfer fees.'],
+          ['landmark', 'The State & Banks', '100% automatic collection of the 2.5% disposal tax on real prices and full bank traceability.'],
+        ],
+        feeBanner: '<strong class="text-white">Simple, tiny clearing fee:</strong> Just <strong>0.25% total</strong> (0.125% buyer + 0.125% seller, capped on luxury homes) — khales. is a neutral clearing rail, never a broker.',
+        feeRight: 'Escrow held by licensed Egyptian banks',
+        simTag: 'Interactive Live Walkthrough',
+        simH2: 'See a Real Resale Happen Step by Step',
+        simSub: 'Change the resale price or commission split below, then click each blue action button — or press <strong>Run Full Demo</strong> at the top — to watch the money move safely.',
+        unitPill: 'Veranda Sahl Hasheesh · Unit GA01-001',
+        unitTitle: '2-Bedroom Garden Residence — Resale',
+        unitMeta: 'Court G · Building GA01 · Ground Floor · 125 m² BUA + 56 m² Garden · Selena Development',
+        priceLabel: 'Resale Price (EGP)',
+        commLabel: 'Broker Commission (Buyer + Seller)',
+        opt25: '2.5% + 2.5% (5.0% total)',
+        opt20: '2.0% + 2.0% (4.0% total)',
+        opt15: '1.5% + 1.5% (3.0% total)',
+        bankNote: 'Escrow Bank: <strong class="text-slate-800">CIB / Banque Misr (Central Bank Licensed)</strong>',
+        unverified: 'Unverified',
+        verifiedPermit: 'QR Permit #KHL-0481',
+        roles: [
+          { id: 'all', label: 'All Parties', icon: 'layout-grid' },
+          { id: 'seller', label: 'Seller', icon: 'user' },
+          { id: 'buyer', label: 'Buyer', icon: 'shopping-bag' },
+          { id: 'broker', label: 'Verified Broker', icon: 'briefcase' },
+          { id: 'developer', label: 'Developer', icon: 'building-2' },
+          { id: 'bank', label: 'Escrow Bank', icon: 'landmark' },
+          { id: 'eta', label: 'Tax Authority', icon: 'receipt' },
+          { id: 'registry', label: 'Registry', icon: 'stamp' },
+        ],
+        kpi: {
+          vault: 'Escrow Vault',
+          vaultAwait: 'Awaiting deposits',
+          vaultLocked: 'Buyer price + commission locked',
+          vaultTaxed: 'Tax paid; ready to release funds',
+          vaultDone: 'All parties paid simultaneously',
+          stPending: 'Pending',
+          stLocked: 'Funds Locked',
+          stTaxCleared: 'Tax Cleared',
+          stSettled: 'Settled · EGP 0',
+          broker: 'Broker Fee',
+          brokerNotLocked: 'Not Locked',
+          brokerHalf: '50% Locked',
+          brokerFull: '100% Locked',
+          brokerPaid: 'Paid to Broker',
+          tax: 'Disposal Tax (2.5%)',
+          taxSub: 'Auto-withheld to Tax Authority',
+          taxPending: 'Auto-Withhold Pending',
+          taxPaid: 'Paid + QR Issued',
+          seller: 'Seller Net',
+          sellerSub: 'After commission & 2.5% tax',
+          sellerProtected: 'Protected in Bank',
+          sellerPaid: 'Transferred to Seller',
+        },
+        wfTitle: 'End-to-End Resale Clearing Workflow',
+        wfSub: 'Click the active blue button at each step to move funds and approvals forward.',
+        doneCount: (n) => `${n} / 7 Done`,
+        completed: 'Completed',
+        certsHeading: 'Issued Digital Certificates & Permits',
+        issued: 'Issued',
+        pending: 'Pending',
+        certs: ['Verified Listing QR', 'Licensed Broker Mandate', 'Transfer & Registry', 'Tax Clearance QR'],
+        ledgerHeading: 'Live Clearing Ledger',
+        ledgerBadge: 'Bank · Tax · Registry Feed',
+        emptyLog: 'No actions yet. Click <strong>Verify Unit &amp; Issue QR Permit</strong> or press <strong>Run Full Demo</strong>.',
+        stepTag: (n, a) => `STEP ${n} · ${a}`,
+        dnaTitle: 'Global Best Practices Combined in khales.',
+        dna: [
+          ['Dubai (Land Dept)', 'Verified QR listing permit, developer digital NOC, and instant ownership transfer.'],
+          ['Saudi Arabia', 'Registered licensed broker contract with locked fee and tax clearance tied to transfer.'],
+          ['France (Notary)', '2.5% real estate disposal tax withheld automatically from seller proceeds and paid to the state.'],
+          ['US & Norway', 'Neutral bank escrow holds funds and releases seller net, broker fee, and tax all at once.'],
+        ],
+      },
+      ar: {
+        dir: 'rtl',
+        langToggle: 'EN',
+        brandHtml: 'خالص<span class="text-emerald-400">.</span>',
+        protoBadge: 'نسخة تجريبية أولى',
+        headerSub: 'منصة ضمان وتسوية إعادة بيع العقارات في مصر — حماية العمولة وسداد الضريبة تلقائياً',
+        reset: 'إعادة ضبط',
+        runDemo: 'تشغيل العرض الكامل',
+        viewAs: 'عرض بصفتك:',
+        jumpSim: 'انتقل للمحاكي التفاعلي',
+        heroPill: 'منصة مصر الآمنة لإعادة بيع العقارات (الريسيل)',
+        heroH1: 'بيع أو اشتري عقار ريسيل في مصر — <span class="text-emerald-400">بأمان كامل وبدون أي مخاطرة.</span>',
+        heroBody: 'النهاردة إعادة بيع العقارات في مصر بتتم بالكاش والشيكات والتوكيلات، وده بيخلي المشتري قلقان على الملكية، والبائع قلقان على فلوسه، والوسيط معرض لضياع عمولته، والدولة بتفقد ضريبة التصرفات 2.5%. <strong class="text-white">خالص.</strong> بتحل كل ده في خطوة رقمية واحدة مضمونة عن طريق البنك.',
+        heroCta: 'جرّب المحاكي التفاعلي بالأسفل',
+        heroNote: 'مش محتاج أي خبرة بنكية أو قانونية — التجربة بتاخد 30 ثانية.',
+        howTitle: 'إزاي «خالص.» بتشتغل في 4 خطوات بسيطة',
+        howSteps: [
+          ['التحقق من الوحدة أولاً', 'المطور العقاري بيأكد إن البائع هو المالك الفعلي للوحدة ومفيش عليها أي مشاكل أو متأخرات.'],
+          ['تأمين الفلوس في حساب ضمان بالبنك', 'المشتري بيودع الفلوس في حساب ضمان ببنك مصري مرخّص — محدش يقدر يسحبها قبل إتمام التنازل.'],
+          ['إتمام التنازل الرسمي وسداد الضريبة', 'المطور بيتمم التنازل الرسمي للمشتري، والبنك بيسدد ضريبة التصرفات 2.5% لمصلحة الضرائب تلقائياً.'],
+          ['الكل بياخد حقه في نفس اللحظة', 'البائع يستلم فلوسه، الوسيط يستلم عمولته، الدولة تستلم ضريبتها، والمشتري يستلم وحدته.'],
+        ],
+        whoTitle: '«خالص.» بتحمي مين؟',
+        whoCards: [
+          ['shopping-bag', 'المشتري', 'فلوسك محفوظة في البنك ومش بتخرج إلا بعد ما الوحدة تتنقل باسمك رسمياً.'],
+          ['wallet', 'البائع', 'تحويل بنكي مضمون بدون شيكات مرتدة، مع شهادة مخالصة ضريبية رسمية فورية.'],
+          ['briefcase', 'الوسيط العقاري', 'إحنا مش بننافس الوسطاء — عمولتك بتتحجز في حساب الضمان وتتحولك تلقائياً عند الإتمام.'],
+          ['building-2', 'المطور العقاري', 'سجلات ملكية نظيفة وموثّقة وتحصيل فوري لرسوم التنازل الرسمية بدون ورق.'],
+          ['landmark', 'الدولة والبنوك', 'تحصيل 100% من ضريبة التصرفات 2.5% على السعر الحقيقي وشفافية بنكية كاملة.'],
+        ],
+        feeBanner: '<strong class="text-white">رسوم تسوية رمزية جداً:</strong> فقط <strong>0.25% إجمالي</strong> (0.125% على المشتري + 0.125% على البائع، بحد أقصى للوحدات الفاخرة) — «خالص.» منصة تسوية محايدة ومش وسيط.',
+        feeRight: 'حساب الضمان لدى بنوك مصرية مرخصة',
+        simTag: 'تجربة تفاعلية حية',
+        simH2: 'شوف صفقة ريسيل حقيقية بتتم خطوة بخطوة',
+        simSub: 'غيّر سعر البيع أو نسبة العمولة بالأسفل، واضغط على الزر الأزرق في كل خطوة — أو اضغط <strong>تشغيل العرض الكامل</strong> فوق — عشان تشوف حركة الفلوس بأمان.',
+        unitPill: 'فيراندا سهل حشيش · وحدة GA01-001',
+        unitTitle: 'شقة غرفتين نوم بحديقة — إعادة بيع (ريسيل)',
+        unitMeta: 'كورت G · مبنى GA01 · الدور الأرضي · 125 م² + حديقة 56 م² · سيلينا للتطوير العقاري',
+        priceLabel: 'سعر إعادة البيع (جنيه مصري)',
+        commLabel: 'عمولة الوسيط (المشتري + البائع)',
+        opt25: '2.5% + 2.5% (الإجمالي 5.0%)',
+        opt20: '2.0% + 2.0% (الإجمالي 4.0%)',
+        opt15: '1.5% + 1.5% (الإجمالي 3.0%)',
+        bankNote: 'بنك الضمان: <strong class="text-slate-800">بنك مصر / CIB (تحت رقابة البنك المركزي)</strong>',
+        unverified: 'غير موثّقة بعد',
+        verifiedPermit: 'تصريح QR رقم KHL-0481',
+        roles: [
+          { id: 'all', label: 'كل الأطراف', icon: 'layout-grid' },
+          { id: 'seller', label: 'البائع', icon: 'user' },
+          { id: 'buyer', label: 'المشتري', icon: 'shopping-bag' },
+          { id: 'broker', label: 'وسيط معتمد', icon: 'briefcase' },
+          { id: 'developer', label: 'المطور', icon: 'building-2' },
+          { id: 'bank', label: 'بنك الضمان', icon: 'landmark' },
+          { id: 'eta', label: 'مصلحة الضرائب', icon: 'receipt' },
+          { id: 'registry', label: 'الشهر العقاري', icon: 'stamp' },
+        ],
+        kpi: {
+          vault: 'حساب الضمان',
+          vaultAwait: 'في انتظار الإيداع',
+          vaultLocked: 'سعر الوحدة والعمولة محجوزة بالبنك',
+          vaultTaxed: 'تم سداد الضريبة وجاهز للتسوية',
+          vaultDone: 'تمت التسوية لجميع الأطراف',
+          stPending: 'قيد الانتظار',
+          stLocked: 'الأموال محجوزة',
+          stTaxCleared: 'تم سداد الضريبة',
+          stSettled: 'خالص · 0 ج.م',
+          broker: 'عمولة الوسيط',
+          brokerNotLocked: 'غير محجوزة',
+          brokerHalf: 'محجوز 50%',
+          brokerFull: 'محجوزة 100%',
+          brokerPaid: 'تم التحويل للوسيط',
+          tax: 'ضريبة التصرفات (2.5%)',
+          taxSub: 'خصم وتوريد تلقائي لمصلحة الضرائب',
+          taxPending: 'في انتظار التوريد التلقائي',
+          taxPaid: 'مسددة + شهادة QR',
+          seller: 'صافي البائع',
+          sellerSub: 'بعد العمولة وضريبة 2.5%',
+          sellerProtected: 'مضمون بالبنك',
+          sellerPaid: 'تم التحويل للبائع',
+        },
+        wfTitle: 'خطوات تسوية صفقة إعادة البيع من البداية للنهاية',
+        wfSub: 'اضغط على الزر الأزرق النشط في كل مرحلة لتحريك الموافقات والأموال تلقائياً.',
+        doneCount: (n) => `${n} / 7 مكتمل`,
+        completed: 'مكتمل',
+        certsHeading: 'الشهادات والتصاريح الرقمية الصادرة',
+        issued: 'صادرة',
+        pending: 'قيد الانتظار',
+        certs: ['تصريح عرض الوحدة QR', 'تفويض الوسيط المعتمد', 'التنازل والشهر العقاري', 'مخالصة الضرائب QR'],
+        ledgerHeading: 'سجل التسوية الفوري',
+        ledgerBadge: 'رقابة البنك والضرائب والشهر العقاري',
+        emptyLog: 'لا توجد حركات بعد. اضغط <strong>توثيق الوحدة وإصدار تصريح QR</strong> أو <strong>تشغيل العرض الكامل</strong>.',
+        stepTag: (n, a) => `الخطوة ${n} · ${a}`,
+        dnaTitle: 'أفضل الممارسات العالمية المدمجة في «خالص.»',
+        dna: [
+          ['دبي (دائرة الأراضي)', 'تصريح عرض موثق برمز QR وموافقة إلكترونية من المطور ونقل ملكية فوري.'],
+          ['السعودية', 'توثيق عقد الوسيط العقاري المعتمد وربط سداد الضريبة بإتمام نقل الملكية.'],
+          ['فرنسا (الموثق العام)', 'استقطاع ضريبة التصرفات 2.5% تلقائياً من ثمن البيع وتوريدها للدولة.'],
+          ['أمريكا والنرويج', 'حساب ضمان بنكي محايد يصرف صافي البائع وعمولة الوسيط والضريبة في نفس اللحظة.'],
+        ],
+      },
     };
 
     let state = {
+      lang: 'en',
       step: 0,
       role: 'all',
       price: 12500000,
@@ -368,99 +354,142 @@
       runningAuto: false,
     };
 
-    const fmt = (n) => 'EGP ' + Math.round(n).toLocaleString('en-US');
+    const fmt = (n) => (state.lang === 'ar' ? Math.round(n).toLocaleString('en-US') + ' ج.م' : 'EGP ' + Math.round(n).toLocaleString('en-US'));
     const now = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
+    function toggleLang() {
+      state.lang = state.lang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = I18N[state.lang].dir;
+      render();
+    }
+
     function getSteps() {
-      const p = state.price;
-      const c = p * (state.commPct / 100);
-      const t = p * 0.025;
-      const net = p - c - t;
+      const p = state.price, c = p * (state.commPct / 100), t = p * 0.025, net = p - c - t;
+      if (state.lang === 'ar') {
+        return [
+          {
+            id: 1, role: 'developer', actor: 'البائع + المطور (سيلينا)',
+            title: 'توثيق ملكية الوحدة وإصدار تصريح عرض QR',
+            desc: 'البائع يقدم بطاقته وعقد الوحدة. المطور يؤكد خلوها من المتأخرات ويصدر تصريح عرض موثّق #KHL-2026-0481.',
+            action: 'توثيق الوحدة وإصدار تصريح QR',
+            log: () => 'قام المطور بتوثيق ملكية الوحدة GA01-001 وإصدار تصريح العرض #KHL-2026-0481.'
+          },
+          {
+            id: 2, role: 'broker', actor: 'وسيط معتمد',
+            title: 'تسجيل عقد الوساطة الرقمي وحفظ العمولة',
+            desc: `تثبيت عمولة الوسيط (${state.commPct}% مشتري + ${state.commPct}% بائع = ${fmt(c * 2)}) بعقد رقمي ملزم يحمي الوسيط من الالتفاف.`,
+            action: 'تسجيل عقد الوساطة',
+            log: () => `تم تسجيل عقد الوساطة المعتمد (عمولة ${state.commPct}% + ${state.commPct}% = ${fmt(c * 2)}).`
+          },
+          {
+            id: 3, role: 'buyer', actor: 'المشتري ← بنك الضمان',
+            title: `إيداع المشتري لثمن الوحدة + عمولة ${state.commPct}%`,
+            desc: `يقوم المشتري بتحويل ${fmt(p)} (سعر الوحدة) + ${fmt(c)} (عمولة المشتري) بإجمالي ${fmt(p + c)} داخل حساب الضمان البنكي.`,
+            action: `إيداع ${fmt(p + c)} في الضمان`,
+            log: () => `أودع المشتري ${fmt(p)} (ثمن الوحدة) + ${fmt(c)} (عمولة) في حساب الضمان البنكي.`
+          },
+          {
+            id: 4, role: 'seller', actor: 'البائع ← بنك الضمان',
+            title: `حجز عمولة البائع (${state.commPct}%) في حساب الضمان`,
+            desc: `يعتمد البائع حجز ${fmt(c)} (${state.commPct}%) كعمولة مضمونة للوسيط (تُخصم تلقائياً من ثمن البيع عند الإتمام).`,
+            action: `تأكيد حجز عمولة البائع`,
+            log: () => `تم حجز عمولة البائع (${fmt(c)}) — إجمالي عمولة الوسيط (${fmt(c * 2)}) مضمونة 100%.`
+          },
+          {
+            id: 5, role: 'registry', actor: 'المطور + الشهر العقاري',
+            title: 'إتمام التنازل الرسمي وتسجيل نقل الملكية',
+            desc: 'يُتمم المطور إجراءات التنازل الرسمي للمشتري، ويُسجل الطلب إلكترونياً بالشهر العقاري وفقاً للقانون 9 لسنة 2022.',
+            action: 'اعتماد التنازل والتسجيل',
+            log: () => 'أتمّ المطور التنازل الرسمي للمشتري وتم قيد الطلب بالشهر العقاري رقم #SA-2026-88310.'
+          },
+          {
+            id: 6, role: 'eta', actor: 'بنك الضمان ← مصلحة الضرائب',
+            title: 'استقطاع وتوريد ضريبة التصرفات 2.5% تلقائياً',
+            desc: `يقوم البنك تلقائياً بخصم ${fmt(t)} (ضريبة التصرفات العقارية 2.5%) وتوريدها لمصلحة الضرائب وإصدار شهادة مخالصة فورية QR.`,
+            action: `توريد ${fmt(t)} للضرائب`,
+            log: () => `تم توريد ضريبة التصرفات (${fmt(t)}) تلقائياً لمصلحة الضرائب وصدرت المخالصة #ETA-QR-99214.`
+          },
+          {
+            id: 7, role: 'bank', actor: 'بنك الضمان (التسوية النهائية)',
+            title: 'صرف جميع المستحقات في لحظة واحدة وتسليم الملكية',
+            desc: `تحويل ${fmt(net)} للبائع، و${fmt(c * 2)} للوسيط المعتمد، وتسليم ملف الملكية والتنازل الرقمي للمشتري.`,
+            action: 'تنفيذ التسوية الفورية (خالص)',
+            log: () => `تمت التسوية: البائع استلم ${fmt(net)} · الوسيط استلم ${fmt(c * 2)} · الضرائب استلمت ${fmt(t)} · المشتري استلم الوحدة.`
+          },
+        ];
+      }
       return [
         {
           id: 1, role: 'developer', actor: 'Seller + Developer (Selena)',
           title: 'Verify Ownership & Issue Listing QR Permit',
           desc: 'Seller submits National ID & contract. Developer confirms zero arrears and issues Verified Listing Permit #KHL-2026-0481.',
           action: 'Verify Unit & Issue QR Permit',
-          log: () => `Developer verified Unit GA01-001 ownership & issued Verified Listing Permit #KHL-2026-0481.`
+          log: () => 'Developer verified Unit GA01-001 ownership & issued Verified Listing Permit #KHL-2026-0481.'
         },
         {
-          id: 2, role: 'broker', actor: 'GOEIC-Registered Broker',
-          title: 'Register Digital Brokerage Contract',
-          desc: `Locks ${state.commPct}% buyer + ${state.commPct}% seller commission (${fmt(c * 2)} total) in a legally binding digital brokerage mandate.`,
+          id: 2, role: 'broker', actor: 'Verified Broker',
+          title: 'Register Digital Brokerage Mandate',
+          desc: `Locks ${state.commPct}% buyer + ${state.commPct}% seller commission (${fmt(c * 2)} total) in a binding digital mandate.`,
           action: 'Register Brokerage Mandate',
-          log: () => `GOEIC Broker #EG-44912 registered digital mandate (${state.commPct}% + ${state.commPct}% = ${fmt(c * 2)}).`
+          log: () => `Verified Broker #EG-44912 registered digital mandate (${state.commPct}% + ${state.commPct}% = ${fmt(c * 2)}).`
         },
         {
-          id: 3, role: 'buyer', actor: 'Buyer → Bank Escrow',
+          id: 3, role: 'buyer', actor: 'Buyer → Escrow Bank',
           title: `Buyer Deposits Price + ${state.commPct}% Commission`,
-          desc: `Buyer wires ${fmt(p)} purchase price + ${fmt(c)} buyer commission (${fmt(p + c)} total) into CBE-supervised escrow sub-account.`,
+          desc: `Buyer wires ${fmt(p)} purchase price + ${fmt(c)} buyer commission (${fmt(p + c)} total) into the licensed bank escrow sub-account.`,
           action: `Lock ${fmt(p + c)} in Escrow`,
           log: () => `Buyer wired ${fmt(p)} (price) + ${fmt(c)} (${state.commPct}% commission) into Escrow IBAN EG89-0010-KHL-0481.`
         },
         {
-          id: 4, role: 'seller', actor: 'Seller → Bank Escrow',
+          id: 4, role: 'seller', actor: 'Seller → Escrow Bank',
           title: `Seller Locks ${state.commPct}% Commission Guarantee`,
           desc: `Seller authorizes ${fmt(c)} commission hold (${state.commPct}%) in escrow (earmarked from proceeds or deposited upfront).`,
           action: `Lock Seller ${state.commPct}% Commission`,
           log: () => `Seller locked ${fmt(c)} (${state.commPct}% commission) in escrow — total ${fmt(c * 2)} broker fee now protected.`
         },
         {
-          id: 5, role: 'registry', actor: 'Developer + Real Estate Registry',
+          id: 5, role: 'registry', actor: 'Developer + Registry',
           title: 'Execute Official Transfer (Tanazul) & Registry Filing',
-          desc: 'Developer completes official contract transfer (Tanazul) to Buyer; Shahr Aqari logs Law 9/2022 transfer filing.',
-          action: 'Approve Tanazul & File Transfer',
-          log: () => `Developer executed official Tanazul to Buyer; Shahr Aqari logged transfer Ref #SA-2026-88310.`
+          desc: 'Developer completes official contract transfer (Tanazul) to Buyer; Registry logs the Law 9/2022 transfer filing.',
+          action: 'Approve Transfer & File',
+          log: () => 'Developer executed official Tanazul to Buyer; Registry logged transfer Ref #SA-2026-88310.'
         },
         {
-          id: 6, role: 'eta', actor: 'Escrow Bank → ETA (Egyptian Tax Authority)',
+          id: 6, role: 'eta', actor: 'Escrow Bank → Tax Authority',
           title: 'Auto-Withhold 2.5% Disposal Tax & Issue QR Clearance',
-          desc: `Bank automatically withholds ${fmt(t)} (2.5% Law 91/2005 tax) from seller proceeds, remits to ETA, and receives instant QR clearance.`,
-          action: `Remit ${fmt(t)} to ETA`,
-          log: () => `Escrow Bank auto-remitted ${fmt(t)} (2.5% disposal tax) to ETA. Instant QR Tax Clearance #ETA-QR-99214 issued.`
+          desc: `Bank automatically withholds ${fmt(t)} (2.5% disposal tax) from seller proceeds, remits it to the Tax Authority, and receives instant QR clearance.`,
+          action: `Remit ${fmt(t)} to Tax Authority`,
+          log: () => `Escrow Bank auto-remitted ${fmt(t)} (2.5% disposal tax) to the Tax Authority. Instant QR Clearance #ETA-QR-99214 issued.`
         },
         {
           id: 7, role: 'bank', actor: 'Escrow Bank (Atomic Settlement)',
           title: 'Release All Funds Simultaneously & Deliver Digital Title',
-          desc: `Releases ${fmt(net)} to Seller, ${fmt(c * 2)} to Broker, and delivers Buyer's verified digital transfer & title pack.`,
+          desc: `Releases ${fmt(net)} to Seller, ${fmt(c * 2)} to Verified Broker, and delivers Buyer's verified digital transfer & title pack.`,
           action: 'Execute Atomic Settlement',
-          log: () => `SETTLED: Seller received ${fmt(net)} · Broker received ${fmt(c * 2)} · ETA received ${fmt(t)} · Buyer holds Digital Title.`
+          log: () => `SETTLED: Seller received ${fmt(net)} · Broker received ${fmt(c * 2)} · Tax Authority received ${fmt(t)} · Buyer holds Digital Title.`
         },
       ];
     }
 
-    function setBrand(val) {
-      document.getElementById('brandTitle').textContent = BRANDS[val].en;
-      document.getElementById('brandAr').textContent = BRANDS[val].ar;
-    }
-
     function updateDealParams() {
-      const p = parseFloat(document.getElementById('priceInput').value) || 12500000;
-      const c = parseFloat(document.getElementById('commSelect').value) || 2.5;
-      state.price = Math.max(500000, p);
-      state.commPct = c;
+      state.price = Math.max(500000, parseFloat(document.getElementById('priceInput').value) || 12500000);
+      state.commPct = parseFloat(document.getElementById('commSelect').value) || 2.5;
       render();
     }
 
-    function setRole(roleId) {
-      state.role = roleId;
-      render();
-    }
+    function setRole(roleId) { state.role = roleId; render(); }
 
     function completeStep(stepNum) {
       if (stepNum !== state.step + 1) return;
-      const steps = getSteps();
-      const s = steps[stepNum - 1];
+      const s = getSteps()[stepNum - 1];
       state.step = stepNum;
       state.logs.unshift({ time: now(), actor: s.actor, text: s.log(), step: stepNum });
       render();
     }
 
     function resetDemo() {
-      state.step = 0;
-      state.logs = [];
-      state.runningAuto = false;
-      render();
+      state.step = 0; state.logs = []; state.runningAuto = false; render();
     }
 
     async function runAutoDemo() {
@@ -476,13 +505,21 @@
     }
 
     function render() {
-      const p = state.price;
-      const c = p * (state.commPct / 100);
-      const t = p * 0.025;
-      const net = p - c - t;
+      const T = I18N[state.lang];
+      const p = state.price, c = p * (state.commPct / 100), t = p * 0.025, net = p - c - t;
+
+      // Header
+      document.getElementById('brandMark').innerHTML = T.brandHtml;
+      document.getElementById('protoBadge').textContent = T.protoBadge;
+      document.getElementById('headerSub').textContent = T.headerSub;
+      document.getElementById('langBtn').textContent = T.langToggle;
+      document.getElementById('resetLabel').textContent = T.reset;
+      document.getElementById('autoLabel').textContent = T.runDemo;
+      document.getElementById('viewAsLabel').textContent = T.viewAs;
+      document.getElementById('jumpLabel').textContent = T.jumpSim;
 
       // Role tabs
-      document.getElementById('roleTabs').innerHTML = ROLES.map((r) => `
+      document.getElementById('roleTabs').innerHTML = T.roles.map((r) => `
         <button onclick="setRole('${r.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors border ${
           state.role === r.id
             ? 'bg-[#0F2347] text-white border-[#0F2347]'
@@ -493,60 +530,152 @@
         </button>
       `).join('');
 
-      // Permit badge
+      // Intro section
+      document.getElementById('introSection').innerHTML = `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                ${T.heroPill}
+              </div>
+              <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">${T.heroH1}</h1>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">${T.heroBody}</p>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a href="#simulator" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-colors shadow-md">
+                  <i data-lucide="play-circle" class="w-4 h-4"></i>
+                  <span>${T.heroCta}</span>
+                </a>
+                <span class="text-xs text-slate-300">${T.heroNote}</span>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-white/8 backdrop-blur rounded-2xl border border-white/15 p-5 space-y-3.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">${T.howTitle}</div>
+              <div class="space-y-3 text-xs">
+                ${T.howSteps.map(([h, d], i) => `
+                  <div class="flex items-start gap-3">
+                    <div class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0">${i + 1}</div>
+                    <div>
+                      <div class="font-bold text-white">${h}</div>
+                      <div class="text-slate-300 mt-0.5">${d}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-3">${T.whoTitle}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+              ${T.whoCards.map(([ic, title, desc]) => `
+                <div class="rounded-xl bg-white/8 border border-white/12 p-3.5">
+                  <div class="flex items-center gap-2 font-bold text-white mb-1">
+                    <i data-lucide="${ic}" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                    <span>${title}</span>
+                  </div>
+                  <p class="text-slate-300 leading-relaxed">${desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="rounded-xl bg-emerald-500/12 border border-emerald-400/25 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 text-emerald-100">
+              <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span>${T.feeBanner}</span>
+            </div>
+            <span class="text-[11px] text-emerald-300 font-semibold whitespace-nowrap">${T.feeRight}</span>
+          </div>
+        </div>`;
+
+      // Simulator heading & unit card
+      document.getElementById('simHeader').innerHTML = `
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">${T.simTag}</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">${T.simH2}</h2>
+          <p class="text-xs text-slate-500 mt-1">${T.simSub}</p>
+        </div>`;
+      document.getElementById('unitPill').innerHTML = `<i data-lucide="building-2" class="w-3.5 h-3.5"></i> ${T.unitPill}`;
+      document.getElementById('unitTitle').textContent = T.unitTitle;
+      document.getElementById('unitMeta').textContent = T.unitMeta;
+      document.getElementById('priceLabel').textContent = T.priceLabel;
+      document.getElementById('commLabel').textContent = T.commLabel;
+      document.getElementById('opt25').textContent = T.opt25;
+      document.getElementById('opt20').textContent = T.opt20;
+      document.getElementById('opt15').textContent = T.opt15;
+      document.getElementById('bankNote').innerHTML = T.bankNote;
+
       const pb = document.getElementById('permitBadge');
-      if (state.step >= 1) {
-        pb.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
-        pb.textContent = 'QR Permit #KHL-0481';
-      } else {
-        pb.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500';
-        pb.textContent = 'Unverified';
-      }
+      pb.className = state.step >= 1
+        ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200'
+        : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500';
+      pb.textContent = state.step >= 1 ? T.verifiedPermit : T.unverified;
 
       // KPIs
-      let vaultBal = 0, vaultSub = 'Awaiting deposits', vaultStatus = 'Pending';
-      if (state.step >= 3 && state.step < 6) {
-        vaultBal = p + c;
-        vaultSub = 'Buyer price + commission locked';
-        vaultStatus = 'Funds Locked';
-      } else if (state.step === 6) {
-        vaultBal = p + c - t;
-        vaultSub = 'ETA 2.5% remitted; ready to settle';
-        vaultStatus = 'Tax Cleared';
-      } else if (state.step >= 7) {
-        vaultBal = 0;
-        vaultSub = 'All parties settled atomically';
-        vaultStatus = 'Settled · EGP 0';
-      }
-      document.getElementById('kpiVault').textContent = fmt(vaultBal);
-      document.getElementById('kpiVaultSub').textContent = vaultSub;
-      document.getElementById('kpiVaultStatus').textContent = vaultStatus;
+      let vaultBal = 0, vaultSub = T.kpi.vaultAwait, vaultStatus = T.kpi.stPending;
+      if (state.step >= 3 && state.step < 6) { vaultBal = p + c; vaultSub = T.kpi.vaultLocked; vaultStatus = T.kpi.stLocked; }
+      else if (state.step === 6) { vaultBal = p + c - t; vaultSub = T.kpi.vaultTaxed; vaultStatus = T.kpi.stTaxCleared; }
+      else if (state.step >= 7) { vaultBal = 0; vaultSub = T.kpi.vaultDone; vaultStatus = T.kpi.stSettled; }
 
-      document.getElementById('kpiBroker').textContent = fmt(c * 2);
-      document.getElementById('kpiBrokerSub').textContent = `${state.commPct}% Buyer + ${state.commPct}% Seller`;
-      const bs = document.getElementById('kpiBrokerStatus');
-      if (state.step >= 7) { bs.textContent = 'Paid to Broker'; bs.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 w-fit'; }
-      else if (state.step >= 4) { bs.textContent = '100% Locked'; bs.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 w-fit'; }
-      else if (state.step >= 3) { bs.textContent = '50% Locked'; bs.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-700 w-fit'; }
-      else { bs.textContent = 'Not Locked'; bs.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-600 w-fit'; }
+      const bSt = state.step >= 7 ? [T.kpi.brokerPaid, 'bg-emerald-100 text-emerald-700']
+        : state.step >= 4 ? [T.kpi.brokerFull, 'bg-indigo-100 text-indigo-700']
+        : state.step >= 3 ? [T.kpi.brokerHalf, 'bg-amber-100 text-amber-700']
+        : [T.kpi.brokerNotLocked, 'bg-slate-100 text-slate-600'];
+      const tSt = state.step >= 6 ? [T.kpi.taxPaid, 'bg-emerald-100 text-emerald-700'] : [T.kpi.taxPending, 'bg-slate-100 text-slate-600'];
+      const sSt = state.step >= 7 ? [T.kpi.sellerPaid, 'bg-emerald-100 text-emerald-700'] : [T.kpi.sellerProtected, 'bg-slate-100 text-slate-600'];
 
-      document.getElementById('kpiTax').textContent = fmt(t);
-      const ts = document.getElementById('kpiTaxStatus');
-      if (state.step >= 6) { ts.textContent = 'Remitted + QR Issued'; ts.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 w-fit'; }
-      else { ts.textContent = 'Auto-Withhold Pending'; ts.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-600 w-fit'; }
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="bg-[#0F2347] text-white rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-200">${T.kpi.vault}</span>
+            <i data-lucide="vault" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <div class="my-2">
+            <div class="text-lg sm:text-xl font-extrabold tracking-tight">${fmt(vaultBal)}</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">${vaultSub}</div>
+          </div>
+          <div class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-white/10 w-fit text-blue-100">${vaultStatus}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${T.kpi.broker} (${state.commPct * 2}%)</span>
+            <i data-lucide="briefcase" class="w-4 h-4 text-indigo-600"></i>
+          </div>
+          <div class="my-2">
+            <div class="text-lg sm:text-xl font-extrabold text-slate-900">${fmt(c * 2)}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${state.commPct}% + ${state.commPct}%</div>
+          </div>
+          <div class="text-[10px] font-bold uppercase px-2 py-0.5 rounded w-fit ${bSt[1]}">${bSt[0]}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${T.kpi.tax}</span>
+            <i data-lucide="landmark" class="w-4 h-4 text-amber-600"></i>
+          </div>
+          <div class="my-2">
+            <div class="text-lg sm:text-xl font-extrabold text-slate-900">${fmt(t)}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${T.kpi.taxSub}</div>
+          </div>
+          <div class="text-[10px] font-bold uppercase px-2 py-0.5 rounded w-fit ${tSt[1]}">${tSt[0]}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${T.kpi.seller}</span>
+            <i data-lucide="wallet" class="w-4 h-4 text-emerald-600"></i>
+          </div>
+          <div class="my-2">
+            <div class="text-lg sm:text-xl font-extrabold text-slate-900">${fmt(net)}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${T.kpi.sellerSub}</div>
+          </div>
+          <div class="text-[10px] font-bold uppercase px-2 py-0.5 rounded w-fit ${sSt[1]}">${sSt[0]}</div>
+        </div>`;
 
-      document.getElementById('kpiSeller').textContent = fmt(net);
-      const ss = document.getElementById('kpiSellerStatus');
-      if (state.step >= 7) { ss.textContent = 'Transferred to Seller'; ss.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 w-fit'; }
-      else { ss.textContent = 'Protected in Escrow'; ss.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-600 w-fit'; }
+      // Workflow
+      document.getElementById('wfTitle').textContent = T.wfTitle;
+      document.getElementById('wfSub').textContent = T.wfSub;
+      document.getElementById('progressBadge').textContent = T.doneCount(state.step);
 
-      document.getElementById('progressBadge').textContent = `${state.step} / 7 Done`;
-
-      // Steps
-      const steps = getSteps();
-      document.getElementById('stepsList').innerHTML = steps.map((s) => {
-        const done = state.step >= s.id;
-        const active = state.step + 1 === s.id;
+      document.getElementById('stepsList').innerHTML = getSteps().map((s) => {
+        const done = state.step >= s.id, active = state.step + 1 === s.id;
         const roleMatch = state.role === 'all' || state.role === s.role;
         return `
           <div class="rounded-xl border p-3.5 transition-all ${
@@ -554,66 +683,65 @@
             active ? 'bg-blue-50/50 border-blue-300 shadow-xs' :
             'bg-slate-50/60 border-slate-200/80 opacity-75'
           } ${!roleMatch ? 'opacity-40' : ''}">
-            <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start justify-between gap-3 flex-wrap sm:flex-nowrap">
               <div class="flex items-start gap-3 min-w-0">
                 <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${
-                  done ? 'bg-emerald-600 text-white' :
-                  active ? 'bg-blue-600 text-white step-pulse' :
-                  'bg-slate-200 text-slate-600'
-                }">
-                  ${done ? '✓' : s.id}
-                </div>
+                  done ? 'bg-emerald-600 text-white' : active ? 'bg-blue-600 text-white step-pulse' : 'bg-slate-200 text-slate-600'
+                }">${done ? '✓' : s.id}</div>
                 <div class="min-w-0">
                   <div class="text-[10px] font-bold uppercase tracking-wider ${done ? 'text-emerald-700' : active ? 'text-blue-700' : 'text-slate-400'}">${s.actor}</div>
                   <div class="text-sm font-bold text-slate-900">${s.title}</div>
                   <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${s.desc}</p>
                 </div>
               </div>
-              ${active ? `
-                <button onclick="completeStep(${s.id})" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold whitespace-nowrap cursor-pointer shadow-xs shrink-0 transition-colors">
-                  ${s.action}
-                </button>
-              ` : done ? `
-                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-[11px] font-bold shrink-0">Completed</span>
-              ` : ''}
+              ${active ? `<button onclick="completeStep(${s.id})" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold whitespace-nowrap cursor-pointer shadow-xs shrink-0 transition-colors">${s.action}</button>`
+                : done ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-[11px] font-bold shrink-0">${T.completed}</span>` : ''}
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
 
       // Certificates
-      const certs = [
-        { label: 'Verified Listing QR', ref: 'KHL-2026-0481', ready: state.step >= 1, icon: 'qr-code' },
-        { label: 'GOEIC Mandate', ref: 'BRK-EG-44912', ready: state.step >= 2, icon: 'file-signature' },
-        { label: 'Tanazul & Registry', ref: 'SA-2026-88310', ready: state.step >= 5, icon: 'stamp' },
-        { label: 'ETA Tax Clearance', ref: 'ETA-QR-99214', ready: state.step >= 6, icon: 'shield-check' },
+      document.getElementById('certsHeading').innerHTML = `<i data-lucide="file-check-2" class="w-4 h-4 text-blue-600"></i> ${T.certsHeading}`;
+      const certMeta = [
+        { ref: 'KHL-2026-0481', ready: state.step >= 1, icon: 'qr-code' },
+        { ref: 'BRK-EG-44912', ready: state.step >= 2, icon: 'file-signature' },
+        { ref: 'SA-2026-88310', ready: state.step >= 5, icon: 'stamp' },
+        { ref: 'ETA-QR-99214', ready: state.step >= 6, icon: 'shield-check' },
       ];
-      document.getElementById('certsGrid').innerHTML = certs.map((c) => `
-        <div class="p-3 rounded-xl border ${c.ready ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+      document.getElementById('certsGrid').innerHTML = certMeta.map((cm, i) => `
+        <div class="p-3 rounded-xl border ${cm.ready ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
           <div class="flex items-center justify-between">
-            <i data-lucide="${c.icon}" class="w-4 h-4 ${c.ready ? 'text-emerald-600' : 'text-slate-400'}"></i>
-            <span class="text-[10px] font-bold uppercase ${c.ready ? 'text-emerald-700' : 'text-slate-400'}">${c.ready ? 'Issued' : 'Pending'}</span>
+            <i data-lucide="${cm.icon}" class="w-4 h-4 ${cm.ready ? 'text-emerald-600' : 'text-slate-400'}"></i>
+            <span class="text-[10px] font-bold uppercase ${cm.ready ? 'text-emerald-700' : 'text-slate-400'}">${cm.ready ? T.issued : T.pending}</span>
           </div>
-          <div class="text-xs font-bold text-slate-900 mt-2">${c.label}</div>
-          <div class="text-[11px] font-mono text-slate-500 mt-0.5">${c.ready ? c.ref : '—'}</div>
-        </div>
-      `).join('');
+          <div class="text-xs font-bold text-slate-900 mt-2">${T.certs[i]}</div>
+          <div class="text-[11px] font-mono text-slate-500 mt-0.5" dir="ltr">${cm.ready ? cm.ref : '—'}</div>
+        </div>`).join('');
 
       // Audit log
-      const logEl = document.getElementById('auditLog');
-      if (state.logs.length === 0) {
-        logEl.innerHTML = `<div class="text-slate-400 text-center py-6">No transactions yet. Click <strong>Verify Unit &amp; Issue QR Permit</strong> or <strong>Run Full Demo</strong>.</div>`;
-      } else {
-        logEl.innerHTML = state.logs.map((l) => `
+      document.getElementById('ledgerHeading').innerHTML = `<i data-lucide="scroll-text" class="w-4 h-4 text-emerald-600"></i> ${T.ledgerHeading}`;
+      document.getElementById('ledgerBadge').textContent = T.ledgerBadge;
+      document.getElementById('auditLog').innerHTML = state.logs.length === 0
+        ? `<div class="text-slate-400 text-center py-6">${T.emptyLog}</div>`
+        : state.logs.map((l) => `
           <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
             <div class="flex items-center justify-between text-[10px] font-bold text-slate-400">
-              <span class="text-blue-700">STEP ${l.step} · ${l.actor}</span>
-              <span class="font-mono">${l.time}</span>
+              <span class="text-blue-700">${T.stepTag(l.step, l.actor)}</span>
+              <span class="font-mono" dir="ltr">${l.time}</span>
             </div>
             <div class="text-slate-700 mt-1 leading-snug">${l.text}</div>
-          </div>
-        `).join('');
-      }
+          </div>`).join('');
+
+      // Global best practices
+      document.getElementById('dnaSection').innerHTML = `
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">${T.dnaTitle}</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          ${T.dna.map(([title, desc]) => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-slate-900">${title}</div>
+              <p class="text-slate-500 mt-1 leading-relaxed">${desc}</p>
+            </div>`).join('')}
+        </div>`;
 
       lucide.createIcons();
     }
