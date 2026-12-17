@@ -47,14 +47,142 @@
 
   <!-- Stakeholder Role Bar -->
   <div class="bg-white border-b border-slate-200 sticky top-16 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-1.5 overflow-x-auto">
-      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">Perspective:</span>
-      <div id="roleTabs" class="flex items-center gap-1.5"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3 overflow-x-auto">
+      <div class="flex items-center gap-1.5">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">View as:</span>
+        <div id="roleTabs" class="flex items-center gap-1.5"></div>
+      </div>
+      <a href="#simulator" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 whitespace-nowrap shrink-0">
+        <span>Jump to Live Simulator</span>
+        <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+      </a>
     </div>
   </div>
 
+  <!-- Plain-Language Platform Introduction (Beginner-Friendly) -->
+  <section class="bg-gradient-to-b from-[#0F2347] via-[#132C58] to-[#0F2347] text-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Egypt's Safe Real Estate Resale Platform
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Buy or sell a resale property in Egypt — <span class="text-emerald-400">with zero risk for anyone.</span>
+          </h1>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+            In Egypt today, property resales happen with cash, post-dated cheques, and informal paperwork — leaving buyers worried about ownership, sellers worried about payment, brokers worried about losing their commission, and the state missing its 2.5% tax.
+            <strong class="text-white">khales.</strong> fixes all of that in one simple, bank-protected digital process.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#simulator" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-colors shadow-md">
+              <i data-lucide="play-circle" class="w-4 h-4"></i>
+              <span>Try the Interactive Demo Below</span>
+            </a>
+            <span class="text-xs text-slate-300">No banking or legal knowledge needed — takes 30 seconds to try.</span>
+          </div>
+        </div>
+
+        <!-- Simple 4-Step Visual Explainer -->
+        <div class="lg:col-span-5 bg-white/8 backdrop-blur rounded-2xl border border-white/15 p-5 space-y-3.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">How khales. works in 4 simple steps</div>
+          <div class="space-y-3 text-xs">
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0">1</div>
+              <div>
+                <div class="font-bold text-white">Verify the unit first</div>
+                <div class="text-slate-300">The developer confirms the seller truly owns the unit with no hidden issues.</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0">2</div>
+              <div>
+                <div class="font-bold text-white">Lock the money safely in a bank</div>
+                <div class="text-slate-300">The buyer pays into a licensed Egyptian bank escrow account — nobody can touch it until the transfer is done.</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0">3</div>
+              <div>
+                <div class="font-bold text-white">Complete the official transfer &amp; tax</div>
+                <div class="text-slate-300">The developer transfers the contract (Tanazul) and the bank automatically pays the 2.5% tax to the Tax Authority.</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0">4</div>
+              <div>
+                <div class="font-bold text-white">Everyone gets paid at the exact same moment</div>
+                <div class="text-slate-300">The seller gets their cash, the broker gets their commission, the state gets its tax, and the buyer gets the unit.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How Every Person Is Protected -->
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-3">Who does khales. protect?</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div class="rounded-xl bg-white/8 border border-white/12 p-3.5">
+            <div class="flex items-center gap-2 font-bold text-white mb-1">
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-400"></i>
+              <span>The Buyer</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">Your money stays safe in the bank until the unit is officially transferred to your name.</p>
+          </div>
+          <div class="rounded-xl bg-white/8 border border-white/12 p-3.5">
+            <div class="flex items-center gap-2 font-bold text-white mb-1">
+              <i data-lucide="wallet" class="w-4 h-4 text-emerald-400"></i>
+              <span>The Seller</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">Guaranteed bank transfer with zero bounced cheques, plus an official tax clearance certificate.</p>
+          </div>
+          <div class="rounded-xl bg-white/8 border border-white/12 p-3.5">
+            <div class="flex items-center gap-2 font-bold text-white mb-1">
+              <i data-lucide="briefcase" class="w-4 h-4 text-emerald-400"></i>
+              <span>The Broker</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">We never compete with brokers — your commission is locked in escrow and paid automatically.</p>
+          </div>
+          <div class="rounded-xl bg-white/8 border border-white/12 p-3.5">
+            <div class="flex items-center gap-2 font-bold text-white mb-1">
+              <i data-lucide="building-2" class="w-4 h-4 text-emerald-400"></i>
+              <span>The Developer</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">Clean, verified ownership records and automatic collection of official transfer fees.</p>
+          </div>
+          <div class="rounded-xl bg-white/8 border border-white/12 p-3.5">
+            <div class="flex items-center gap-2 font-bold text-white mb-1">
+              <i data-lucide="landmark" class="w-4 h-4 text-emerald-400"></i>
+              <span>The State &amp; Banks</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">100% automatic collection of the 2.5% disposal tax on real prices and full bank traceability.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plain-English Fee Note -->
+      <div class="rounded-xl bg-emerald-500/12 border border-emerald-400/25 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 text-emerald-100">
+          <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+          <span><strong class="text-white">Simple, tiny clearing fee:</strong> Just <strong>0.25% total</strong> (0.125% buyer + 0.125% seller, capped on luxury homes) — khales. is a neutral clearing rail, never a broker.</span>
+        </div>
+        <span class="text-[11px] text-emerald-300 font-semibold whitespace-nowrap">Escrow held by CBE-licensed banks</span>
+      </div>
+    </div>
+  </section>
+
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main id="simulator" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 scroll-mt-28">
+    <!-- Interactive Simulator Heading -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Interactive Live Walkthrough</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">See a Real Resale Happen Step by Step</h2>
+        <p class="text-xs text-slate-500 mt-1">Change the resale price or commission split below, then click each blue action button — or press <strong>Run Full Demo</strong> at the top — to watch the money move safely.</p>
+      </div>
+    </div>
     <!-- Deal Summary & Live Escrow KPIs -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <!-- Property Card -->
@@ -69,7 +197,7 @@
               Unverified
             </span>
           </div>
-          <h1 class="text-lg font-extrabold text-slate-900">2-Bedroom Garden Residence — Resale</h1>
+          <h3 class="text-lg font-extrabold text-slate-900">2-Bedroom Garden Residence — Resale</h3>
           <p class="text-xs text-slate-500 mt-1">Court G · Building GA01 · Ground Floor · 125 m² BUA + 56 m² Garden · Selena Development</p>
 
           <div class="grid grid-cols-2 gap-3 mt-4">
