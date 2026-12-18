@@ -826,7 +826,7 @@
               <p class="text-base text-slate-200">${X.appSub}</p>
             </div>
             <div class="flex flex-wrap gap-4 lg:justify-end">
-              ${[['apple', X.appStore], ['play', X.play]].map(([ic, n]) => `<div class="relative px-5 py-3 rounded-2xl bg-black border border-white/25 flex items-center gap-3 min-w-[190px] opacity-90"><i data-lucide="${ic === 'apple' ? 'apple' : 'play'}" class="w-7 h-7"></i><div><div class="text-[11px] text-emerald-300 font-bold">${X.appSoon}</div><div class="text-lg font-extrabold leading-tight">${n}</div></div></div>`).join('')}
+              ${[['apple', X.appStore], ['play', X.play]].map(([ic, n]) => `<div class="relative px-5 py-3 rounded-2xl bg-black border border-white/25 flex items-center gap-3 min-w-[190px] opacity-90"><img src="${ic === 'apple' ? 'https://cdn.simpleicons.org/apple/ffffff' : 'https://cdn.simpleicons.org/googleplay'}" alt="" class="w-7 h-7" /><div><div class="text-[11px] text-emerald-300 font-bold">${X.appSoon}</div><div class="text-lg font-extrabold leading-tight">${n}</div></div></div>`).join('')}
             </div>
           </div>
         </section>
