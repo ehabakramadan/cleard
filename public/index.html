@@ -17,6 +17,24 @@
       70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
+    .vid-fade { animation: vid-fade .5s ease both; }
+    @keyframes vid-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes vid-pop { 0% { opacity: 0; transform: scale(.4); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes vid-fall { 0% { transform: translateY(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(150px); opacity: 0; } }
+    @keyframes vid-left { 0% { transform: translate(0,0); opacity: 1; } 100% { transform: translate(-170px, 70px); opacity: 0; } }
+    @keyframes vid-mid { 0% { transform: translate(0,0); opacity: 1; } 100% { transform: translate(0, 110px); opacity: 0; } }
+    @keyframes vid-right { 0% { transform: translate(0,0); opacity: 1; } 100% { transform: translate(170px, 70px); opacity: 0; } }
+    @keyframes vid-tick { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+    @keyframes vid-prog { from { width: 0; } to { width: 100%; } }
+    @keyframes vid-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .vid-pop { opacity: 0; transform-box: fill-box; transform-origin: center; animation: vid-pop .5s ease forwards; }
+    .vid-coin { animation: vid-fall 1.5s ease-in infinite; }
+    .vid-cl { animation: vid-left 1.6s ease-in infinite; }
+    .vid-cm { animation: vid-mid 1.6s ease-in infinite; }
+    .vid-cr { animation: vid-right 1.6s ease-in infinite; }
+    .vid-tick { stroke-dasharray: 40; stroke-dashoffset: 40; animation: vid-tick .5s ease forwards; }
+    .vid-bob { animation: vid-bob 1.8s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .vid-coin,.vid-cl,.vid-cm,.vid-cr,.vid-bob { animation: none; } }
     @media print {
       body * { visibility: hidden !important; }
       #escrowDocPrint, #escrowDocPrint * { visibility: visible !important; }
@@ -68,14 +86,13 @@
         tabs: [
           ['overview', 'Overview', 'sparkles'],
           ['onboarding', 'Register & Verify Unit', 'user-check'],
-          ['dealroom', 'Live Deal Room', 'shield-check'],
           ['fees', 'Fees & Model', 'pie-chart'],
         ],
         // Overview
         ovPill: "Egypt's First Bank-Protected Resale Clearing Platform",
         ovH1: 'Every resale in Egypt — <span class="text-emerald-400">verified, paid, and tax-cleared in one place.</span>',
         ovSub: 'cleard. coordinates the Buyer, Seller, Broker, Developer, Bank, and Tax Authority around one bank-held payment, so nobody loses money, commission, or ownership. We never list or match deals: we clear them.',
-        ovBtn1: 'Try Live Deal Room',
+        ovBtn1: 'Watch How It Works',
         ovBtn2: 'Register or Verify a Unit',
         ovFlowTitle: 'How a Resale Clears in 4 Steps',
         ovFlow: [
@@ -94,7 +111,19 @@
         ],
         ovStagesTitle: 'Every Stage of the Resale, Step by Step',
         ovStagesSub: 'Who acts, where the money sits, and what document you get at each of the 7 stages.',
-        ovMoney: 'Money', ovDoc: 'You receive', ovTryBtn: 'Watch these 7 stages run live',
+        ovMoney: 'Money', ovDoc: 'You receive', ovTryBtn: 'Watch how your money is locked, then released',
+        vid: {
+          pill: 'See it in action', title: 'How your money is locked, then released',
+          sub: 'A resale from handshake to payout, in under a minute.',
+          play: 'Play', pause: 'Pause',
+          scenes: [
+            ['Deal agreed', 'Buyer and seller agree on the price for the unit.'],
+            ['Money is locked', 'The buyer pays into a licensed bank escrow account. Nobody can touch it yet.'],
+            ['Everything is verified', 'ID, unit ownership, and developer approval are checked.'],
+            ['Money is released', 'Seller, broker, and tax authority are paid at the same moment.'],
+            ['Deal cleared', 'The unit is in the buyer name and the seller holds a tax clearance QR.'],
+          ],
+        },
         ovx: {
           stats: [['0.25%', 'Clearing fee, paid by the broker (split buyer/seller on direct deals)'], ['7', 'Clear steps from verification to payout'], ['2.5% + 5%', 'Taxes paid automatically at closing'], ['4', 'Parties verified: buyer, seller, broker, developer']],
           sidesTitle: 'Whichever side you are on, you are protected',
@@ -166,7 +195,7 @@
           'Layer 2: Developer confirmed ownership & zero unpaid installments',
           'Layer 3: Verified Listing Permit #CLR-2026-0481 issued',
         ],
-        obGoDeal: 'Proceed to Live Deal Room →',
+        obGoDeal: 'Watch how the deal clears →',
         // Deal Room
         drTitle: 'Live Resale Deal Room',
         drSub: 'Watch a real EGP resale clear step by step — click any role or press Run Full Demo.',
@@ -276,13 +305,12 @@
         tabs: [
           ['overview', 'الرئيسية', 'sparkles'],
           ['onboarding', 'التسجيل وتوثيق وحدة', 'user-check'],
-          ['dealroom', 'غرفة إتمام العملية', 'shield-check'],
           ['fees', 'الرسوم ونموذج العمل', 'pie-chart'],
         ],
         ovPill: 'أول منصة مصرية محمية بنكياً لتسوية إعادة بيع العقارات',
         ovH1: 'كل عملية ريسيل في مصر — <span class="text-emerald-400">موثّقة، مضمونة، ومُسدَّدة الضرائب في مكان واحد.</span>',
         ovSub: 'كليرد. بتنسّق بين المشتري والبائع والوسيط والمطور والبنك ومصلحة الضرائب حوالين فلوس محجوزة في البنك، عشان الكل ياخد حقه بدون أي مخاطرة. إحنا مبنعرضش ولا بنطابق، إحنا بنقفّل العملية.',
-        ovBtn1: 'جرّب غرفة إتمام العملية',
+        ovBtn1: 'شوف الفكرة في فيديو',
         ovBtn2: 'سجّل حساب أو وثّق وحدة',
         ovFlowTitle: 'كيف تتم العملية في 4 خطوات واضحة',
         ovFlow: [
@@ -301,7 +329,19 @@
         ],
         ovStagesTitle: 'كل مرحلة في عملية الريسيل خطوة بخطوة',
         ovStagesSub: 'مين بيتحرك، الفلوس فين، وإيه المستند اللي بتستلمه في كل مرحلة من المراحل السبعة.',
-        ovMoney: 'الفلوس', ovDoc: 'بتستلم', ovTryBtn: 'شوف المراحل السبعة بتشتغل مباشرة',
+        ovMoney: 'الفلوس', ovDoc: 'بتستلم', ovTryBtn: 'شوف إزاي فلوسك بتتحجز وبعدين بتتصرف',
+        vid: {
+          pill: 'شوفها بنفسك', title: 'إزاي فلوسك بتتحجز وبعدين بتتصرف',
+          sub: 'عملية ريسيل كاملة من الاتفاق لحد الصرف في أقل من دقيقة.',
+          play: 'تشغيل', pause: 'إيقاف مؤقت',
+          scenes: [
+            ['اتفقنا على السعر', 'المشتري والبائع بيتفقوا على سعر الوحدة.'],
+            ['الفلوس بتتحجز', 'المشتري بيدفع في حساب ضمان في بنك مرخص. مفيش حد يقدر يلمسها لسه.'],
+            ['كل حاجة بتتراجع', 'البطاقة وملكية الوحدة وموافقة المطور بيتم التأكد منهم.'],
+            ['الفلوس بتتصرف', 'البائع والوسيط والضرائب بياخدوا حقهم في نفس اللحظة.'],
+            ['العملية اتقفلت', 'الوحدة اتنقلت باسم المشتري والبائع معاه مخالصة ضريبية QR.'],
+          ],
+        },
         ovx: {
           stats: [['0.25%', 'رسوم تسوية بيدفعها الوسيط (مناصفة بين الطرفين في العمليات المباشرة)'], ['7', 'خطوات واضحة من التوثيق للصرف'], ['2.5% + 5%', 'ضرائب بتتدفع تلقائياً مع الإغلاق'], ['4', 'أطراف موثّقة: مشتري، بائع، وسيط، مطور']],
           sidesTitle: 'مهما كان مكانك في العملية، حقك محمي',
@@ -372,7 +412,7 @@
           'الطبقة 2: تأكيد المطور للملكية وعدم وجود أقساط متأخرة',
           'الطبقة 3: إصدار تصريح العرض الموثّق #CLR-2026-0481',
         ],
-        obGoDeal: 'الانتقال لغرفة إتمام العملية ←',
+        obGoDeal: 'شوف إزاي العملية بتتقفل ←',
         drTitle: 'غرفة إتمام عملية الريسيل (مباشر)',
         drSub: 'شوف عملية ريسيل حقيقية بتتم خطوة بخطوة — اضغط على أي دور أو شغل العرض الكامل.',
         demoBannerTitle: 'جاري تنفيذ التسوية المباشرة',
@@ -508,15 +548,14 @@
       render();
     }
     function setTab(t) {
-      if (t !== 'dealroom') state.runningAuto = false; // leaving the deal room stops the demo
       state.tab = t;
       window.scrollTo({ top: 0, behavior: 'smooth' });
       render();
-      // Entering the Live Deal Room starts the 7-step clearing automatically (once, until reset)
-      if (t === 'dealroom' && state.step === 0 && !state.runningAuto && !state.autoStarted) {
-        state.autoStarted = true;
-        setTimeout(() => { if (state.tab === 'dealroom' && state.step === 0) runAutoDemo(); }, 700);
-      }
+    }
+    function goVideo() {
+      if (state.tab !== 'overview') { state.tab = 'overview'; render(); }
+      const el = document.getElementById('howVideo');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function setRegRole(r) { state.regRole = r; state.regDone = false; render(); }
     function submitReg(e) { e.preventDefault(); state.regDone = true; render(); }
@@ -531,8 +570,7 @@
       state.unitVerified = true;
       render();
     }
-    function setRole(r) { state.role = r; render(); const el = document.getElementById('clearingSequence'); if (el && state.tab === 'dealroom' && r !== 'all') el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-    function openEscrowDoc() { state.escrowOpen = true; render(); }
+        function openEscrowDoc() { state.escrowOpen = true; render(); }
     function closeEscrowDoc() { state.escrowOpen = false; render(); }
     function signEscrowDoc() { state.escrowSigned = true; render(); }
     function updateDeal() {
@@ -542,8 +580,6 @@
       state.includeNotary = document.getElementById('notaryCheck').checked;
       render();
     }
-    function resetDemo() { state.step = 0; state.logs = []; state.runningAuto = false; state.autoStarted = true; render(); }
-    function stopDemo() { state.runningAuto = false; render(); }
 
     function calc() {
       const p = state.price;
@@ -595,33 +631,6 @@
       ];
     }
 
-    function completeStep(n) {
-      if (n !== state.step + 1) return;
-      if (state.tab !== 'dealroom') return;
-      const s = getSteps()[n - 1];
-      state.step = n;
-      state.logs.unshift({ time: now(), actor: s.actor, text: s.log(), step: n });
-      render();
-    }
-
-    async function runAutoDemo() {
-      if (state.runningAuto) return;
-      if (state.step >= 7) resetDemo();
-      state.runningAuto = true;
-      state.role = 'all';
-      render();
-      const sec = document.getElementById('clearingSequence');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      for (let i = state.step + 1; i <= 7; i++) {
-        if (!state.runningAuto) break;
-        await new Promise((r) => setTimeout(r, 1700));
-        if (!state.runningAuto) break;
-        completeStep(i);
-      }
-      state.runningAuto = false;
-      render();
-    }
-
     function renderOverview(T) {
       return `
         <section class="bg-gradient-to-b from-[#0F2347] via-[#132C58] to-[#0F2347] text-white">
@@ -634,7 +643,7 @@
               <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">${T.ovH1}</h1>
               <p class="text-sm sm:text-base text-slate-200 max-w-2xl">${T.ovSub}</p>
               <div class="flex flex-wrap items-center gap-3 pt-2">
-                <button onclick="setTab('dealroom')" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-lg transition-colors">
+                <button onclick="goVideo()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-lg transition-colors">
                   <i data-lucide="play-circle" class="w-4 h-4"></i>
                   <span>${T.ovBtn1}</span>
                 </button>
@@ -646,15 +655,15 @@
             </div>
 
             <div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-3.5">${T.ovFlowTitle}</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="text-lg sm:text-xl font-extrabold text-emerald-300 mb-5">${T.ovFlowTitle}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 ${T.ovFlow.map(([ic, title, desc]) => `
-                  <div class="rounded-2xl bg-white/8 border border-white/15 p-5 space-y-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center">
-                      <i data-lucide="${ic}" class="w-5 h-5 text-emerald-300"></i>
+                  <div class="rounded-3xl bg-white/8 border border-white/15 p-7 sm:p-8 space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center">
+                      <i data-lucide="${ic}" class="w-8 h-8 text-emerald-300"></i>
                     </div>
-                    <div class="text-base font-extrabold text-white">${title}</div>
-                    <p class="text-sm text-slate-200 leading-relaxed">${desc}</p>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">${title}</div>
+                    <p class="text-lg text-slate-200 leading-relaxed">${desc}</p>
                   </div>`).join('')}
               </div>
             </div>
@@ -662,15 +671,15 @@
         </section>
 
         <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-5">
-          <h2 class="text-xl font-extrabold text-slate-900">${T.ovWhoTitle}</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${T.ovWhoTitle}</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             ${T.ovWho.map(([ic, title, desc]) => `
-              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-2.5">
-                <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center">
-                  <i data-lucide="${ic}" class="w-5 h-5 text-emerald-600"></i>
+              <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs space-y-3">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center">
+                  <i data-lucide="${ic}" class="w-7 h-7 text-emerald-600"></i>
                 </div>
-                <div class="text-base font-extrabold text-slate-900">${title}</div>
-                <p class="text-sm text-slate-600 leading-relaxed">${desc}</p>
+                <div class="text-xl font-extrabold text-slate-900">${title}</div>
+                <p class="text-base text-slate-600 leading-relaxed">${desc}</p>
               </div>`).join('')}
           </div>
         </section>
@@ -704,7 +713,7 @@
                 </li>`).join('')}
             </ol>
             <div>
-              <button onclick="setTab('dealroom')" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-lg transition-colors">
+              <button onclick="goVideo()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-lg transition-colors">
                 <i data-lucide="play-circle" class="w-4 h-4"></i><span>${T.ovTryBtn}</span>
               </button>
             </div>
@@ -822,6 +831,8 @@
           </div>
         </section>
 
+        ${renderVideo(T)}
+
         <section class="bg-emerald-600 text-white">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div><h2 class="text-2xl sm:text-3xl font-extrabold">${X.ctaTitle}</h2><p class="text-base text-emerald-50 mt-1">${X.ctaSub}</p></div>
@@ -934,226 +945,10 @@
               ${state.unitVerified ? `
                 <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-2">
                   ${T.obVerSteps.map((s) => `<div class="flex items-center gap-2 text-xs font-semibold text-emerald-900"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>${s}</span></div>`).join('')}
-                  <button onclick="setTab('dealroom')" class="mt-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">${T.obGoDeal}</button>
+                  <button onclick="goVideo()" class="mt-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">${T.obGoDeal}</button>
                 </div>` : ''}
             </div>
           </div>
-        </main>`;
-    }
-
-    function renderDealRoom(T) {
-      const { p, cSide, totalTax, brokerNet, khalesFee, notaryFee, sellerNet } = calc();
-      let vaultBal = 0, vaultSub = T.kpi.vaultAwait;
-      if (state.step >= 3 && state.step < 6) { vaultBal = p + cSide; vaultSub = T.kpi.vaultLocked; }
-      else if (state.step === 6) { vaultBal = p + cSide - totalTax; vaultSub = T.kpi.vaultTaxed; }
-      else if (state.step >= 7) { vaultBal = 0; vaultSub = T.kpi.vaultDone; }
-
-      const totalFlow = sellerNet + brokerNet + totalTax + state.devFee + notaryFee + khalesFee;
-      const pct = (v) => (v <= 0 ? 0 : Math.max(1.5, (v / totalFlow) * 100)).toFixed(1);
-
-      return `
-        <div class="bg-white border-b border-slate-200 sticky top-16 z-30">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-1.5 overflow-x-auto">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0 me-1">${T.viewAs}</span>
-            ${T.roles.map((r) => `
-              <button onclick="setRole('${r.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer border shrink-0 ${
-                state.role === r.id ? 'bg-[#0F2347] text-white border-[#0F2347]' : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border-slate-200'
-              }">
-                <i data-lucide="${r.icon}" class="w-3.5 h-3.5"></i><span>${r.label}</span>
-              </button>`).join('')}
-          </div>
-        </div>
-
-        <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
-          <!-- Dedicated Deal Room Action Header (Never Overlaps Role Tabs) -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h1 class="text-xl font-extrabold text-slate-900">${T.drTitle}</h1>
-              <p class="text-xs text-slate-500 mt-0.5">${T.drSub}</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button onclick="openEscrowDoc()" class="px-3.5 py-2 rounded-xl bg-[#0F2347] hover:bg-[#193566] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-xs">
-                <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-400"></i><span>${T.viewAgreementBtn}</span>
-              </button>
-              <button onclick="resetDemo()" class="px-3 py-2 rounded-xl bg-slate-200/80 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">${T.reset}</button>
-              ${state.runningAuto
-                ? `<button onclick="stopDemo()" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer shadow-xs"><i data-lucide="pause" class="w-3.5 h-3.5"></i><span>${state.lang==='ar'?'إيقاف مؤقت':'Pause'}</span></button>`
-                : `<button onclick="runAutoDemo()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer shadow-xs"><i data-lucide="play" class="w-3.5 h-3.5"></i><span>${state.step > 0 && state.step < 7 ? (state.lang==='ar'?'كمّل العرض':'Resume') : T.runDemo}</span></button>`}
-            </div>
-          </div>
-          ${state.role !== 'all' && T.roleCards[state.role] ? `
-            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex items-center justify-between gap-3">
-              <div>
-                <div class="text-xs font-extrabold text-emerald-900">${T.roleCards[state.role][0]}</div>
-                <p class="text-xs text-emerald-800 mt-0.5">${T.roleCards[state.role][1]}</p>
-              </div>
-              <button onclick="setRole('all')" class="px-3 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-bold text-emerald-800 cursor-pointer shrink-0">${T.showAll}</button>
-            </div>` : ''}
-
-          ${state.runningAuto ? `
-            <div class="rounded-2xl bg-[#0F2347] text-white px-5 py-3.5 flex items-center justify-between gap-4 shadow-md border border-emerald-400/30">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
-                <div class="min-w-0">
-                  <div class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">${T.demoBannerTitle} · ${state.step}/7</div>
-                  <div class="text-sm font-bold truncate">${(getSteps()[Math.min(6, state.step)] || getSteps()[6]).title}</div>
-                </div>
-              </div>
-              <div class="w-32 sm:w-48 h-2 rounded-full bg-white/15 overflow-hidden shrink-0">
-                <div style="width:${Math.round((state.step / 7) * 100)}%" class="h-full bg-emerald-400 transition-all duration-300"></div>
-              </div>
-            </div>` : state.step >= 7 ? `
-            <div class="rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div class="flex items-start gap-3">
-                <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                  <i data-lucide="check-circle-2" class="w-6 h-6 text-white"></i>
-                </div>
-                <div>
-                  <div class="text-base font-extrabold">${T.demoDoneTitle}</div>
-                  <p class="text-xs text-emerald-50 mt-0.5">${T.demoDoneSub}</p>
-                  <div class="flex flex-wrap gap-2 mt-2 text-xs font-bold">
-                    <span class="px-2 py-0.5 rounded bg-white/15">${T.kpi.seller}: ${fmt(sellerNet)}</span>
-                    ${state.brokerCount === 0 ? '' : state.brokerCount === 2
-                      ? `<span class="px-2 py-0.5 rounded bg-white/15">${state.lang==='ar'?'وسيط البائع':'Seller Broker'}: ${fmt(calc().sellerBrokerNet)}</span><span class="px-2 py-0.5 rounded bg-white/15">${state.lang==='ar'?'وسيط المشتري':'Buyer Broker'}: ${fmt(calc().buyerBrokerNet)}</span>`
-                      : `<span class="px-2 py-0.5 rounded bg-white/15">${T.kpi.broker}: ${fmt(brokerNet)}</span>`}
-                    <span class="px-2 py-0.5 rounded bg-white/15">${T.kpi.tax}: ${fmt(totalTax)}</span>
-                  </div>
-                </div>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <button onclick="openEscrowDoc()" class="px-4 py-2 rounded-xl bg-white text-emerald-900 hover:bg-emerald-50 text-xs font-extrabold cursor-pointer">${T.demoOpenContract}</button>
-                <button onclick="resetDemo(); runAutoDemo();" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer">${T.demoReplay}</button>
-              </div>
-            </div>` : ''}
-
-          <!-- 7-STEP CLEARING SEQUENCE AT THE TOP (VISIBLE IMMEDIATELY — ZERO SCROLLING) -->
-          <section id="clearingSequence" class="grid grid-cols-1 lg:grid-cols-12 gap-5 scroll-mt-32">
-            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-              <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                <h3 class="text-sm font-extrabold text-slate-900">${T.wfTitle}</h3>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">${state.step} / 7</span>
-              </div>
-              <div class="space-y-2.5">
-                ${getSteps().map((s) => {
-                  const done = state.step >= s.id, active = state.step + 1 === s.id;
-                  const match = state.role === 'all' || state.role === s.role;
-                  return `
-                    <div class="rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-3 transition-all ${
-                      done ? 'bg-emerald-50/50 border-emerald-200' : active ? 'bg-blue-50/70 border-blue-400 shadow-xs' : 'bg-slate-50/60 border-slate-200/80 opacity-75'
-                    } ${!match ? 'opacity-30' : ''}">
-                      <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${
-                          done ? 'bg-emerald-600 text-white' : active ? 'bg-blue-600 text-white step-pulse' : 'bg-slate-200 text-slate-600'
-                        }">${done ? '✓' : s.id}</div>
-                        <div class="min-w-0">
-                          <div class="flex items-center gap-2 flex-wrap">
-                            <span class="text-xs sm:text-sm font-bold text-slate-900">${s.title}</span>
-                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-600">${s.actor}</span>
-                          </div>
-                          <p class="text-[11px] text-slate-600 mt-0.5">${s.desc}</p>
-                        </div>
-                      </div>
-                      ${active && state.runningAuto ? `<span class="px-3 py-1.5 rounded-lg bg-blue-100 text-blue-700 text-xs font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>${state.lang==='ar'?'جاري التنفيذ…':'Processing…'}</span>`
-                        : active ? `<button onclick="completeStep(${s.id})" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold whitespace-nowrap cursor-pointer shrink-0">${s.action}</button>`
-                        : done ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[11px] font-bold shrink-0">${T.done}</span>` : ''}
-                    </div>`;
-                }).join('')}
-              </div>
-            </div>
-
-            <!-- Live Money KPIs + Closing Pack + Ledger -->
-            <div class="lg:col-span-5 space-y-4">
-              <div class="grid grid-cols-2 gap-3">
-                <div class="bg-[#0F2347] text-white rounded-2xl p-4 flex flex-col justify-between">
-                  <span class="text-[10px] font-bold uppercase text-blue-200">${T.kpi.vault}</span>
-                  <div class="my-1.5">
-                    <div class="text-base sm:text-lg font-extrabold">${fmt(vaultBal)}</div>
-                    <div class="text-[11px] text-slate-300">${state.step < 3 ? (state.lang==='ar' ? `المطلوب: ${fmt(p + cSide)}` : `To deposit: ${fmt(p + cSide)}`) : vaultSub}</div>
-                  </div>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white/10 w-fit">${state.step}/7</span>
-                </div>
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-                  <span class="text-[10px] font-bold uppercase text-slate-400">${T.kpi.seller}</span>
-                  <div class="my-1.5"><div class="text-base sm:text-lg font-extrabold text-slate-900">${fmt(sellerNet)}</div><div class="text-[11px] text-slate-500">${T.kpi.sellerSub}</div></div>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded w-fit ${state.step>=7?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-600'}">${state.step>=7?T.done:T.pending}</span>
-                </div>
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-                  <span class="text-[10px] font-bold uppercase text-slate-400">${state.brokerCount===0 ? (state.lang==='ar'?'من غير وسيط':'No broker') : state.brokerCount===2 ? (state.lang==='ar'?'وسيطان (4%)':'2 Brokers (4%)') : T.kpi.broker}</span>
-                  <div class="my-1.5">
-                    <div class="text-base sm:text-lg font-extrabold text-slate-900">${fmt(brokerNet)}</div>
-                    <div class="text-[10.5px] text-slate-500">${state.brokerCount===0 ? (state.lang==='ar'?`رسوم كليرد. نصين: ${fmt(calc().buyerFee)} لكل طرف`:`cleard. fee split: ${fmt(calc().buyerFee)} each`) : state.brokerCount===2 ? (state.lang==='ar'?`بائع ${fmt(calc().sellerBrokerNet)} · مشتري ${fmt(calc().buyerBrokerNet)}`:`Seller ${fmt(calc().sellerBrokerNet)} · Buyer ${fmt(calc().buyerBrokerNet)}`) : T.kpi.brokerSub}</div>
-                  </div>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded w-fit ${state.step>=7?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-600'}">${state.step>=7?T.done:T.pending}</span>
-                </div>
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-                  <span class="text-[10px] font-bold uppercase text-slate-400">${T.kpi.tax}</span>
-                  <div class="my-1.5"><div class="text-base sm:text-lg font-extrabold text-slate-900">${fmt(totalTax)}</div><div class="text-[11px] text-slate-500">${T.kpi.taxSub}</div></div>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded w-fit ${state.step>=6?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-600'}">${state.step>=6?T.issued:T.pending}</span>
-                </div>
-              </div>
-
-              <div class="bg-white rounded-2xl border border-slate-200 p-4">
-                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">${T.certsTitle}</h3>
-                <div class="grid grid-cols-2 gap-2">
-                  ${[['CLR-0481', state.step>=1, 'qr-code'], ['BRK-44912', state.step>=2, 'file-signature'], ['SA-88310', state.step>=5, 'stamp'], ['ETA-99214', state.step>=6, 'shield-check']].map(([ref, ok, ic], i) => `
-                    <div class="p-2.5 rounded-xl border ${ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
-                      <div class="flex items-center justify-between">
-                        <i data-lucide="${ic}" class="w-3.5 h-3.5 ${ok ? 'text-emerald-600' : 'text-slate-400'}"></i>
-                        <span class="text-[10px] font-bold uppercase ${ok ? 'text-emerald-700' : 'text-slate-400'}">${ok ? T.issued : T.pending}</span>
-                      </div>
-                      <div class="text-xs font-bold text-slate-900 mt-1.5">${T.certs[i]}</div>
-                      <div class="text-[10px] font-mono text-slate-500" dir="ltr">${ok ? ref : '—'}</div>
-                    </div>`).join('')}
-                </div>
-              </div>
-
-              <div class="bg-white rounded-2xl border border-slate-200 p-4">
-                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">${T.ledgerTitle}</h3>
-                <div class="space-y-1.5 max-h-[180px] overflow-y-auto text-xs">
-                  ${state.logs.length === 0 ? `<div class="text-slate-400 text-center py-4">${T.emptyLog}</div>` :
-                    state.logs.map((l) => `
-                      <div class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-2">
-                        <div class="text-slate-700"><strong class="text-blue-700">#${l.step}</strong> ${l.text}</div>
-                        <span class="font-mono text-[10px] text-slate-400 shrink-0" dir="ltr">${l.time}</span>
-                      </div>`).join('')}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Deal Parameters (Price, 1 vs 2 Brokers, Assignment Fee & Registry) -->
-          <section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <div>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">${T.unitPill}</span>
-                <span class="text-xs text-slate-500 ms-2">${T.unitMeta}</span>
-              </div>
-              <span class="text-[11px] text-slate-500">${T.bankNote} · <span class="font-mono" dir="ltr">EG89-0010-CLR-0481</span></span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <label class="block">
-                <span class="text-[10px] font-bold uppercase text-slate-400">${T.priceLabel}</span>
-                <input id="priceInput" type="number" step="100000" value="${state.price}" onchange="updateDeal()" class="mt-1 w-full h-9 px-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
-              </label>
-              <label class="block">
-                <span class="text-[10px] font-bold uppercase text-slate-400">${T.brokerModeLabel}</span>
-                <select id="brokerCountSelect" onchange="updateDeal()" class="mt-1 w-full h-9 px-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-                  <option value="2" ${state.brokerCount===2?'selected':''}>${T.twoBrokers}</option>
-                  <option value="1" ${state.brokerCount===1?'selected':''}>${T.oneBroker}</option>
-                  <option value="0" ${state.brokerCount===0?'selected':''}>${T.noBroker}</option>
-                </select>
-              </label>
-              <label class="block">
-                <span class="text-[10px] font-bold uppercase text-slate-400">${T.tanazulLabel}</span>
-                <input id="devFeeInput" type="number" step="10000" value="${state.devFee}" onchange="updateDeal()" class="mt-1 w-full h-9 px-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
-              </label>
-              <label class="flex items-center gap-2 pt-5 text-xs font-bold text-slate-700 cursor-pointer">
-                <input id="notaryCheck" type="checkbox" ${state.includeNotary?'checked':''} onchange="updateDeal()" class="w-4 h-4 accent-emerald-600" />
-                <span>${T.notaryLabel}</span>
-              </label>
-            </div>
-            <p class="text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5">${state.brokerCount === 0 ? T.feeNoBroker : T.feeBroker}</p>
-          </section>
         </main>`;
     }
 
@@ -1193,7 +988,94 @@
         </main>`;
     }
 
+
+    // ---------- Animated explainer video ----------
+    const VID_MS = 6500;
+    const vid = { i: 0, playing: true, timer: null };
+    function vidPerson(x, color) {
+      return `<g><circle cx="${x}" cy="196" r="26" fill="#FCD9B6"/><rect x="${x-26}" y="224" width="52" height="64" rx="16" fill="${color}"/>
+        <circle cx="${x-8}" cy="192" r="3" fill="#1F2937"/><circle cx="${x+8}" cy="192" r="3" fill="#1F2937"/>
+        <path d="M${x-9} 205 q9 8 18 0" stroke="#1F2937" stroke-width="3" fill="none"/></g>`;
+    }
+    function vidCoin(x, y, cls, delay) {
+      return `<g class="${cls}" style="animation-delay:${delay}s"><circle cx="${x}" cy="${y}" r="13" fill="#FBBF24" stroke="#B45309" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#92400E">E</text></g>`;
+    }
+    function vidBank(open) {
+      return `<g><polygon points="220,110 320,60 420,110" fill="#0F2347"/><rect x="230" y="112" width="180" height="14" fill="#193566"/>
+        ${[0,1,2,3].map(i=>`<rect x="${240+i*42}" y="126" width="22" height="92" fill="#E2E8F0"/>`).join('')}
+        <rect x="220" y="218" width="200" height="16" rx="3" fill="#0F2347"/>
+        <circle cx="320" cy="170" r="30" fill="#0F2347" stroke="${open?'#10B981':'#FBBF24'}" stroke-width="6"/>
+        ${open
+          ? `<path d="M308 172 l9 9 l17 -20" stroke="#10B981" stroke-width="6" fill="none" stroke-linecap="round" class="vid-tick"/>`
+          : `<rect x="306" y="168" width="28" height="22" rx="4" fill="#FBBF24"/><path d="M311 168 v-8 a9 9 0 0 1 18 0 v8" stroke="#FBBF24" stroke-width="5" fill="none"/>`}</g>`;
+    }
+    function vidScene(i) {
+      const bg = '<rect width="640" height="360" fill="#E0F2FE"/><rect y="300" width="640" height="60" fill="#BAE6FD"/>';
+      if (i === 0) return `${bg}${vidPerson(170,'#2563EB')}${vidPerson(470,'#059669')}
+        <g class="vid-bob"><polygon points="260,170 320,120 380,170" fill="#F59E0B"/><rect x="272" y="170" width="96" height="70" fill="#FDE68A"/><rect x="306" y="196" width="28" height="44" fill="#B45309"/></g>
+        <g class="vid-pop" style="animation-delay:.8s"><rect x="268" y="60" width="104" height="38" rx="19" fill="#0F2347"/><text x="320" y="85" text-anchor="middle" font-size="17" font-weight="800" fill="#34D399">12.5M</text></g>
+        <path d="M200 250 q120 40 240 0" stroke="#0F2347" stroke-width="4" fill="none" stroke-dasharray="8 8"/>`;
+      if (i === 1) return `${bg}${vidPerson(90,'#2563EB')}${vidBank(false)}
+        ${[0,1,2,3].map(k=>vidCoin(300+k*14,30,'vid-coin',k*.4)).join('')}
+        <g class="vid-pop" style="animation-delay:2s"><rect x="440" y="150" width="150" height="44" rx="22" fill="#F59E0B"/><rect x="460" y="164" width="14" height="12" rx="2" fill="#fff"/><path d="M463 164 v-4 a4 4 0 0 1 8 0 v4" stroke="#fff" stroke-width="2.5" fill="none"/><text x="528" y="179" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">LOCKED</text></g>`;
+      if (i === 2) return `${bg}<rect x="150" y="30" width="340" height="270" rx="18" fill="#fff" stroke="#94A3B8" stroke-width="3"/>
+        ${[0,1,2].map(k=>`<g><rect x="180" y="${64+k*78}" width="46" height="46" rx="12" fill="#DCFCE7"/>
+          <path d="M191 ${88+k*78} l10 10 l17 -19" stroke="#16A34A" stroke-width="6" fill="none" stroke-linecap="round" class="vid-tick" style="animation-delay:${.6+k*.9}s"/>
+          <rect x="246" y="${72+k*78}" width="${180-k*20}" height="12" rx="6" fill="#CBD5E1"/><rect x="246" y="${94+k*78}" width="${120-k*10}" height="10" rx="5" fill="#E2E8F0"/></g>`).join('')}`;
+      if (i === 3) return `${bg}${vidBank(true)}${vidPerson(90,'#059669')}${vidPerson(550,'#6366F1')}
+        ${[0,1].map(k=>vidCoin(300,150,'vid-cl',k*.7)).join('')}${[0,1].map(k=>vidCoin(320,150,'vid-cm',k*.7+.3)).join('')}${[0,1].map(k=>vidCoin(340,150,'vid-cr',k*.7+.15)).join('')}
+        <g class="vid-pop" style="animation-delay:.3s"><rect x="40" y="320" width="100" height="0"/></g>`;
+      return `${bg}<circle cx="320" cy="160" r="96" fill="#10B981" class="vid-pop"/>
+        <path d="M270 160 l36 38 l66 -72" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" class="vid-tick" style="animation-delay:.5s"/>
+        <g class="vid-pop" style="animation-delay:1.2s"><rect x="440" y="210" width="86" height="86" rx="10" fill="#fff" stroke="#0F2347" stroke-width="4"/>
+        ${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(c=>((r*3+c*5)%3===0)?`<rect x="${452+c*14}" y="${222+r*14}" width="10" height="10" fill="#0F2347"/>`:'').join('')).join('')}</g>`;
+    }
+    function renderVideo(T) {
+      const V = T.vid;
+      return `
+        <section id="howVideo" class="bg-slate-50 scroll-mt-20">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+            <div class="text-center space-y-3">
+              <div class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-sm font-extrabold">${V.pill}</div>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">${V.title}</h2>
+              <p class="text-lg text-slate-600">${V.sub}</p>
+            </div>
+            <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-xl bg-white">
+              <div class="relative aspect-video bg-sky-100">
+                <div id="vidStage" class="absolute inset-0"></div>
+                <div id="vidBadge" class="absolute top-3 start-3 px-4 py-1.5 rounded-full bg-white/95 text-[#0F2347] text-sm sm:text-base font-extrabold shadow"></div>
+                <div id="vidCaption" class="absolute bottom-0 inset-x-0 px-5 pt-10 pb-5 text-center text-base sm:text-xl font-bold text-white bg-gradient-to-t from-black/80 to-transparent"></div>
+                <div class="absolute bottom-0 inset-x-0 h-1.5 bg-white/30"><div id="vidProg" class="h-full bg-emerald-400" style="width:0"></div></div>
+              </div>
+              <div class="flex items-center justify-between gap-3 px-5 py-4">
+                <button id="vidBtn" onclick="vidToggle()" class="px-5 py-2.5 rounded-xl bg-[#0F2347] hover:bg-[#193566] text-white text-sm font-extrabold cursor-pointer"></button>
+                <div class="flex gap-2.5">${V.scenes.map((s,k)=>`<button aria-label="${s[0]}" onclick="vidGo(${k})" id="vidDot${k}" class="w-3.5 h-3.5 rounded-full bg-slate-300 cursor-pointer"></button>`).join('')}</div>
+              </div>
+            </div>
+          </div>
+        </section>`;
+    }
+    function vidShow() {
+      const stage = document.getElementById('vidStage');
+      if (!stage) return;
+      const V = I18N[state.lang].vid;
+      stage.innerHTML = `<svg viewBox="0 0 640 360" class="w-full h-full vid-fade" preserveAspectRatio="xMidYMid slice">${vidScene(vid.i)}</svg>`;
+      document.getElementById('vidBadge').textContent = (vid.i + 1) + '/' + V.scenes.length + ' · ' + V.scenes[vid.i][0];
+      document.getElementById('vidCaption').textContent = V.scenes[vid.i][1];
+      V.scenes.forEach((_, k) => { const d = document.getElementById('vidDot' + k); if (d) d.className = 'w-3.5 h-3.5 rounded-full cursor-pointer ' + (k === vid.i ? 'bg-emerald-500' : 'bg-slate-300'); });
+      const b = document.getElementById('vidBtn'); b.textContent = vid.playing ? '❚❚ ' + V.pause : '▶ ' + V.play;
+      const pr = document.getElementById('vidProg');
+      pr.style.animation = 'none'; void pr.offsetWidth;
+      pr.style.width = vid.playing ? '' : '0';
+      if (vid.playing) pr.style.animation = 'vid-prog ' + VID_MS + 'ms linear forwards';
+      clearTimeout(vid.timer);
+      if (vid.playing) vid.timer = setTimeout(() => { vid.i = (vid.i + 1) % V.scenes.length; vidShow(); }, VID_MS);
+    }
+    function vidToggle() { vid.playing = !vid.playing; vidShow(); }
+    function vidGo(k) { vid.i = k; vidShow(); }
+
     function render() {
+      clearTimeout(vid.timer);
       const T = I18N[state.lang];
       document.getElementById('brandMark').innerHTML = T.brandHtml;
       document.getElementById('brandSub').textContent = T.brandSub;
@@ -1213,7 +1095,6 @@
       const root = document.getElementById('pageRoot');
       if (state.tab === 'overview') root.innerHTML = renderOverview(T);
       else if (state.tab === 'onboarding') root.innerHTML = renderOnboarding(T);
-      else if (state.tab === 'dealroom') root.innerHTML = renderDealRoom(T);
       else root.innerHTML = renderFees(T);
 
       // Escrow Agreement Modal
@@ -1301,6 +1182,7 @@
       document.getElementById('siteFooter').innerHTML = renderFooter(T);
       calcUpdate();
       lucide.createIcons();
+      vidShow();
     }
 
     render();
