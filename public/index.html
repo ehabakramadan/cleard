@@ -209,6 +209,14 @@
         docPartiesTitle: '1. Parties & Verified Unit',
         docFinanceTitle: '2. Financial Schedule & Automatic Tax Deductions',
         docReleaseTitle: '3. Conditions for Bank Release & Cancellation Rules',
+        docNotesTitle: 'What each charge is for',
+        docNotes: [
+          '2.5% Disposal Tax: paid by the seller to the Tax Authority on the sale value.',
+          '5% Withholding Tax: deducted from each broker\'s commission and paid to the Tax Authority.',
+          'Developer Assignment Fee: charged by the developer to move the unit into the buyer\'s name.',
+          'Registry & Bar Stamp: official registration fee plus the lawyers\' Bar stamp. Both are capped; the amounts shown are estimates to be verified.',
+          'Clearing fee 0.25%: the cleard. fee, split half buyer and half seller.',
+        ],
         docClauses: [
           'Escrow Lock: Buyer deposits purchase price and agreed buyer commission share into the segregated bank escrow sub-account (IBAN EG89-0010-CLR-0481). Neither Seller, Broker, nor cleard. may withdraw funds before closing.',
           'Release Conditions: Bank releases funds simultaneously ONLY after (a) Developer confirms official Developer Assignment (contract transfer) to Buyer, and (b) ETA 2.5% Disposal Tax & 5% Broker Withholding Tax are remitted with QR clearance.',
@@ -229,7 +237,7 @@
           seller: 'Seller Net', sellerSub: 'After tax, comm & fees',
         },
         chartTitle: 'Complete Money & Fee Breakdown (Every Party)',
-        chartCleard: 'كليرد. (0.25%)',
+        chartCleard: 'cleard. (0.25%)',
         chartDev: 'Developer Assignment',
         chartReg: 'Registry / Notary',
         wfTitle: '7-Step Clearing Sequence',
@@ -251,7 +259,7 @@
           ['Seller', 'Receives Net Proceeds', 'EGP 9,487,500', 'Guaranteed bank wire + tax clearance QR'],
           ['Verified Broker', '2.5%–4.0% Commission (2.5% Seller + 1.5% Buyer, minus 5% tax)', '100% Protected', 'Zero competition from cleard.'],
           ['Tax Authority (ETA)', '2.5% Disposal Tax + 5% Broker Tax', 'EGP 262.5k–270k', 'Auto-withheld & remitted with QR'],
-          ['Registry / Notary', 'Law 9/2022 Fee + Bar Stamp (capped)', 'Up to EGP 28,900', 'Collected cleanly when registering'],
+          ['Registry / Notary', 'Law 9/2022 Fee + Bar Stamp (capped)', 'Up to ~EGP 28,900 (estimated cap)', 'Collected cleanly when registering'],
           ['cleard. Platform', '0.25% Clearing Fee (0.125% each side)', 'EGP 25,000', 'Plus bank escrow float share'],
         ],
       },
@@ -269,7 +277,7 @@
         ],
         ovPill: 'أول منصة مصرية محمية بنكياً لتسوية إعادة بيع العقارات',
         ovH1: 'كل عملية ريسيل في مصر — <span class="text-emerald-400">موثّقة، مضمونة، ومُسدَّدة الضرائب في مكان واحد.</span>',
-        ovSub: '«كليرد.» بتربط المشتري والبائع والوسيط والمطور والبنك ومصلحة الضرائب عشان الكل ياخد حقه بدون أي مخاطرة.',
+        ovSub: 'كليرد. بتربط المشتري والبائع والوسيط والمطور والبنك ومصلحة الضرائب عشان الكل ياخد حقه بدون أي مخاطرة.',
         ovBtn1: 'جرّب غرفة إتمام العملية',
         ovBtn2: 'سجّل حساب أو وثّق وحدة',
         ovFlowTitle: 'كيف تتم العملية في 4 خطوات واضحة',
@@ -347,7 +355,7 @@
         obRegBtn: 'إتمام التسجيل وتوثيق الهوية',
         obRegOk: (role, code) => `تم تفعيل حساب (${role}) الموثّق · كود التوثيق: ${code}`,
         obUnitTitle: '2. توثيق ملكية الوحدة (فحص من 3 طبقات)',
-        obUnitSub: 'رفع صورة العقد مجرد خطوة أولى — «كليرد.» تتأكد مباشرة من المطور أو الشهر العقاري قبل إصدار تصريح QR.',
+        obUnitSub: 'رفع صورة العقد مجرد خطوة أولى — كليرد. تتأكد مباشرة من المطور أو الشهر العقاري قبل إصدار تصريح QR.',
         obUnitCode: 'المشروع وكود الوحدة',
         obUploadId: 'صورة البطاقة الشخصية للمالك',
         obUploadContract: 'صورة عقد الوحدة / التنازل (PDF)',
@@ -402,6 +410,14 @@
         docPartiesTitle: '1. أطراف العملية وبيانات الوحدة الموثّقة',
         docFinanceTitle: '2. الجدول المالي والخصومات الضريبية التلقائية',
         docReleaseTitle: '3. شروط الإفراج البنكي وضمان الاسترداد',
+        docNotesTitle: 'كل مبلغ بيتدفع عشان إيه',
+        docNotes: [
+          'ضريبة التصرفات 2.5%: بدفعها البائع لمصلحة الضرائب من قيمة البيع.',
+          'ضريبة خدمات الوساطة 5%: بتتخصم من عمولة كل وسيط وتتدفع لمصلحة الضرائب.',
+          'رسوم التنازل: بيأخدها المطور عشان ينقل الوحدة باسم المشتري.',
+          'الشهر العقاري ودمغة المحامين: رسوم التسجيل الرسمي ودمغة النقابة، والاتنين لهم حد أقصى، والمبالغ المعروضة تقديرية ولسه هتتراجع.',
+          'رسوم التسوية 0.25%: رسوم كليرد.، نصها على المشتري ونصها على البائع.',
+        ],
         docClauses: [
           'حجز الأموال في البنك: يودع المشتري ثمن الوحدة وحصته من العمولة في حساب الضمان البنكي المستقل (EG89-0010-CLR-0481)، ولا يحق للبائع أو الوسيط أو منصة كليرد. سحب أي مبلغ قبل إتمام التنازل.',
           'شروط الصرف الفوري: يقوم البنك بصرف جميع المستحقات في لحظة واحدة فقط بعد (أ) اعتماد المطور للتنازل الرسمي باسم المشتري، و(ب) توريد ضريبة التصرفات 2.5% وضريبة خدمات الوساطة 5% وإصدار شهادة QR.',
@@ -431,8 +447,8 @@
         issued: 'صادرة', pending: 'انتظار', done: 'مكتمل',
         ledgerTitle: 'سجل التسوية الفوري',
         emptyLog: 'اضغط الخطوة 1 بالأسفل أو <strong>تشغيل العرض الكامل</strong>.',
-        fmTitle: 'الرسوم الشفافة ونموذج عمل «كليرد.»',
-        fmSub: '«كليرد.» منصة تسوية محايدة — ولا تنافس الوسطاء العقاريين.',
+        fmTitle: 'الرسوم الشفافة ونموذج عمل كليرد.',
+        fmSub: 'كليرد. منصة تسوية محايدة — ولا تنافس الوسطاء العقاريين.',
         fmCards: [
           ['percent', 'رسوم تسوية 0.25% فقط', 'مناصفة (0.125% مشتري + 0.125% بائع) وبحد أقصى 75 ألف جنيه للوحدات الفاخرة — أقل بـ 10 إلى 20 مرة من عمولة الوساطة.'],
           ['landmark', 'مشاركة عائد الضمان البنكي', 'تبقى الأموال بالبنك خلال 14–21 يوماً لإتمام التنازل، ويشارك البنك جزءاً من العائد مع كليرد. بدون أي تكلفة إضافية على العميل.'],
@@ -443,7 +459,7 @@
           ['البائع', 'صافي ثمن البيع', '9,487,500 ج.م', 'تحويل بنكي مضمون + مخالصة ضرائب QR'],
           ['الوسيط المعتمد', 'عمولة 2.5%–4% (2.5% بائع + 1.5% مشتري، بعد 5% ضريبة)', 'مضمونة 100%', 'كليرد. لا تنافس الوسيط أبداً'],
           ['مصلحة الضرائب', '2.5% تصرفات + 5% ضريبة خدمات وساطة', '262.5 – 270 ألف', 'توريد تلقائي بشهادة QR فورية'],
-          ['الشهر العقاري', 'رسوم القانون 9/2022 + دمغة المحامين', 'حتى 28,900 ج.م', 'تُحصّل رسمياً عند التسجيل'],
+          ['الشهر العقاري', 'رسوم القانون 9/2022 + دمغة المحامين', 'حتى حوالي 28,900 ج.م (تقديري)', 'تُحصّل رسمياً عند التسجيل'],
           ['منصة كليرد.', 'رسوم تسوية 0.25% (0.125% لكل طرف)', '25,000 ج.م', 'بالإضافة لمشاركة عائد الضمان البنكي'],
         ],
       },
@@ -1233,6 +1249,13 @@
                   <tr class="bg-emerald-50"><td class="px-3.5 py-2.5 font-extrabold">${T.kpi.seller}</td><td class="px-3.5 py-2.5 text-end font-extrabold text-emerald-700 text-sm">${fmt(sellerNet)}</td></tr>
                 </tbody>
               </table>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0F2347]">${T.docNotesTitle}</h4>
+              <ul class="space-y-1.5 list-disc ps-5 text-slate-700 leading-relaxed">
+                ${T.docNotes.map((n) => `<li>${n}</li>`).join('')}
+              </ul>
             </div>
 
             <div class="space-y-2">
