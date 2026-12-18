@@ -6,6 +6,7 @@
   <title>cleard. — Egypt's First Bank-Protected Resale Clearing Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap');
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; }
@@ -95,19 +96,18 @@
         ovStagesSub: 'Who acts, where the money sits, and what document you get at each of the 7 stages.',
         ovMoney: 'Money', ovDoc: 'You receive', ovTryBtn: 'Watch how your money is locked, then released',
         vid: {
-          pill: 'See it in action', title: 'How your money is locked, then released',
-          sub: 'A full resale, from verification to payout, in 42 seconds. Press play and turn the voice on.',
-          play: 'Play', pause: 'Pause', soundOn: 'Voice on', soundOff: 'Voice off', full: 'Fullscreen', voiceLang: 'en-US', vo: 'en',
+          pill: 'Interactive 3D Walkthrough', title: 'How your money is locked, then released',
+          sub: 'Watch all six parties coordinate around one bank-held escrow in 3D — drag to rotate.',
+          play: 'Play', pause: 'Pause', full: 'Fullscreen', dragHint: 'Drag to rotate 3D',
           scenes: [
-            ['One safe path for every resale', 'Buyer, seller, broker, developer, bank and tax authority, all coordinated around one bank-held payment.'],
-            ['Step 1 · Verify the unit', 'ID, ownership, and developer approval are checked before any money moves.'],
-            ['Step 2 · Money is locked', 'The buyer pays into a licensed bank escrow account. Nobody can touch it yet.'],
-            ['Step 3 · Transfer and tax', 'The official developer assignment is filed and taxes are calculated automatically.'],
-            ['Step 4 · Money is released', 'Seller, broker, and tax authority are paid at the same moment.'],
-            ['Cleared', 'Verified. Paid. Tax-cleared. The unit is in the buyer name and the seller holds a tax-clearance QR.'],
+            ['Step 1 · Verify the unit', 'Developer confirms Seller ownership and zero arrears before any money moves.'],
+            ['Step 2 · Money gets locked', 'Buyer transfers funds into the licensed Escrow Bank vault. Nobody can touch it yet.'],
+            ['Step 3 · Transfer & tax clearance', 'Official Developer assignment transfers ownership to the Buyer while taxes are calculated.'],
+            ['Step 4 · Instant simultaneous release', 'The vault unlocks — Seller, Broker, and Tax Authority are paid at the exact same moment.'],
+            ['Deal cleard.', 'Verified ownership, guaranteed bank payout, and automatic tax clearance in one place.'],
           ],
           nodes: { buyer: 'Buyer', seller: 'Seller', broker: 'Broker', dev: 'Developer', bank: 'Escrow Bank', state: 'Tax Authority' },
-          L: { checks: ['ID verified', 'Ownership confirmed', 'Developer approved'], unit: 'Unit GA01-001', pay: 'Pay to escrow', confirm: 'Confirm payment', locked: 'Locked in a licensed bank', assigned: 'Ownership transferred', tax: 'Taxes remitted', same: 'All released at the same moment', cleared: 'CLEARED', ill: 'Illustrative figures', cur: 'EGP', qr: 'Tax clearance QR' },
+          L: { cur: 'EGP' },
         },
         ovx: {
           stats: [['0.25%', 'Clearing fee, paid by the broker (split buyer/seller on direct deals)'], ['7', 'Clear steps from verification to payout'], ['2.5% + 5%', 'Taxes paid automatically at closing'], ['4', 'Parties verified: buyer, seller, broker, developer']],
@@ -316,19 +316,18 @@
         ovStagesSub: 'مين بيتحرك، الفلوس فين، وإيه المستند اللي بتستلمه في كل مرحلة من المراحل السبعة.',
         ovMoney: 'الفلوس', ovDoc: 'بتستلم', ovTryBtn: 'شوف إزاي فلوسك بتتحجز وبعدين بتتصرف',
         vid: {
-          pill: 'شوفها بنفسك', title: 'إزاي فلوسك بتتحجز وبعدين بتتصرف',
-          sub: 'عملية ريسيل كاملة، من التوثيق لحد الصرف، في 42 ثانية. دوس تشغيل وفعّل الصوت.',
-          play: 'تشغيل', pause: 'إيقاف مؤقت', soundOn: 'الصوت شغال', soundOff: 'الصوت مقفول', full: 'ملء الشاشة', voiceLang: 'ar-EG', vo: 'ar',
+          pill: 'عرض ثلاثي الأبعاد تفاعلي', title: 'إزاي فلوسك بتتحجز وبعدين بتتصرف',
+          sub: 'شوف الأطراف الستة متنسّقين حوالين حساب الضمان البنكي ثلاثي الأبعاد — اسحب لتدوير المشهد.',
+          play: 'تشغيل', pause: 'إيقاف مؤقت', full: 'ملء الشاشة', dragHint: 'اسحب لتدوير 3D',
           scenes: [
-            ['طريق واحد آمن لكل ريسيل', 'المشتري والبائع والوسيط والمطور والبنك ومصلحة الضرائب، كلهم متنسقين حوالين فلوس محجوزة في البنك.'],
-            ['الخطوة 1 · توثيق الوحدة', 'البطاقة وملكية الوحدة وموافقة المطور بيتم التأكد منهم قبل ما أي فلوس تتحرك.'],
-            ['الخطوة 2 · الفلوس بتتحجز', 'المشتري بيدفع في حساب ضمان في بنك مرخص. مفيش حد يقدر يلمسها لسه.'],
-            ['الخطوة 3 · التنازل والضرائب', 'التنازل الرسمي من المطور بيتسجل والضرائب بتتحسب تلقائياً.'],
-            ['الخطوة 4 · الفلوس بتتصرف', 'البائع والوسيط والضرائب بياخدوا حقهم في نفس اللحظة.'],
-            ['العملية اتقفلت', 'موثّقة، مدفوعة، ومُسدَّدة الضرائب. الوحدة باسم المشتري والبائع معاه مخالصة ضريبية QR.'],
+            ['الخطوة 1 · توثيق الوحدة', 'المطور بيأكد ملكية البائع وخلو الوحدة من المتأخرات قبل ما أي فلوس تتحرك.'],
+            ['الخطوة 2 · الفلوس بتتحجز', 'المشتري بيودع الفلوس في خزنة بنك الضمان المرخص. مفيش حد يقدر يلمسها لسه.'],
+            ['الخطوة 3 · التنازل والضرائب', 'التنازل الرسمي بيتنقل للمشتري والضرائب بتتحسب تلقائياً.'],
+            ['الخطوة 4 · الصرف الفوري للكل', 'الخزنة بتتفتح — البائع والوسيط ومصلحة الضرائب بياخدوا حقهم في نفس اللحظة.'],
+            ['تمّت العملية — cleard.', 'ملكية موثّقة، تحويل بنكي مضمون، ومخالصة ضريبية تلقائية في مكان واحد.'],
           ],
           nodes: { buyer: 'المشتري', seller: 'البائع', broker: 'الوسيط', dev: 'المطور', bank: 'بنك الضمان', state: 'مصلحة الضرائب' },
-          L: { checks: ['البطاقة موثّقة', 'الملكية مؤكدة', 'موافقة المطور'], unit: 'وحدة GA01-001', pay: 'ادفع لحساب الضمان', confirm: 'تأكيد الدفع', locked: 'محجوزة في بنك مرخص', assigned: 'تم نقل الملكية', tax: 'تم توريد الضرائب', same: 'الصرف للكل في نفس اللحظة', cleared: 'تمّت العملية', ill: 'أرقام توضيحية', cur: 'ج.م', qr: 'مخالصة ضريبية QR' },
+          L: { cur: 'ج.م' },
         },
         ovx: {
           stats: [['0.25%', 'رسوم تسوية بيدفعها الوسيط (مناصفة بين الطرفين في العمليات المباشرة)'], ['7', 'خطوات واضحة من التوثيق للصرف'], ['2.5% + 5%', 'ضرائب بتتدفع تلقائياً مع الإغلاق'], ['4', 'أطراف موثّقة: مشتري، بائع، وسيط، مطور']],
@@ -544,7 +543,7 @@
       if (state.tab !== 'overview') { state.tab = 'overview'; render(); }
       const el = document.getElementById('howVideo');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      vid.t = 0; vid.spoken = -1; vid.playing = true; vid.sound = true;
+      vid.t = 0; vid.orbitYaw = 0; vid.orbitPitch = 0; vid.playing = true;
     }
     function setRegRole(r) { state.regRole = r; state.regDone = false; render(); }
     function submitReg(e) { e.preventDefault(); state.regDone = true; render(); }
@@ -978,217 +977,693 @@
     }
 
 
-    // ---------- Cinematic explainer (canvas motion graphics, deterministic timeline + voice-over) ----------
-    const VID_SCENE = 7, VID_N = 6, VID_TOTAL = VID_SCENE * VID_N;
-    const vid = { t: 0, playing: true, sound: false, raf: 0, last: 0, spoken: -1, visible: true, io: null, audio: null };
+    // ---------- Interactive 3D WebGL Explainer (Three.js, clean white studio, 6 cartoon characters) ----------
+    const VID_SCENE = 7, VID_N = 5, VID_TOTAL = VID_SCENE * VID_N;
+    const vid = {
+      t: 0, playing: true, raf: 0, last: 0, visible: true, io: null,
+      renderer: null, scene: null, camera: null, objs: null,
+      drag: false, dragX: 0, dragY: 0, orbitYaw: 0, orbitPitch: 0
+    };
     const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
     const lerp = (a, b, k) => a + (b - a) * k;
-    const ease = (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+    const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
     const seg = (s, a, b) => ease(clamp((s - a) / (b - a)));
-    const NODE = { buyer: [170, 380], dev: [640, 135], bank: [640, 400], seller: [1110, 165], broker: [1110, 350], state: [1110, 535] };
-    const NODE_COL = { buyer: '#3B82F6', dev: '#F59E0B', bank: '#10B981', seller: '#22C55E', broker: '#8B5CF6', state: '#EF4444' };
-    const bez = (a, b, c, d, k) => { const u = 1 - k; return u*u*u*a + 3*u*u*k*b + 3*u*k*k*c + k*k*k*d; };
-    function pathPt(P, k) { return [bez(P[0][0], P[1][0], P[2][0], P[3][0], k), bez(P[0][1], P[1][1], P[2][1], P[3][1], k)]; }
-    function mkPath(from, to, bend) {
-      const [x1, y1] = NODE[from], [x2, y2] = NODE[to];
-      const mx = (x1 + x2) / 2;
-      return [[x1, y1], [mx, y1 + (bend || 0)], [mx, y2 + (bend || 0)], [x2, y2]];
-    }
-    function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-    function wrapText(c, text, maxW) {
-      const words = text.split(' '), lines = []; let cur = '';
-      for (const w of words) { const t = cur ? cur + ' ' + w : w; if (c.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
-      if (cur) lines.push(cur); return lines;
-    }
-    function coin(c, x, y, r, a) {
-      c.save(); c.globalAlpha = clamp(a); const g = c.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r);
-      g.addColorStop(0, '#FEF3C7'); g.addColorStop(.5, '#FBBF24'); g.addColorStop(1, '#B45309');
-      c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.strokeStyle = '#92400E'; c.lineWidth = 1.5; c.stroke();
-      c.fillStyle = '#92400E'; c.font = `800 ${r}px Inter, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('E', x, y + 1); c.restore();
-    }
-    function stream(c, P, s, a, b, n, speed, color, r) {
-      const on = seg(s, a, a + .4) * (1 - seg(s, b - .4, b)); if (on <= 0) return;
-      for (let i = 0; i < n; i++) {
-        const k = ((s * speed + i / n) % 1), [x, y] = pathPt(P, k), al = on * Math.sin(Math.PI * k);
-        if (color) { c.save(); c.globalAlpha = al * .35; c.fillStyle = color; c.beginPath(); c.arc(x, y, r * 2.2, 0, 7); c.fill(); c.restore(); }
-        coin(c, x, y, r, al * 1.6);
+    const fmtN = (n) => Math.round(n).toLocaleString('en-US');
+
+    const V3_POS = {
+      bank:   [0, 0, 0],
+      buyer:  [-4.2, 0, 0.9],
+      seller: [4.2, 0, 0.9],
+      broker: [2.1, 0, 2.55],
+      dev:    [-2.7, 0, -2.5],
+      state:  [2.7, 0, -2.5],
+    };
+
+    function v3BuildScene() {
+      const T3 = window.THREE;
+      const scene = new T3.Scene();
+      scene.background = new T3.Color(0xF8FAFC);
+      scene.fog = new T3.Fog(0xF8FAFC, 18, 36);
+
+      // Studio lighting
+      const hemi = new T3.HemisphereLight(0xFFFFFF, 0xCBD5E1, 0.95);
+      scene.add(hemi);
+      const key = new T3.DirectionalLight(0xFFFDF8, 0.85);
+      key.position.set(7, 13, 9);
+      key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024);
+      key.shadow.camera.near = 2;
+      key.shadow.camera.far = 32;
+      key.shadow.camera.left = -9;
+      key.shadow.camera.right = 9;
+      key.shadow.camera.top = 9;
+      key.shadow.camera.bottom = -9;
+      key.shadow.bias = -0.0008;
+      scene.add(key);
+      const fill = new T3.DirectionalLight(0xDBEAFE, 0.45);
+      fill.position.set(-8, 6, -6);
+      scene.add(fill);
+
+      // Clean white studio floor & subtle circular stage disc
+      const floor = new T3.Mesh(
+        new T3.CircleGeometry(18, 64),
+        new T3.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.92, metalness: 0.0 })
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = -0.02;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      const stage = new T3.Mesh(
+        new T3.CylinderGeometry(6.3, 6.5, 0.14, 64),
+        new T3.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.65, metalness: 0.05 })
+      );
+      stage.position.y = -0.07;
+      stage.receiveShadow = true;
+      scene.add(stage);
+
+      const stageRing = new T3.Mesh(
+        new T3.RingGeometry(6.22, 6.32, 64),
+        new T3.MeshBasicMaterial({ color: 0xE2E8F0, side: T3.DoubleSide })
+      );
+      stageRing.rotation.x = -Math.PI / 2;
+      stageRing.position.y = 0.005;
+      scene.add(stageRing);
+
+      // Helper: stylized 3D cartoon character
+      function makeChar(shirtHex, accentHex, propType) {
+        const g = new T3.Group();
+        const skinMat = new T3.MeshStandardMaterial({ color: 0xFCD9B6, roughness: 0.55 });
+        const shirtMat = new T3.MeshStandardMaterial({ color: shirtHex, roughness: 0.42, metalness: 0.05 });
+        const darkMat = new T3.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.5 });
+        const whiteMat = new T3.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.4 });
+        const accentMat = new T3.MeshStandardMaterial({ color: accentHex, roughness: 0.35, metalness: 0.15 });
+
+        // Base disc shadow pad
+        const pad = new T3.Mesh(
+          new T3.CylinderGeometry(0.62, 0.66, 0.08, 28),
+          new T3.MeshStandardMaterial({ color: 0xF1F5F9, roughness: 0.8 })
+        );
+        pad.position.y = 0.04;
+        pad.receiveShadow = true;
+        g.add(pad);
+
+        const bodyGroup = new T3.Group();
+        g.add(bodyGroup);
+
+        // Torso (rounded pill)
+        const torso = new T3.Mesh(new T3.CylinderGeometry(0.32, 0.42, 0.78, 24), shirtMat);
+        torso.position.y = 0.62;
+        torso.castShadow = true;
+        bodyGroup.add(torso);
+        const shoulders = new T3.Mesh(new T3.SphereGeometry(0.32, 20, 16), shirtMat);
+        shoulders.position.y = 0.98;
+        shoulders.scale.set(1.05, 0.7, 0.9);
+        shoulders.castShadow = true;
+        bodyGroup.add(shoulders);
+
+        // Cute legs/feet
+        [-0.14, 0.14].forEach((lx) => {
+          const leg = new T3.Mesh(new T3.CylinderGeometry(0.1, 0.1, 0.28, 14), darkMat);
+          leg.position.set(lx, 0.18, 0);
+          leg.castShadow = true;
+          bodyGroup.add(leg);
+        });
+
+        // Head
+        const head = new T3.Mesh(new T3.SphereGeometry(0.34, 24, 20), skinMat);
+        head.position.y = 1.44;
+        head.castShadow = true;
+        bodyGroup.add(head);
+
+        // Hair cap
+        const hair = new T3.Mesh(new T3.SphereGeometry(0.355, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), darkMat);
+        hair.position.y = 1.47;
+        hair.rotation.x = -0.22;
+        hair.castShadow = true;
+        bodyGroup.add(hair);
+
+        // Expressive eyes
+        [-0.11, 0.11].forEach((ex) => {
+          const eye = new T3.Mesh(new T3.SphereGeometry(0.042, 12, 12), darkMat);
+          eye.position.set(ex, 1.44, 0.3);
+          bodyGroup.add(eye);
+          const glint = new T3.Mesh(new T3.SphereGeometry(0.014, 8, 8), whiteMat);
+          glint.position.set(ex + 0.015, 1.455, 0.335);
+          bodyGroup.add(glint);
+        });
+
+        // Arms
+        [-0.4, 0.4].forEach((ax) => {
+          const arm = new T3.Mesh(new T3.CylinderGeometry(0.085, 0.08, 0.46, 14), shirtMat);
+          arm.position.set(ax, 0.78, 0.04);
+          arm.rotation.z = ax < 0 ? 0.25 : -0.25;
+          arm.castShadow = true;
+          bodyGroup.add(arm);
+          const hand = new T3.Mesh(new T3.SphereGeometry(0.09, 12, 12), skinMat);
+          hand.position.set(ax * 1.12, 0.55, 0.08);
+          bodyGroup.add(hand);
+        });
+
+        // Role-specific 3D prop
+        if (propType === 'phone') {
+          const phone = new T3.Mesh(new T3.BoxGeometry(0.18, 0.3, 0.04), darkMat);
+          phone.position.set(0.45, 0.72, 0.24);
+          phone.rotation.y = -0.4;
+          phone.castShadow = true;
+          bodyGroup.add(phone);
+          const scr = new T3.Mesh(new T3.PlaneGeometry(0.14, 0.24), new T3.MeshBasicMaterial({ color: 0x34D399 }));
+          scr.position.set(0.45, 0.72, 0.262);
+          scr.rotation.y = -0.4;
+          bodyGroup.add(scr);
+        } else if (propType === 'briefcase') {
+          const br = new T3.Mesh(new T3.BoxGeometry(0.4, 0.28, 0.14), accentMat);
+          br.position.set(0.54, 0.44, 0.1);
+          br.castShadow = true;
+          bodyGroup.add(br);
+        } else if (propType === 'tower') {
+          const tower = new T3.Mesh(new T3.BoxGeometry(0.75, 1.55, 0.75), new T3.MeshStandardMaterial({ color: 0xE2E8F0, roughness: 0.4 }));
+          tower.position.set(-0.95, 0.78, -0.2);
+          tower.castShadow = true;
+          tower.receiveShadow = true;
+          g.add(tower);
+          const roof = new T3.Mesh(new T3.BoxGeometry(0.82, 0.1, 0.82), accentMat);
+          roof.position.set(-0.95, 1.58, -0.2);
+          g.add(roof);
+          for (let r = 0; r < 4; r++) {
+            for (let c = 0; c < 2; c++) {
+              const win = new T3.Mesh(new T3.BoxGeometry(0.18, 0.2, 0.04), new T3.MeshStandardMaterial({ color: 0x38BDF8, roughness: 0.2 }));
+              win.position.set(-1.12 + c * 0.34, 0.36 + r * 0.32, 0.18);
+              g.add(win);
+            }
+          }
+        } else if (propType === 'gov') {
+          const base = new T3.Mesh(new T3.BoxGeometry(1.1, 0.16, 0.8), new T3.MeshStandardMaterial({ color: 0xCBD5E1, roughness: 0.5 }));
+          base.position.set(1.05, 0.08, -0.2);
+          g.add(base);
+          for (let i = 0; i < 3; i++) {
+            const col = new T3.Mesh(new T3.CylinderGeometry(0.08, 0.09, 0.85, 14), whiteMat);
+            col.position.set(0.72 + i * 0.33, 0.58, -0.2);
+            col.castShadow = true;
+            g.add(col);
+          }
+          const ped = new T3.Mesh(new T3.ConeGeometry(0.76, 0.38, 4), accentMat);
+          ped.position.set(1.05, 1.18, -0.2);
+          ped.rotation.y = Math.PI / 4;
+          ped.castShadow = true;
+          g.add(ped);
+        } else if (propType === 'house') {
+          const hBase = new T3.Mesh(new T3.BoxGeometry(0.62, 0.52, 0.56), whiteMat);
+          hBase.position.set(0.95, 0.26, -0.1);
+          hBase.castShadow = true;
+          g.add(hBase);
+          const hRoof = new T3.Mesh(new T3.ConeGeometry(0.52, 0.36, 4), accentMat);
+          hRoof.position.set(0.95, 0.7, -0.1);
+          hRoof.rotation.y = Math.PI / 4;
+          hRoof.castShadow = true;
+          g.add(hRoof);
+        }
+
+        // Glow ring at feet for active state
+        const ring = new T3.Mesh(
+          new T3.RingGeometry(0.68, 0.82, 32),
+          new T3.MeshBasicMaterial({ color: shirtHex, transparent: true, opacity: 0.0, side: T3.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.02;
+        g.add(ring);
+
+        return { group: g, body: bodyGroup, ring };
       }
-    }
-    function drawPath(c, P, alpha, col, w, dash) {
-      c.save(); c.globalAlpha = alpha; c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash || []); c.beginPath(); c.moveTo(...P[0]); c.bezierCurveTo(...P[1], ...P[2], ...P[3]); c.stroke(); c.restore();
-    }
-    function icon(c, type, x, y, col) {
-      c.save(); c.translate(x, y); c.fillStyle = '#fff'; c.strokeStyle = '#fff'; c.lineWidth = 4; c.lineCap = 'round'; c.lineJoin = 'round';
-      if (type === 'buyer' || type === 'seller') { c.beginPath(); c.arc(0, -12, 11, 0, 7); c.fill(); c.beginPath(); c.arc(0, 26, 22, Math.PI, 0); c.fill(); }
-      else if (type === 'broker') { rr(c, -22, -10, 44, 32, 6); c.stroke(); c.beginPath(); c.moveTo(-9, -10); c.lineTo(-9, -18); c.lineTo(9, -18); c.lineTo(9, -10); c.stroke(); c.beginPath(); c.moveTo(-22, 4); c.lineTo(22, 4); c.stroke(); }
-      else if (type === 'dev') { c.fillRect(-18, -22, 36, 46); c.fillStyle = col; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) c.fillRect(-12 + j * 10, -16 + i * 14, 6, 8); }
-      else if (type === 'state') { c.beginPath(); c.moveTo(-26, -8); c.lineTo(0, -24); c.lineTo(26, -8); c.closePath(); c.fill(); for (let i = 0; i < 4; i++) c.fillRect(-21 + i * 13, -4, 7, 26); c.fillRect(-28, 24, 56, 5); }
-      c.restore();
-    }
-    function node(c, type, label, active, t) {
-      const [x, y] = NODE[type], col = NODE_COL[type], R = 54;
-      c.save(); c.globalAlpha = .35 + .65 * active;
-      if (active > .05) { const pul = 1 + Math.sin(t * 4) * .04, g = c.createRadialGradient(x, y, 20, x, y, 110 * pul); g.addColorStop(0, col + '88'); g.addColorStop(1, col + '00'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 110 * pul, 0, 7); c.fill(); }
-      c.fillStyle = col; c.beginPath(); c.arc(x, y, R, 0, 7); c.fill(); c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.55)'; c.stroke();
-      icon(c, type, x, y, col);
-      c.fillStyle = '#fff'; c.font = '700 22px Cairo, Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(label, x, y + R + 32); c.restore();
-    }
-    function vault(c, label, t, state, active) {
-      const [x, y] = NODE.bank; c.save(); c.globalAlpha = .4 + .6 * active;
-      if (active > .05) { const g = c.createRadialGradient(x, y, 40, x, y, 190); g.addColorStop(0, '#10B98166'); g.addColorStop(1, '#10B98100'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 190, 0, 7); c.fill(); }
-      c.fillStyle = '#0B1B3A'; rr(c, x - 110, y - 100, 220, 200, 26); c.fill(); c.lineWidth = 5; c.strokeStyle = '#34D399'; c.stroke();
-      c.fillStyle = '#12305F'; rr(c, x - 90, y - 80, 180, 160, 18); c.fill();
-      c.save(); c.translate(x, y); c.rotate(state.dial); c.strokeStyle = '#A7F3D0'; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, 46, 0, 7); c.stroke();
-      for (let i = 0; i < 8; i++) { c.rotate(Math.PI / 4); c.beginPath(); c.moveTo(30, 0); c.lineTo(46, 0); c.stroke(); } c.restore();
-      c.fillStyle = '#34D399'; c.beginPath(); c.arc(x, y, 14, 0, 7); c.fill();
-      const open = state.open; c.strokeStyle = open ? '#34D399' : '#FBBF24'; c.lineWidth = 7; c.beginPath();
-      if (open) { c.arc(x + 16, y - 124, 14, Math.PI, 0); c.moveTo(x + 2, y - 124); c.lineTo(x + 2, y - 106); } else { c.arc(x, y - 124, 16, Math.PI, 0); c.lineTo(x + 16, y - 106); c.moveTo(x - 16, y - 124); c.lineTo(x - 16, y - 106); }
-      c.stroke(); c.fillStyle = open ? '#34D399' : '#FBBF24'; rr(c, x - 24, y - 108, 48, 30, 7); c.fill();
-      c.fillStyle = '#fff'; c.font = '700 22px Cairo, Inter, sans-serif'; c.textAlign = 'center'; c.fillText(label, x, y + 138); c.restore();
-    }
-    function chip(c, x, y, text, col, a, font) {
-      if (a <= 0) return; c.save(); c.globalAlpha = a; c.font = font || '700 20px Cairo, Inter, sans-serif'; const w = c.measureText(text).width + 36;
-      c.fillStyle = col; rr(c, x - w / 2, y - 20, w, 40, 20); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, x, y + 1); c.restore();
-    }
-    function docCard(c, x, y, col) {
-      c.save(); c.translate(x, y); c.rotate(-.08); c.fillStyle = '#fff'; rr(c, -34, -42, 68, 84, 8); c.fill();
-      c.fillStyle = col; c.fillRect(-24, -30, 48, 7); c.fillStyle = '#CBD5E1'; for (let i = 0; i < 4; i++) c.fillRect(-24, -14 + i * 12, 48 - i * 8, 5); c.restore();
-    }
-    function tick(c, x, y, r, prog, col) {
-      if (prog <= 0) return; c.save(); c.fillStyle = col; c.globalAlpha = clamp(prog * 3); c.beginPath(); c.arc(x, y, r * ease(clamp(prog * 2)), 0, 7); c.fill();
-      c.strokeStyle = '#fff'; c.lineWidth = r * .22; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath();
-      const p1 = [x - r * .4, y + r * .02], p2 = [x - r * .1, y + r * .32], p3 = [x + r * .45, y - r * .3], k = clamp(prog * 1.4 - .3);
-      c.moveTo(...p1); if (k < .4) c.lineTo(lerp(p1[0], p2[0], k / .4), lerp(p1[1], p2[1], k / .4)); else { c.lineTo(...p2); c.lineTo(lerp(p2[0], p3[0], (k - .4) / .6), lerp(p2[1], p3[1], (k - .4) / .6)); } c.stroke(); c.restore();
-    }
-    function fmtN(n) { return Math.round(n).toLocaleString('en-US'); }
-    function vidDraw(t) {
-      const cv = document.getElementById('vidCanvas'); if (!cv) return;
-      const c = cv.getContext('2d'), T = I18N[state.lang], V = T.vid, L = V.L, ar = state.lang === 'ar';
-      const idx = Math.min(VID_N - 1, Math.floor(t / VID_SCENE)), s = t - idx * VID_SCENE;
-      c.setTransform(cv.width / 1280, 0, 0, cv.height / 720, 0, 0); c.setLineDash([]); c.textBaseline = 'alphabetic';
-      const bg = c.createLinearGradient(0, 0, 1280, 720); bg.addColorStop(0, '#07122B'); bg.addColorStop(1, '#0F2347'); c.fillStyle = bg; c.fillRect(0, 0, 1280, 720);
-      c.save(); c.globalAlpha = .08; c.strokeStyle = '#7DD3FC'; c.lineWidth = 1; const off = (t * 12) % 48;
-      for (let x = -48 + off; x < 1280; x += 48) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 720); c.stroke(); } for (let y = -48 + off; y < 720; y += 48) { c.beginPath(); c.moveTo(0, y); c.lineTo(1280, y); c.stroke(); } c.restore();
-      for (let i = 0; i < 26; i++) { const px = (i * 173 + t * (6 + i % 5)) % 1280, py = (i * 97 + Math.sin(t + i) * 20 + 720) % 720; c.fillStyle = 'rgba(52,211,153,.25)'; c.beginPath(); c.arc(px, py, 1.5 + (i % 3), 0, 7); c.fill(); }
-      const act = (n) => [1, n === 'seller' || n === 'dev' ? 1 : 0, n === 'buyer' || n === 'bank' ? 1 : 0, n === 'dev' || n === 'buyer' || n === 'state' || n === 'bank' ? 1 : 0, n === 'bank' || n === 'seller' || n === 'broker' || n === 'state' ? 1 : 0, 1][idx];
-      const fadeIn = seg(s, 0, .8), P = { bs: mkPath('buyer', 'bank', 0), sb: mkPath('bank', 'seller', 0), br: mkPath('bank', 'broker', 0), st: mkPath('bank', 'state', 0), ds: mkPath('seller', 'dev', 0), db: mkPath('dev', 'buyer', -40), dbank: mkPath('dev', 'bank', 0) };
-      [P.bs, P.sb, P.br, P.st, P.dbank].forEach((p) => drawPath(c, p, .22 * (idx === 0 ? fadeIn : 1), '#7DD3FC', 2, [6, 8]));
-      const vs = { dial: t * (idx === 4 ? 1.2 : .6), open: idx === 5 || (idx === 4 && s > .5) };
-      vault(c, V.nodes.bank, t, vs, idx === 0 ? fadeIn : idx === 1 ? .35 : 1);
-      ['buyer', 'seller', 'broker', 'dev', 'state'].forEach((n) => node(c, n, V.nodes[n], idx === 0 ? fadeIn : act(n), t));
-      if (idx === 0) { chip(c, 640, 610, L.ill, 'rgba(255,255,255,.14)', seg(s, 2, 3), '600 17px Cairo, Inter, sans-serif'); stream(c, P.bs, s, 1.5, 7, 4, .35, null, 11); stream(c, P.sb, s, 3, 7, 3, .3, null, 9); }
-      if (idx === 1) {
-        const k = seg(s, .6, 2.6), [px, py] = pathPt(P.ds, k); if (k < 1) docCard(c, px, py, '#3B82F6');
-        const ckx = 300, cky = 568; c.save(); c.globalAlpha = seg(s, 2.6, 3.2); c.fillStyle = 'rgba(255,255,255,.08)'; rr(c, ckx - 200, cky - 60, 400, 124, 18); c.fill(); c.restore();
-        L.checks.forEach((tx, i) => { const y = cky - 30 + i * 38, pr = seg(s, 3.2 + i, 4 + i); c.save(); c.globalAlpha = seg(s, 2.8, 3.4); c.fillStyle = '#E2E8F0'; c.font = '600 22px Cairo, Inter, sans-serif'; c.textAlign = ar ? 'right' : 'left'; c.fillText(tx, ar ? ckx + 160 : ckx - 160, y + 8); c.restore(); tick(c, ar ? ckx - 175 : ckx + 175, y, 15, pr, '#22C55E'); });
-        chip(c, NODE.dev[0] + 190, NODE.dev[1], L.unit, '#B45309', seg(s, 1, 1.8));
-        tick(c, NODE.dev[0] + 52, NODE.dev[1] - 46, 22, seg(s, 5.2, 6.2), '#22C55E');
+
+      // Central 3D Escrow Bank Vault
+      const vaultGroup = new T3.Group();
+      const navyMat = new T3.MeshStandardMaterial({ color: 0x0F2347, roughness: 0.35, metalness: 0.25 });
+      const silverMat = new T3.MeshStandardMaterial({ color: 0xE2E8F0, roughness: 0.25, metalness: 0.65 });
+      const emeraldMat = new T3.MeshStandardMaterial({ color: 0x10B981, roughness: 0.3, metalness: 0.2, emissive: 0x065F46, emissiveIntensity: 0.2 });
+
+      const vBase = new T3.Mesh(new T3.CylinderGeometry(1.55, 1.68, 0.2, 40), silverMat);
+      vBase.position.y = 0.1;
+      vBase.receiveShadow = true;
+      vaultGroup.add(vBase);
+
+      const vBody = new T3.Mesh(new T3.BoxGeometry(2.1, 1.9, 1.7), navyMat);
+      vBody.position.y = 1.15;
+      vBody.castShadow = true;
+      vBody.receiveShadow = true;
+      vaultGroup.add(vBody);
+
+      // Vault door frame
+      const vFrame = new T3.Mesh(new T3.BoxGeometry(1.65, 1.48, 0.14), silverMat);
+      vFrame.position.set(0, 1.15, 0.86);
+      vaultGroup.add(vFrame);
+
+      // Vault door wheel
+      const wheelGroup = new T3.Group();
+      wheelGroup.position.set(0, 1.15, 0.96);
+      const wheelRing = new T3.Mesh(new T3.TorusGeometry(0.42, 0.06, 14, 32), emeraldMat);
+      wheelGroup.add(wheelRing);
+      for (let i = 0; i < 4; i++) {
+        const spoke = new T3.Mesh(new T3.CylinderGeometry(0.035, 0.035, 0.8, 10), silverMat);
+        spoke.rotation.z = (i * Math.PI) / 4;
+        wheelGroup.add(spoke);
       }
-      if (idx === 2) {
-        const [bx, by] = NODE.buyer, a = seg(s, .2, .9); c.save(); c.globalAlpha = a; c.translate(bx + 10, by - 190 + (1 - a) * 30);
-        c.fillStyle = '#0B1220'; rr(c, -80, -80, 160, 190, 26); c.fill(); c.lineWidth = 4; c.strokeStyle = '#94A3B8'; c.stroke(); c.fillStyle = '#fff'; rr(c, -68, -64, 136, 160, 14); c.fill();
-        c.fillStyle = '#0F2347'; c.font = '700 14px Cairo, Inter, sans-serif'; c.textAlign = 'center'; c.fillText(L.pay, 0, -38);
-        c.fillStyle = '#059669'; c.font = '800 20px Inter, sans-serif'; c.fillText('12,500,000', 0, -4); c.fillStyle = '#64748B'; c.font = '600 12px Cairo, Inter, sans-serif'; c.fillText(L.cur, 0, 14);
-        const pressed = s > 1.2; c.fillStyle = pressed ? '#047857' : '#10B981'; rr(c, -56, 40, 112, 36, 12); c.fill(); c.fillStyle = '#fff'; c.font = '700 12px Cairo, Inter, sans-serif'; c.fillText(L.confirm, 0, 63);
-        if (pressed) { c.strokeStyle = '#10B98188'; c.lineWidth = 3; c.beginPath(); c.arc(0, 58, 18 + ((s - 1.2) * 60) % 40, 0, 7); c.stroke(); } c.restore();
-        stream(c, P.bs, s, 1.4, 4.4, 9, .5, '#FBBF24', 12);
-        const amt = lerp(0, 12500000, seg(s, 1.6, 4.4)); c.save(); c.globalAlpha = seg(s, 1.4, 2); c.fillStyle = '#34D399'; c.font = '800 38px Inter, sans-serif'; c.textAlign = 'center'; c.fillText(fmtN(amt) + ' ' + (ar ? 'ج.م' : 'EGP'), 640, 580); c.restore();
-        chip(c, 640, 622, '🔒 ' + L.locked, '#B45309', seg(s, 4.4, 5.2));
+      const hub = new T3.Mesh(new T3.CylinderGeometry(0.12, 0.12, 0.12, 18), emeraldMat);
+      hub.rotation.x = Math.PI / 2;
+      wheelGroup.add(hub);
+      vaultGroup.add(wheelGroup);
+
+      // 3D Padlock on top of Vault (visibly locks & unlocks!)
+      const lockGroup = new T3.Group();
+      lockGroup.position.set(0, 2.45, 0);
+      const lockMat = new T3.MeshStandardMaterial({ color: 0xF59E0B, roughness: 0.28, metalness: 0.45, emissive: 0xB45309, emissiveIntensity: 0.18 });
+      const lockBody = new T3.Mesh(new T3.BoxGeometry(0.68, 0.52, 0.28), lockMat);
+      lockBody.castShadow = true;
+      lockGroup.add(lockBody);
+      const shacklePivot = new T3.Group();
+      shacklePivot.position.set(-0.18, 0.24, 0);
+      const shackle = new T3.Mesh(new T3.TorusGeometry(0.2, 0.06, 12, 24, Math.PI), silverMat);
+      shackle.position.set(0.18, 0.02, 0);
+      shacklePivot.add(shackle);
+      lockGroup.add(shacklePivot);
+      vaultGroup.add(lockGroup);
+
+      const vaultHalo = new T3.Mesh(
+        new T3.RingGeometry(1.75, 1.98, 48),
+        new T3.MeshBasicMaterial({ color: 0x10B981, transparent: true, opacity: 0.25, side: T3.DoubleSide })
+      );
+      vaultHalo.rotation.x = -Math.PI / 2;
+      vaultHalo.position.y = 0.02;
+      vaultGroup.add(vaultHalo);
+      scene.add(vaultGroup);
+
+      // Build all 5 character actors around the Vault
+      const chars = {
+        buyer:  makeChar(0x2563EB, 0x1D4ED8, 'phone'),
+        seller: makeChar(0x10B981, 0x059669, 'house'),
+        broker: makeChar(0x7C3AED, 0x5B21B6, 'briefcase'),
+        dev:    makeChar(0xF59E0B, 0xD97706, 'tower'),
+        state:  makeChar(0xDC2626, 0x991B1B, 'gov'),
+      };
+      Object.entries(chars).forEach(([k, obj]) => {
+        const [x, y, z] = V3_POS[k];
+        obj.group.position.set(x, y, z);
+        obj.group.lookAt(0, 0, 0);
+        scene.add(obj.group);
+      });
+
+      // Subtle connecting floor arcs
+      function makeArcLine(fromKey, toKey, color) {
+        const a = new T3.Vector3(...V3_POS[fromKey]).setY(0.05);
+        const b = new T3.Vector3(...V3_POS[toKey]).setY(0.05);
+        const mid = a.clone().lerp(b, 0.5).setY(0.06);
+        const curve = new T3.QuadraticBezierCurve3(a, mid, b);
+        const geo = new T3.BufferGeometry().setFromPoints(curve.getPoints(28));
+        const mat = new T3.LineBasicMaterial({ color, transparent: true, opacity: 0.28 });
+        const line = new T3.Line(geo, mat);
+        scene.add(line);
+        return line;
       }
-      if (idx === 3) {
-        const k = seg(s, .5, 2.4), [px, py] = pathPt(P.db, k); if (k < 1) docCard(c, px, py, '#F59E0B'); else tick(c, NODE.buyer[0] + 52, NODE.buyer[1] - 46, 22, seg(s, 2.4, 3.2), '#22C55E');
-        chip(c, NODE.buyer[0] + 40, NODE.buyer[1] - 120, L.assigned, '#15803D', seg(s, 2.6, 3.4));
-        stream(c, P.st, s, 3, 6.6, 6, .5, '#F87171', 10);
-        c.save(); c.globalAlpha = seg(s, 3.4, 4.2); c.fillStyle = '#FCA5A5'; c.font = '800 32px Inter, sans-serif'; c.textAlign = 'center'; c.fillText(fmtN(lerp(0, 337500, seg(s, 3.4, 6))), 900, 600); c.restore();
-        chip(c, NODE.state[0], NODE.state[1] - 100, L.tax, '#B91C1C', seg(s, 5.4, 6.2));
+      makeArcLine('buyer', 'bank', 0x3B82F6);
+      makeArcLine('bank', 'seller', 0x10B981);
+      makeArcLine('bank', 'broker', 0x8B5CF6);
+      makeArcLine('bank', 'state', 0xEF4444);
+      makeArcLine('dev', 'bank', 0xF59E0B);
+
+      // 3D Gold Coin pool for smooth arcing streams
+      const coinGeo = new T3.CylinderGeometry(0.24, 0.24, 0.08, 22);
+      const coinMat = new T3.MeshStandardMaterial({ color: 0xFBBF24, roughness: 0.22, metalness: 0.72, emissive: 0xB45309, emissiveIntensity: 0.12 });
+      const coins = [];
+      for (let i = 0; i < 24; i++) {
+        const m = new T3.Mesh(coinGeo, coinMat);
+        m.castShadow = true;
+        m.visible = false;
+        scene.add(m);
+        coins.push(m);
       }
-      if (idx === 4) {
-        [[P.sb, 'seller', 11540000, '#22C55E', 14], [P.br, 'broker', 480000, '#8B5CF6', 10], [P.st, 'state', 337500, '#EF4444', 9]].forEach(([pp, who, amt, col, r]) => {
-          stream(c, pp, s, .9, 6.4, who === 'seller' ? 10 : 6, .55, col, r);
-          const [nx, ny] = NODE[who]; c.save(); c.globalAlpha = seg(s, 1.2, 2); c.fillStyle = col; c.font = '800 26px Inter, sans-serif'; c.textAlign = 'right'; c.fillText(fmtN(amt * seg(s, 1.2, 5.6)), nx - 70, ny - 34); c.restore(); });
-        chip(c, 640, 622, L.same, '#047857', seg(s, 2.6, 3.4));
+
+      // 3D Flying Document / Property Key (for Scene 1 & Scene 3)
+      const deedGroup = new T3.Group();
+      const deedFrame = new T3.Mesh(new T3.BoxGeometry(0.76, 0.94, 0.05), navyMat);
+      deedFrame.castShadow = true;
+      deedGroup.add(deedFrame);
+      const deedPaper = new T3.Mesh(new T3.BoxGeometry(0.64, 0.82, 0.07), new T3.MeshStandardMaterial({ color: 0xFEF9C3, roughness: 0.35 }));
+      deedGroup.add(deedPaper);
+      const deedSeal = new T3.Mesh(new T3.CylinderGeometry(0.14, 0.14, 0.08, 18), emeraldMat);
+      deedSeal.rotation.x = Math.PI / 2;
+      deedSeal.position.set(0.14, -0.2, 0.03);
+      deedGroup.add(deedSeal);
+      deedGroup.visible = false;
+      scene.add(deedGroup);
+
+      // Celebratory 3D Emerald Shield/Badge over Vault for Scene 5
+      const checkGroup = new T3.Group();
+      checkGroup.position.set(0, 3.35, 0);
+      const checkDisc = new T3.Mesh(new T3.CylinderGeometry(0.75, 0.75, 0.16, 36), emeraldMat);
+      checkDisc.rotation.x = Math.PI / 2;
+      checkDisc.castShadow = true;
+      checkGroup.add(checkDisc);
+      const bar1 = new T3.Mesh(new T3.BoxGeometry(0.32, 0.11, 0.22), new T3.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.3 }));
+      bar1.position.set(-0.16, -0.05, 0.02);
+      bar1.rotation.z = -Math.PI / 4;
+      checkGroup.add(bar1);
+      const bar2 = new T3.Mesh(new T3.BoxGeometry(0.58, 0.11, 0.22), new T3.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.3 }));
+      bar2.position.set(0.12, 0.06, 0.02);
+      bar2.rotation.z = Math.PI / 4;
+      checkGroup.add(bar2);
+      checkGroup.scale.set(0.001, 0.001, 0.001);
+      checkGroup.visible = false;
+      scene.add(checkGroup);
+
+      return { scene, objs: { chars, vaultGroup, wheelGroup, lockGroup, lockMat, shacklePivot, vaultHalo, coins, deedGroup, checkGroup } };
+    }
+
+    function v3ArcPos(fromKey, toKey, k, height) {
+      const a = V3_POS[fromKey], b = V3_POS[toKey];
+      const x = lerp(a[0], b[0], k);
+      const z = lerp(a[2], b[2], k);
+      const y = lerp(1.3, 1.3, k) + Math.sin(Math.PI * k) * height;
+      return [x, y, z];
+    }
+
+    // Smooth camera targets per scene [camX, camY, camZ, lookX, lookY, lookZ]
+    const V3_CAMS = [
+      [-0.8, 6.2, 11.4, -0.2, 0.6, -0.2], // Scene 1: Verify Unit
+      [-1.3, 5.8, 10.8, -0.7, 0.7,  0.2], // Scene 2: Money Locked
+      [-0.5, 6.2, 11.2, -0.3, 0.7, -0.2], // Scene 3: Transfer & Tax
+      [ 1.3, 6.0, 11.2,  0.7, 0.7,  0.2], // Scene 4: Money Released
+      [ 0.0, 6.8, 12.2,  0.0, 0.9,  0.0], // Scene 5: Cleared! Hero overview
+    ];
+
+    function vidUpdate3D(t) {
+      if (!vid.renderer || !vid.scene || !vid.camera || !vid.objs) return;
+      const T3 = window.THREE;
+      const O = vid.objs;
+      const idx = Math.min(VID_N - 1, Math.floor(t / VID_SCENE));
+      const s = t - idx * VID_SCENE;
+      const nextIdx = (idx + 1) % VID_N;
+
+      // Smooth camera transition between scenes + user drag orbit
+      const blend = seg(s, VID_SCENE - 1.1, VID_SCENE);
+      const cA = V3_CAMS[idx], cB = V3_CAMS[nextIdx];
+      const cx = lerp(cA[0], cB[0], blend);
+      const cy = lerp(cA[1], cB[1], blend);
+      const cz = lerp(cA[2], cB[2], blend);
+      const lx = lerp(cA[3], cB[3], blend);
+      const ly = lerp(cA[4], cB[4], blend);
+      const lz = lerp(cA[5], cB[5], blend);
+
+      // Gentle ambient sway + user orbit offset
+      const sway = Math.sin(t * 0.45) * 0.12 + vid.orbitYaw;
+      const dx = cx - lx, dz = cz - lz;
+      const rx = lx + dx * Math.cos(sway) - dz * Math.sin(sway);
+      const rz = lz + dx * Math.sin(sway) + dz * Math.cos(sway);
+      vid.camera.position.set(rx, clamp(cy + vid.orbitPitch, 2.8, 10.5), rz);
+      vid.camera.lookAt(lx, ly, lz);
+
+      // Active roles per scene
+      const activeSet = [
+        { dev: 1, seller: 1, buyer: 1 },
+        { buyer: 1, bank: 1 },
+        { dev: 1, buyer: 1, state: 1, bank: 1 },
+        { bank: 1, seller: 1, broker: 1, state: 1 },
+        { bank: 1, buyer: 1, seller: 1, broker: 1, dev: 1, state: 1 },
+      ][idx];
+
+      // Character idle bob & active ring glow
+      Object.entries(O.chars).forEach(([k, ch], i) => {
+        const isAct = !!activeSet[k];
+        const amp = idx === 4 ? 0.14 : (isAct ? 0.08 : 0.025);
+        ch.body.position.y = Math.abs(Math.sin(t * (idx === 4 ? 4.2 : 2.6) + i * 1.1)) * amp;
+        ch.ring.material.opacity = isAct ? (0.45 + Math.sin(t * 4 + i) * 0.18) : 0.06;
+      });
+
+      // Vault & padlock animation
+      const unlocked = (idx === 3 && s > 0.7) || idx === 4;
+      O.wheelGroup.rotation.z = t * (idx === 1 || idx === 3 ? 2.2 : 0.45);
+      const shackleTarget = unlocked ? -0.95 : 0;
+      O.shacklePivot.rotation.z = lerp(O.shacklePivot.rotation.z, shackleTarget, 0.16);
+      O.lockGroup.position.y = 2.45 + (unlocked ? 0.14 : 0) + Math.sin(t * 2.5) * 0.03;
+      O.lockMat.color.setHex(unlocked ? 0x10B981 : 0xF59E0B);
+      O.lockMat.emissive.setHex(unlocked ? 0x047857 : 0xB45309);
+      O.vaultHalo.material.color.setHex(unlocked ? 0x10B981 : (idx === 1 ? 0xF59E0B : 0x38BDF8));
+      O.vaultHalo.material.opacity = activeSet.bank ? (0.38 + Math.sin(t * 4) * 0.12) : 0.12;
+
+      // Reset dynamic props
+      O.coins.forEach((m) => { m.visible = false; });
+      O.deedGroup.visible = false;
+      O.checkGroup.visible = false;
+
+      // Scene-specific 3D choreography
+      if (idx === 0) {
+        // Scene 1: Unit verification document glides from Seller -> Developer -> Buyer
+        const k = seg(s, 0.8, 5.2);
+        const [x, y, z] = k < 0.5
+          ? v3ArcPos('seller', 'dev', k * 2, 2.2)
+          : v3ArcPos('dev', 'buyer', (k - 0.5) * 2, 2.2);
+        O.deedGroup.visible = s > 0.6 && s < 5.8;
+        O.deedGroup.position.set(x, y, z);
+        O.deedGroup.rotation.y = t * 2.2;
+      } else if (idx === 1) {
+        // Scene 2: Gold coins stream from Buyer into Escrow Bank Vault
+        const on = s > 0.7 && s < 5.2;
+        if (on) {
+          for (let i = 0; i < 10; i++) {
+            const k = (s * 0.52 + i / 10) % 1;
+            const [x, y, z] = v3ArcPos('buyer', 'bank', k, 2.5);
+            const m = O.coins[i];
+            m.visible = true;
+            m.position.set(x, y, z);
+            m.rotation.set(t * 4 + i, t * 3, 0);
+            const sc = Math.sin(Math.PI * k) * 1.15;
+            m.scale.setScalar(Math.max(0.01, sc));
+          }
+        }
+      } else if (idx === 2) {
+        // Scene 3: Official Assignment transfers from Developer -> Buyer
+        const k = seg(s, 0.7, 4.6);
+        const [x, y, z] = v3ArcPos('dev', 'buyer', k, 2.4);
+        O.deedGroup.visible = s > 0.6 && s < 5.4;
+        O.deedGroup.position.set(x, y, z);
+        O.deedGroup.rotation.y = t * 2.5;
+      } else if (idx === 3) {
+        // Scene 4: Vault unlocks -> 3 simultaneous coin streams to Seller, Broker, Tax Authority
+        if (s > 0.9 && s < 6.4) {
+          const targets = ['seller', 'broker', 'state'];
+          targets.forEach((toKey, ti) => {
+            for (let i = 0; i < 6; i++) {
+              const m = O.coins[ti * 6 + i];
+              const k = (s * 0.5 + i / 6 + ti * 0.15) % 1;
+              const [x, y, z] = v3ArcPos('bank', toKey, k, 2.4);
+              m.visible = true;
+              m.position.set(x, y, z);
+              m.rotation.set(t * 4 + i, t * 3 + ti, 0);
+              const sc = Math.sin(Math.PI * k) * (ti === 0 ? 1.15 : 0.92);
+              m.scale.setScalar(Math.max(0.01, sc));
+            }
+          });
+        }
+      } else if (idx === 4) {
+        // Scene 5: Big 3D Emerald Checkmark rises cleanly above the Vault
+        const sc = seg(s, 0.3, 1.5);
+        O.checkGroup.visible = sc > 0.01;
+        O.checkGroup.scale.setScalar(Math.max(0.01, sc));
+        O.checkGroup.rotation.y = Math.sin(t * 1.6) * 0.35;
+        O.checkGroup.position.y = 3.5 + Math.sin(t * 2.5) * 0.08;
       }
-      if (idx === 5) {
-        const a = seg(s, .2, 1.2); c.save(); c.globalAlpha = a * .92; c.fillStyle = '#04122A'; c.fillRect(0, 0, 1280, 720); c.restore();
-        tick(c, 640, 290, 120 * (.6 + .4 * a), seg(s, .3, 1.6), '#10B981');
-        c.save(); c.globalAlpha = seg(s, 1.4, 2.2); c.fillStyle = '#34D399'; c.font = '800 70px Cairo, Inter, sans-serif'; c.textAlign = 'center'; c.fillText(L.cleared, 640, 470); c.restore();
-        [[L.checks[1], 320], [L.tax, 640], [L.checks[2], 960]].forEach(([tx, x], i) => chip(c, x, 540, '✓ ' + tx, '#0F766E', seg(s, 2.2 + i * .5, 3 + i * .5)));
-        c.save(); c.globalAlpha = seg(s, 3.6, 4.4); c.fillStyle = '#fff'; rr(c, 1030, 60, 130, 130, 10); c.fill(); c.fillStyle = '#0F2347'; for (let r = 0; r < 7; r++) for (let q = 0; q < 7; q++) if (((r * 5 + q * 3 + r * q) % 3) === 0) c.fillRect(1044 + q * 16, 74 + r * 16, 12, 12); c.restore();
-        c.save(); c.globalAlpha = seg(s, 3.8, 4.6); c.fillStyle = '#94A3B8'; c.font = '600 16px Cairo, Inter, sans-serif'; c.textAlign = 'center'; c.fillText(L.qr, 1095, 212); c.restore();
+
+      vid.renderer.render(vid.scene, vid.camera);
+
+      // Project crisp HTML 3D labels over the 6 parties
+      const T = I18N[state.lang], V = T.vid, L = V.L;
+      const cv = vid.renderer.domElement;
+      const w = cv.clientWidth, h = cv.clientHeight;
+      if (w > 0 && h > 0) {
+        const proj = new T3.Vector3();
+        Object.keys(V3_POS).forEach((k) => {
+          const el = document.getElementById('v3lbl_' + k);
+          if (!el) return;
+          const [x, y, z] = V3_POS[k];
+          const yOff = k === 'bank' ? (idx === 4 ? 4.45 : 2.95) : 2.15;
+          proj.set(x, y + yOff, z).project(vid.camera);
+          const sx = clamp((proj.x * 0.5 + 0.5) * w, 58, w - 58);
+          const sy = clamp((-proj.y * 0.5 + 0.5) * h, 56, h - 72);
+          el.style.transform = `translate(-50%, -100%) translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
+          const isAct = !!activeSet[k];
+          el.style.opacity = isAct ? '1' : '0.45';
+          el.style.zIndex = isAct ? '15' : '5';
+
+          // Dynamic amount sub-pill for Scenes 2 & 4
+          const sub = document.getElementById('v3sub_' + k);
+          if (sub) {
+            let txt = '';
+            if (idx === 1 && k === 'bank' && s > 1.0) {
+              const amt = lerp(0, 12500000, seg(s, 1.0, 4.4));
+              txt = (s > 4.4 ? '🔒 ' : '') + fmtN(amt) + ' ' + L.cur;
+            } else if (idx === 3 && s > 1.1) {
+              const p = seg(s, 1.1, 5.2);
+              if (k === 'seller') txt = '+' + fmtN(11540000 * p) + ' ' + L.cur;
+              else if (k === 'broker') txt = '+' + fmtN(480000 * p) + ' ' + L.cur;
+              else if (k === 'state') txt = '+' + fmtN(337500 * p) + ' ' + L.cur;
+            }
+            sub.textContent = txt;
+            sub.style.display = txt ? 'block' : 'none';
+          }
+        });
       }
-      const [ttl, cap] = V.scenes[idx], ta = seg(s, 0, .7) * (1 - seg(s, VID_SCENE - .4, VID_SCENE));
-      c.save(); c.globalAlpha = ta; c.fillStyle = '#fff'; c.font = '800 42px Cairo, Inter, sans-serif'; c.textAlign = 'center';
-      c.fillText(ttl, 640, 62 + (1 - seg(s, 0, .7)) * 24); c.restore();
-      c.save(); c.globalAlpha = ta; c.fillStyle = 'rgba(2,8,23,.78)'; c.fillRect(0, 648, 1280, 66); c.fillStyle = '#E2E8F0'; c.font = '600 21px Cairo, Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      const lines = wrapText(c, cap, 1140); lines.forEach((ln, i) => c.fillText(ln, 640, 681 + (i - (lines.length - 1) / 2) * 27)); c.restore();
-      c.fillStyle = 'rgba(255,255,255,.15)'; c.fillRect(0, 714, 1280, 6); c.fillStyle = '#10B981'; c.fillRect(0, 714, 1280 * (t / VID_TOTAL), 6);
+
+      // Update crisp top title & bottom caption overlays
+      const [ttl, cap] = V.scenes[idx];
+      const badgeEl = document.getElementById('vidBadge');
+      const capEl = document.getElementById('vidCaption');
+      const progEl = document.getElementById('vidProgBar');
+      if (badgeEl) badgeEl.textContent = `${idx + 1}/${VID_N} · ${ttl}`;
+      if (capEl) capEl.textContent = cap;
+      if (progEl) progEl.style.width = ((t / VID_TOTAL) * 100).toFixed(2) + '%';
     }
-    // ---- Voice-over: pre-recorded studio files (vo/en-N.mp3, vo/ar-N.mp3) if present, else browser text-to-speech
-    function vidStopVoice() {
-      if (vid.audio) { vid.audio.pause(); vid.audio = null; }
-      if ('speechSynthesis' in window) speechSynthesis.cancel();
-    }
-    function vidTTS(i) {
-      if (!('speechSynthesis' in window)) return;
-      const V = I18N[state.lang].vid, u = new SpeechSynthesisUtterance(V.scenes[i][0] + '. ' + V.scenes[i][1]);
-      const voices = speechSynthesis.getVoices(), base = V.voiceLang.split('-')[0];
-      u.voice = voices.find((v) => v.lang.replace('_', '-') === V.voiceLang) || voices.find((v) => v.lang.toLowerCase().startsWith(base)) || null;
-      u.lang = u.voice ? u.voice.lang : V.voiceLang; u.rate = .95; speechSynthesis.speak(u);
-    }
-    function vidSpeak(i) {
-      vidStopVoice(); if (!vid.sound) return;
-      const a = new Audio('vo/' + I18N[state.lang].vid.vo + '-' + i + '.mp3'); vid.audio = a;
-      a.addEventListener('error', () => { if (vid.audio === a) { vid.audio = null; vidTTS(i); } });
-      a.play().catch(() => { if (vid.audio === a) { vid.audio = null; vidTTS(i); } });
-    }
+
     function vidUI() {
-      const V = I18N[state.lang].vid, b = document.getElementById('vidBtn'), sb = document.getElementById('vidSoundBtn'), sk = document.getElementById('vidSeekBar'), fb = document.getElementById('vidFullBtn');
+      const V = I18N[state.lang].vid;
+      const b = document.getElementById('vidBtn');
+      const sk = document.getElementById('vidSeekBar');
+      const fb = document.getElementById('vidFullBtn');
       if (b) b.textContent = vid.playing ? '❚❚ ' + V.pause : '▶ ' + V.play;
-      if (sb) sb.textContent = vid.sound ? '🔊 ' + V.soundOn : '🔇 ' + V.soundOff;
       if (fb) fb.textContent = '⛶ ' + V.full;
-      if (sk && document.activeElement !== sk) sk.value = Math.round(vid.t / VID_TOTAL * 1000);
+      if (sk && document.activeElement !== sk) sk.value = Math.round((vid.t / VID_TOTAL) * 1000);
       const cur = Math.min(VID_N - 1, Math.floor(vid.t / VID_SCENE));
-      for (let k = 0; k < VID_N; k++) { const d = document.getElementById('vidDot' + k); if (d) d.className = 'w-3.5 h-3.5 rounded-full cursor-pointer ' + (k === cur ? 'bg-emerald-500' : 'bg-slate-300'); }
+      for (let k = 0; k < VID_N; k++) {
+        const d = document.getElementById('vidDot' + k);
+        if (d) d.className = 'w-3.5 h-3.5 rounded-full cursor-pointer transition-colors ' + (k === cur ? 'bg-emerald-500 scale-110' : 'bg-slate-300 hover:bg-slate-400');
+      }
     }
+
     function vidLoop(ts) {
       vid.raf = requestAnimationFrame(vidLoop);
-      if (!document.getElementById('vidCanvas')) { cancelAnimationFrame(vid.raf); return; }
-      const dt = Math.min(.1, (ts - (vid.last || ts)) / 1000); vid.last = ts;
+      if (!document.getElementById('vidCanvas')) { vidStop(); return; }
+      const dt = Math.min(0.1, (ts - (vid.last || ts)) / 1000);
+      vid.last = ts;
       if (vid.playing && vid.visible) vid.t = (vid.t + dt) % VID_TOTAL;
-      const i = Math.floor(vid.t / VID_SCENE);
-      if (vid.playing && vid.visible && i !== vid.spoken) { vid.spoken = i; vidSpeak(i); }
-      if (vid.visible) { vidDraw(vid.t); vidUI(); }
+      if (vid.visible) { vidUpdate3D(vid.t); vidUI(); }
     }
+
+    function vidResize() {
+      const cv = document.getElementById('vidCanvas');
+      if (!cv || !vid.renderer || !vid.camera) return;
+      const w = cv.clientWidth || 960;
+      const h = cv.clientHeight || 540;
+      vid.renderer.setSize(w, h, false);
+      vid.camera.aspect = w / h;
+      vid.camera.updateProjectionMatrix();
+    }
+
     function vidInit() {
-      cancelAnimationFrame(vid.raf); const cv = document.getElementById('vidCanvas'); if (!cv) return;
-      const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = 1280 * dpr; cv.height = 720 * dpr;
-      if (vid.io) vid.io.disconnect(); vid.io = new IntersectionObserver((e) => { vid.visible = e[0].isIntersecting; if (!vid.visible) vidStopVoice(); else vid.spoken = -1; }, { threshold: .1 }); vid.io.observe(cv);
-      vid.last = 0; vid.spoken = -1; vid.raf = requestAnimationFrame(vidLoop);
+      vidStop();
+      const cv = document.getElementById('vidCanvas');
+      if (!cv || !window.THREE) return;
+      try {
+        const renderer = new window.THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = window.THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = window.THREE.sRGBEncoding;
+        vid.renderer = renderer;
+
+        const built = v3BuildScene();
+        vid.scene = built.scene;
+        vid.objs = built.objs;
+        vid.camera = new window.THREE.PerspectiveCamera(42, 16 / 9, 0.1, 60);
+        vidResize();
+
+        // Pointer drag to gently rotate 3D camera
+        cv.onpointerdown = (e) => { vid.drag = true; vid.dragX = e.clientX; vid.dragY = e.clientY; cv.setPointerCapture(e.pointerId); };
+        cv.onpointermove = (e) => {
+          if (!vid.drag) return;
+          vid.orbitYaw = clamp(vid.orbitYaw + (e.clientX - vid.dragX) * 0.006, -1.1, 1.1);
+          vid.orbitPitch = clamp(vid.orbitPitch + (e.clientY - vid.dragY) * 0.012, -1.5, 2.5);
+          vid.dragX = e.clientX; vid.dragY = e.clientY;
+        };
+        cv.onpointerup = () => { vid.drag = false; };
+        cv.onpointercancel = () => { vid.drag = false; };
+
+        window.removeEventListener('resize', vidResize);
+        window.addEventListener('resize', vidResize);
+
+        if (vid.io) vid.io.disconnect();
+        vid.io = new IntersectionObserver((e) => { vid.visible = e[0].isIntersecting; }, { threshold: 0.1 });
+        vid.io.observe(cv);
+
+        vid.last = 0;
+        vid.raf = requestAnimationFrame(vidLoop);
+      } catch (err) {
+        const fb = document.getElementById('vidFallback');
+        if (fb) fb.classList.remove('hidden');
+      }
     }
-    function vidStop() { cancelAnimationFrame(vid.raf); vidStopVoice(); }
-    function vidToggle() { vid.playing = !vid.playing; vid.spoken = -1; if (!vid.playing) vidStopVoice(); }
-    function vidSound() { vid.sound = !vid.sound; vid.spoken = -1; if (!vid.sound) vidStopVoice(); }
-    function vidGo(k) { vid.t = k * VID_SCENE + 1.5; vid.spoken = -1; vidStopVoice(); }
-    function vidSeek(v) { vid.t = Math.min(VID_TOTAL - .01, (v / 1000) * VID_TOTAL); vid.spoken = -1; vidStopVoice(); }
-    function vidFull() { const w = document.getElementById('vidWrap'); if (w.requestFullscreen) w.requestFullscreen(); else if (w.webkitRequestFullscreen) w.webkitRequestFullscreen(); }
+
+    function vidStop() {
+      cancelAnimationFrame(vid.raf);
+      if (vid.renderer) { try { vid.renderer.dispose(); } catch (e) {} vid.renderer = null; }
+    }
+    function vidToggle() { vid.playing = !vid.playing; vidUI(); }
+    function vidGo(k) { vid.t = k * VID_SCENE + 2.2; vid.orbitYaw = 0; vid.orbitPitch = 0; vidUpdate3D(vid.t); vidUI(); }
+    function vidSeek(v) { vid.t = Math.min(VID_TOTAL - 0.01, (v / 1000) * VID_TOTAL); vidUpdate3D(vid.t); vidUI(); }
+    function vidFull() { const w = document.getElementById('vidWrap'); if (w.requestFullscreen) w.requestFullscreen(); else if (w.webkitRequestFullscreen) w.webkitRequestFullscreen(); setTimeout(vidResize, 150); }
+
     function renderVideo(T) {
       const V = T.vid;
+      const lblColors = {
+        bank:   'bg-[#0F2347] text-white border-[#0F2347]',
+        buyer:  'bg-white/95 text-blue-800 border-blue-200',
+        seller: 'bg-white/95 text-emerald-800 border-emerald-200',
+        broker: 'bg-white/95 text-violet-800 border-violet-200',
+        dev:    'bg-white/95 text-amber-800 border-amber-200',
+        state:  'bg-white/95 text-rose-800 border-rose-200',
+      };
       return `
-        <section id="howVideo" class="bg-slate-50 scroll-mt-20">
+        <section id="howVideo" class="bg-white border-t border-slate-200 scroll-mt-20">
           <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
             <div class="text-center space-y-3">
-              <div class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-sm font-extrabold">${V.pill}</div>
+              <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-extrabold">
+                <i data-lucide="box" class="w-4 h-4"></i><span>${V.pill}</span>
+              </div>
               <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">${V.title}</h2>
               <p class="text-lg text-slate-600">${V.sub}</p>
             </div>
-            <div id="vidWrap" class="rounded-3xl overflow-hidden border border-slate-200 shadow-xl bg-[#07122B]">
-              <canvas id="vidCanvas" class="w-full block" style="aspect-ratio:16/9"></canvas>
-              <div class="bg-white px-4 sm:px-5 py-3.5 space-y-3">
+            <div id="vidWrap" class="rounded-3xl overflow-hidden border border-slate-200 shadow-xl bg-[#F8FAFC]">
+              <div class="relative w-full overflow-hidden select-none" style="aspect-ratio:16/9">
+                <canvas id="vidCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+                <!-- Crisp 3D-projected floating character labels -->
+                <div id="vidLabels" class="pointer-events-none absolute inset-0 overflow-hidden">
+                  ${Object.keys(V3_POS).map((k) => `
+                    <div id="v3lbl_${k}" class="absolute top-0 left-0 flex flex-col items-center gap-1 transition-opacity duration-300" style="opacity:0">
+                      <div id="v3sub_${k}" style="display:none" dir="ltr" class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] sm:text-xs font-extrabold shadow-md whitespace-nowrap"></div>
+                      <div class="px-2.5 py-1 rounded-full border text-[11px] sm:text-xs font-extrabold shadow-sm whitespace-nowrap ${lblColors[k]}">${V.nodes[k]}</div>
+                    </div>`).join('')}
+                </div>
+                <!-- Top scene title pill & 3D drag hint -->
+                <div class="pointer-events-none absolute top-3 inset-x-3 sm:top-4 sm:inset-x-4 flex items-center justify-between gap-2">
+                  <div id="vidBadge" class="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur border border-slate-200 text-[#0F2347] text-xs sm:text-sm font-extrabold shadow-sm"></div>
+                  <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 backdrop-blur border border-slate-200 text-slate-500 text-xs font-bold shadow-2xs">
+                    <i data-lucide="move-3d" class="w-3.5 h-3.5 text-emerald-600"></i><span>${V.dragHint}</span>
+                  </div>
+                </div>
+                <!-- Clean bottom caption bar -->
+                <div class="pointer-events-none absolute bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-8 flex justify-center">
+                  <div id="vidCaption" class="px-4 py-2 rounded-2xl bg-white/92 backdrop-blur border border-slate-200 text-slate-800 text-xs sm:text-base font-bold text-center shadow-md max-w-2xl"></div>
+                </div>
+                <!-- Progress bar -->
+                <div class="pointer-events-none absolute bottom-0 inset-x-0 h-1.5 bg-slate-200/80">
+                  <div id="vidProgBar" class="h-full bg-emerald-500" style="width:0%"></div>
+                </div>
+                <div id="vidFallback" class="hidden absolute inset-0 flex items-center justify-center bg-slate-50 text-slate-600 text-sm font-bold p-6 text-center">
+                  3D WebGL preview requires a WebGL-enabled browser.
+                </div>
+              </div>
+              <div class="bg-white px-4 sm:px-5 py-3.5 space-y-3 border-t border-slate-200">
                 <input id="vidSeekBar" type="range" min="0" max="1000" value="0" oninput="vidSeek(this.value)" class="w-full accent-emerald-600 cursor-pointer" dir="ltr" />
                 <div class="flex flex-wrap items-center justify-between gap-3">
                   <div class="flex flex-wrap items-center gap-2">
                     <button id="vidBtn" onclick="vidToggle()" class="px-4 py-2 rounded-xl bg-[#0F2347] hover:bg-[#193566] text-white text-sm font-extrabold cursor-pointer"></button>
-                    <button id="vidSoundBtn" onclick="vidSound()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold cursor-pointer"></button>
                     <button id="vidFullBtn" onclick="vidFull()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold cursor-pointer"></button>
                   </div>
                   <div class="flex gap-2.5">${V.scenes.map((s, k) => `<button aria-label="${s[0]}" onclick="vidGo(${k})" id="vidDot${k}" class="w-3.5 h-3.5 rounded-full bg-slate-300 cursor-pointer"></button>`).join('')}</div>
