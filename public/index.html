@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>khales. — Egypt's Real Estate Resale Escrow &amp; Clearing Platform</title>
+  <title>cleard. — Egypt's Real Estate Resale Escrow &amp; Clearing Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
@@ -30,7 +30,7 @@
   <header class="bg-[#0F2347] text-white border-b border-white/10 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <button onclick="setTab('overview')" class="flex items-center gap-3 cursor-pointer text-left">
-        <span id="brandMark" class="text-2xl sm:text-[28px] font-extrabold tracking-[-0.04em] leading-none text-white select-none">khales<span class="text-emerald-400">.</span></span>
+        <span id="brandMark" class="text-2xl sm:text-[28px] font-extrabold tracking-[-0.04em] leading-none text-white select-none">cleard<span class="text-emerald-400">.</span></span>
         <span id="brandSub" class="hidden lg:inline-block text-[11px] text-slate-300 border-s border-white/20 ps-3"></span>
       </button>
 
@@ -61,7 +61,7 @@
       en: {
         dir: 'ltr',
         langBtn: 'العربية',
-        brandHtml: 'khales<span class="text-emerald-400">.</span>',
+        brandHtml: 'cleard<span class="text-emerald-400">.</span>',
         brandSub: "Egypt's Real Estate Resale Escrow & Clearing Rail",
         hdrCta: 'Register / Verify',
         tabs: [
@@ -73,7 +73,7 @@
         // Overview
         ovPill: "Egypt's Bank-Protected Resale Clearing Platform",
         ovH1: 'Every resale in Egypt — <span class="text-emerald-400">verified, paid, and tax-cleared in one place.</span>',
-        ovSub: 'khales. connects Buyer, Seller, Broker, Developer, Bank, and Tax Authority so nobody loses money, commission, or ownership.',
+        ovSub: 'cleard. connects Buyer, Seller, Broker, Developer, Bank, and Tax Authority so nobody loses money, commission, or ownership.',
         ovBtn1: 'Try Live Deal Room',
         ovBtn2: 'Register or Verify a Unit',
         ovFlowTitle: 'How a Resale Clears in 4 Steps',
@@ -110,7 +110,7 @@
         obRegBtn: 'Complete Verified Registration',
         obRegOk: (role, code) => `Verified ${role} account active · KYC ID: ${code}`,
         obUnitTitle: '2. Unit Ownership Verification (3-Layer Check)',
-        obUnitSub: 'Uploading a contract is only step 1 — khales. confirms directly with the developer or registry before issuing a QR permit.',
+        obUnitSub: 'Uploading a contract is only step 1 — cleard. confirms directly with the developer or registry before issuing a QR permit.',
         obUnitCode: 'Project & Unit Code',
         obUploadId: 'Owner National ID (Front & Back)',
         obUploadContract: 'Unit Contract / Tanazul PDF',
@@ -120,7 +120,7 @@
         obVerSteps: [
           'Layer 1: National ID matched against contract owner name',
           'Layer 2: Developer confirmed ownership & zero unpaid installments',
-          'Layer 3: Verified Listing Permit #KHL-2026-0481 issued',
+          'Layer 3: Verified Listing Permit #CLR-2026-0481 issued',
         ],
         obGoDeal: 'Proceed to Live Deal Room →',
         // Deal Room
@@ -159,7 +159,7 @@
         docFinanceTitle: '2. Financial Schedule & Automatic Tax Deductions',
         docReleaseTitle: '3. Conditions for Bank Release & Cancellation Rules',
         docClauses: [
-          'Escrow Lock: Buyer deposits purchase price and agreed buyer commission share into the segregated bank escrow sub-account (IBAN EG89-0010-KHL-0481). Neither Seller, Broker, nor khales. may withdraw funds before closing.',
+          'Escrow Lock: Buyer deposits purchase price and agreed buyer commission share into the segregated bank escrow sub-account (IBAN EG89-0010-CLR-0481). Neither Seller, Broker, nor cleard. may withdraw funds before closing.',
           'Release Conditions: Bank releases funds simultaneously ONLY after (a) Developer confirms official Tanazul (contract transfer) to Buyer, and (b) ETA 2.5% Disposal Tax & 5% Broker Withholding Tax are remitted with QR clearance.',
           'Default & Refund Protection: If Developer transfer fails or Seller defaults past the agreed closing deadline (14–21 days), Bank refunds Buyer 100% of escrowed purchase price automatically under contract terms.',
         ],
@@ -178,7 +178,7 @@
           seller: 'Seller Net', sellerSub: 'After tax, comm & fees',
         },
         chartTitle: 'Complete Money & Fee Breakdown (Every Party)',
-        chartKhales: 'khales. (0.25%)',
+        chartCleard: 'cleard. (0.25%)',
         chartDev: 'Developer Tanazul',
         chartReg: 'Registry / Notary',
         wfTitle: '7-Step Clearing Sequence',
@@ -189,39 +189,39 @@
         emptyLog: 'Click Step 1 below or press <strong>Run Full Demo</strong>.',
         // Fees & Model Tab
         fmTitle: 'Transparent Pricing & Business Model',
-        fmSub: 'khales. is a neutral clearing rail — never a broker.',
+        fmSub: 'cleard. is a neutral clearing rail — never a broker.',
         fmCards: [
           ['percent', '0.25% Clearing Fee', 'Split 50/50 (0.125% buyer + 0.125% seller), capped at EGP 75,000 on luxury homes. 10x–20x lower than brokerage commission.'],
-          ['landmark', 'Bank Escrow Float Share', 'Funds sit in a licensed bank during the 14–21 day closing window. Partner banks share deposit yield with khales. at zero cost to users.'],
+          ['landmark', 'Bank Escrow Float Share', 'Funds sit in a licensed bank during the 14–21 day closing window. Partner banks share deposit yield with cleard. at zero cost to users.'],
           ['layers', 'Verified Services (VAS)', 'Unit ownership checks, Verified QR listing permits, Broker Pro tools, Developer Tanazul API, and mortgage referrals.'],
         ],
         fmTableTitle: 'Who Pays What on an EGP 10,000,000 Resale',
         fmRows: [
           ['Seller', 'Receives Net Proceeds', 'EGP 9,487,500', 'Guaranteed bank wire + tax clearance QR'],
-          ['Verified Broker', '2.5%–5.0% Commission (minus 5% tax)', '100% Protected', 'Zero competition from khales.'],
+          ['Verified Broker', '2.5%–5.0% Commission (minus 5% tax)', '100% Protected', 'Zero competition from cleard.'],
           ['Tax Authority (ETA)', '2.5% Disposal Tax + 5% Broker Tax', 'EGP 262.5k–275k', 'Auto-withheld & remitted with QR'],
           ['Registry / Notary', 'Law 9/2022 Fee + Bar Stamp (capped)', 'Up to EGP 28,900', 'Collected cleanly when registering'],
-          ['khales. Platform', '0.25% Clearing Fee (0.125% each side)', 'EGP 25,000', 'Plus bank escrow float share'],
+          ['cleard. Platform', '0.25% Clearing Fee (0.125% each side)', 'EGP 25,000', 'Plus bank escrow float share'],
         ],
       },
       ar: {
         dir: 'rtl',
         langBtn: 'EN',
-        brandHtml: 'خالص<span class="text-emerald-400">.</span>',
+        brandHtml: 'cleard<span class="text-emerald-400">.</span>',
         brandSub: 'منصة مصر الآمنة لضمان وتسوية إعادة بيع العقارات',
         hdrCta: 'تسجيل / توثيق وحدة',
         tabs: [
           ['overview', 'الرئيسية', 'sparkles'],
           ['onboarding', 'التسجيل وتوثيق وحدة', 'user-check'],
-          ['dealroom', 'غرفة إتمام الصفقة', 'shield-check'],
+          ['dealroom', 'غرفة إتمام العملية', 'shield-check'],
           ['fees', 'الرسوم ونموذج العمل', 'pie-chart'],
         ],
         ovPill: 'أول منصة مصرية لتسوية وضمان إعادة بيع العقارات عبر البنوك',
-        ovH1: 'كل صفقة ريسيل في مصر — <span class="text-emerald-400">موثّقة، مضمونة، وخالصة الضرائب في مكان واحد.</span>',
-        ovSub: '«خالص.» بتربط المشتري والبائع والوسيط والمطور والبنك ومصلحة الضرائب عشان الكل ياخد حقه بدون أي مخاطرة.',
-        ovBtn1: 'جرّب غرفة إتمام الصفقة',
+        ovH1: 'كل عملية ريسيل في مصر — <span class="text-emerald-400">موثّقة، مضمونة، وcleard.ة الضرائب في مكان واحد.</span>',
+        ovSub: '«cleard.» بتربط المشتري والبائع والوسيط والمطور والبنك ومصلحة الضرائب عشان الكل ياخد حقه بدون أي مخاطرة.',
+        ovBtn1: 'جرّب غرفة إتمام العملية',
         ovBtn2: 'سجّل حساب أو وثّق وحدة',
-        ovFlowTitle: 'كيف تتم الصفقة في 4 خطوات واضحة',
+        ovFlowTitle: 'كيف تتم العملية في 4 خطوات واضحة',
         ovFlow: [
           ['shield-check', '1. توثيق الوحدة', 'رفع العقد والبطاقة وتأكيد الملكية من المطور.'],
           ['landmark', '2. حساب ضمان بنكي', 'المشتري يودع الفلوس في بنك مصري مرخص.'],
@@ -231,7 +231,7 @@
         ovWhoTitle: 'حماية متكاملة لكل طرف في العملية',
         ovWho: [
           ['shopping-bag', 'المشتري', 'فلوسك محجوزة بالبنك ومش بتخرج إلا بعد ما الوحدة تتنقل باسمك رسمياً.'],
-          ['wallet', 'البائع', 'تحويل بنكي مضمون بدون شيكات مرتدة + شهادة مخالصة ضريبية فورية.'],
+          ['wallet', 'البائع', 'تحويل بنكي مضمون بدون شيكات مرتدة + شهادة مcleard.ة ضريبية فورية.'],
           ['briefcase', 'الوسيط العقاري', 'مش بننافس الوسطاء — عمولتك محجوزة بالضمان وتتحولك تلقائياً.'],
           ['building-2', 'المطور العقاري', 'سجلات ملكية نظيفة وتحصيل تلقائي لرسوم التنازل الرسمية.'],
           ['landmark', 'الدولة والبنوك', 'تحصيل 2.5% تصرفات + 5% ضريبة خدمات وساطة بشفافية بنكية كاملة.'],
@@ -254,7 +254,7 @@
         obRegBtn: 'إتمام التسجيل وتوثيق الهوية',
         obRegOk: (role, code) => `تم تفعيل حساب (${role}) الموثّق · كود التوثيق: ${code}`,
         obUnitTitle: '2. توثيق ملكية الوحدة (فحص من 3 طبقات)',
-        obUnitSub: 'رفع صورة العقد مجرد خطوة أولى — «خالص.» تتأكد مباشرة من المطور أو الشهر العقاري قبل إصدار تصريح QR.',
+        obUnitSub: 'رفع صورة العقد مجرد خطوة أولى — «cleard.» تتأكد مباشرة من المطور أو الشهر العقاري قبل إصدار تصريح QR.',
         obUnitCode: 'المشروع وكود الوحدة',
         obUploadId: 'صورة البطاقة الشخصية للمالك',
         obUploadContract: 'صورة عقد الوحدة / التنازل (PDF)',
@@ -264,10 +264,10 @@
         obVerSteps: [
           'الطبقة 1: مطابقة الرقم القومي مع اسم المالك في العقد آلياً',
           'الطبقة 2: تأكيد المطور للملكية وعدم وجود أقساط متأخرة',
-          'الطبقة 3: إصدار تصريح العرض الموثّق #KHL-2026-0481',
+          'الطبقة 3: إصدار تصريح العرض الموثّق #CLR-2026-0481',
         ],
-        obGoDeal: 'الانتقال لغرفة إتمام الصفقة ←',
-        drTitle: 'غرفة إتمام صفقة الريسيل (مباشر)',
+        obGoDeal: 'الانتقال لغرفة إتمام العملية ←',
+        drTitle: 'غرفة إتمام عملية الريسيل (مباشر)',
         drSub: 'محاكاة تفاعلية من 7 خطوات شاملة كل الضرائب والرسوم الرسمية في مصر.',
         reset: 'إعادة ضبط',
         runDemo: 'تشغيل العرض الكامل',
@@ -288,7 +288,7 @@
           buyer: ['3. واجهة المشتري', 'أموالك محجوزة بالبنك ومش بتتصرف إلا بعد نقل الوحدة باسمك رسمياً.'],
           seller: ['4. واجهة البائع', 'تحويل بنكي مضمون بعد ضريبة 2.5% والعمولة — بدون أي شيكات.'],
           registry: ['5. واجهة الشهر العقاري', 'استلام ملف نقل ملكية مكتمل وفق القانون 9/2022 مع سداد الرسوم والدمغة.'],
-          eta: ['6. واجهة مصلحة الضرائب', 'تحصيل 2.5% تصرفات + 5% ضريبة خدمات وساطة تلقائياً وإصدار مخالصة QR.'],
+          eta: ['6. واجهة مصلحة الضرائب', 'تحصيل 2.5% تصرفات + 5% ضريبة خدمات وساطة تلقائياً وإصدار مcleard.ة QR.'],
           bank: ['7. واجهة بنك الضمان', 'إدارة حساب الضمان تحت رقابة المركزي وتنفيذ الصرف الفوري لجميع الأطراف.'],
         },
         showAll: 'عرض الكل',
@@ -298,11 +298,11 @@
         docPrint: 'طباعة / حفظ PDF',
         docSign: 'توقيع إلكتروني (محاكاة)',
         docSigned: 'تم التوقيع الإلكتروني من جميع الأطراف',
-        docPartiesTitle: '1. أطراف الصفقة وبيانات الوحدة الموثّقة',
+        docPartiesTitle: '1. أطراف العملية وبيانات الوحدة الموثّقة',
         docFinanceTitle: '2. الجدول المالي والخصومات الضريبية التلقائية',
         docReleaseTitle: '3. شروط الإفراج البنكي وضمان الاسترداد',
         docClauses: [
-          'حجز الأموال في البنك: يودع المشتري ثمن الوحدة وحصته من العمولة في حساب الضمان البنكي المستقل (EG89-0010-KHL-0481)، ولا يحق للبائع أو الوسيط أو منصة خالص سحب أي مبلغ قبل إتمام التنازل.',
+          'حجز الأموال في البنك: يودع المشتري ثمن الوحدة وحصته من العمولة في حساب الضمان البنكي المستقل (EG89-0010-CLR-0481)، ولا يحق للبائع أو الوسيط أو منصة cleard. سحب أي مبلغ قبل إتمام التنازل.',
           'شروط الصرف الفوري: يقوم البنك بصرف جميع المستحقات في لحظة واحدة فقط بعد (أ) اعتماد المطور للتنازل الرسمي باسم المشتري، و(ب) توريد ضريبة التصرفات 2.5% وضريبة خدمات الوساطة 5% وإصدار شهادة QR.',
           'حماية الاسترداد والإلغاء: في حال تعثر التنازل أو تراجع البائع بعد المدة المتفق عليها (14–21 يوماً)، يعيد البنك كامل أموال المشتري لحسابه تلقائياً وفق شروط العقد.',
         ],
@@ -321,29 +321,29 @@
           seller: 'صافي البائع', sellerSub: 'بعد الضريبة والعمولة',
         },
         chartTitle: 'التوزيع الكامل للأموال والرسوم (كل الأطراف)',
-        chartKhales: 'خالص (0.25%)',
+        chartCleard: 'cleard. (0.25%)',
         chartDev: 'تنازل المطور',
         chartReg: 'الشهر العقاري',
-        wfTitle: 'مسار إتمام الصفقة (7 خطوات)',
+        wfTitle: 'مسار إتمام العملية (7 خطوات)',
         certsTitle: 'ملف الإغلاق الرقمي',
-        certs: ['تصريح الوحدة QR', 'عقد الوسيط', 'التنازل الرسمي', 'مخالصة الضرائب'],
+        certs: ['تصريح الوحدة QR', 'عقد الوسيط', 'التنازل الرسمي', 'مcleard.ة الضرائب'],
         issued: 'صادرة', pending: 'انتظار', done: 'مكتمل',
         ledgerTitle: 'سجل التسوية الفوري',
         emptyLog: 'اضغط الخطوة 1 بالأسفل أو <strong>تشغيل العرض الكامل</strong>.',
-        fmTitle: 'الرسوم الشفافة ونموذج عمل «خالص.»',
-        fmSub: '«خالص.» منصة تسوية محايدة — ولا تنافس الوسطاء العقاريين.',
+        fmTitle: 'الرسوم الشفافة ونموذج عمل «cleard.»',
+        fmSub: '«cleard.» منصة تسوية محايدة — ولا تنافس الوسطاء العقاريين.',
         fmCards: [
           ['percent', 'رسوم تسوية 0.25% فقط', 'مناصفة (0.125% مشتري + 0.125% بائع) وبحد أقصى 75 ألف جنيه للوحدات الفاخرة — أقل بـ 10 إلى 20 مرة من عمولة الوساطة.'],
-          ['landmark', 'مشاركة عائد الضمان البنكي', 'تبقى الأموال بالبنك خلال 14–21 يوماً لإتمام التنازل، ويشارك البنك جزءاً من العائد مع خالص بدون أي تكلفة إضافية على العميل.'],
+          ['landmark', 'مشاركة عائد الضمان البنكي', 'تبقى الأموال بالبنك خلال 14–21 يوماً لإتمام التنازل، ويشارك البنك جزءاً من العائد مع cleard. بدون أي تكلفة إضافية على العميل.'],
           ['layers', 'خدمات القيمة المضافة', 'فحص الملكية، تصاريح QR الموثّقة، اشتراكات شركات الوساطة، ربط API المطورين، وإحالات التمويل العقاري.'],
         ],
-        fmTableTitle: 'توزيع الرسوم على صفقة ريسيل بقيمة 10 مليون جنيه',
+        fmTableTitle: 'توزيع الرسوم على عملية ريسيل بقيمة 10 مليون جنيه',
         fmRows: [
-          ['البائع', 'صافي ثمن البيع', '9,487,500 ج.م', 'تحويل بنكي مضمون + مخالصة ضرائب QR'],
-          ['الوسيط المعتمد', 'عمولة 2.5%–5% (بعد 5% ضريبة)', 'مضمونة 100%', 'خالص لا تنافس الوسيط أبداً'],
+          ['البائع', 'صافي ثمن البيع', '9,487,500 ج.م', 'تحويل بنكي مضمون + مcleard.ة ضرائب QR'],
+          ['الوسيط المعتمد', 'عمولة 2.5%–5% (بعد 5% ضريبة)', 'مضمونة 100%', 'cleard. لا تنافس الوسيط أبداً'],
           ['مصلحة الضرائب', '2.5% تصرفات + 5% ضريبة خدمات وساطة', '262.5 – 275 ألف', 'توريد تلقائي بشهادة QR فورية'],
           ['الشهر العقاري', 'رسوم القانون 9/2022 + دمغة المحامين', 'حتى 28,900 ج.م', 'تُحصّل رسمياً عند التسجيل'],
-          ['منصة خالص.', 'رسوم تسوية 0.25% (0.125% لكل طرف)', '25,000 ج.م', 'بالإضافة لمشاركة عائد الضمان البنكي'],
+          ['منصة cleard.', 'رسوم تسوية 0.25% (0.125% لكل طرف)', '25,000 ج.م', 'بالإضافة لمشاركة عائد الضمان البنكي'],
         ],
       },
     };
@@ -422,17 +422,17 @@
       const { p, cSide, cTotal, saleTax, brokerTax, totalTax, brokerNet, notaryFee, sellerNet } = calc();
       if (state.lang === 'ar') {
         return [
-          { id: 1, role: 'developer', actor: 'المطور', title: 'توثيق ملكية الوحدة وتصريح QR', desc: 'تأكيد الملكية وخلو الوحدة من أي أقساط متأخرة.', action: 'توثيق الوحدة', log: () => 'أكد المطور ملكية الوحدة وأصدر تصريح #KHL-0481.' },
+          { id: 1, role: 'developer', actor: 'المطور', title: 'توثيق ملكية الوحدة وتصريح QR', desc: 'تأكيد الملكية وخلو الوحدة من أي أقساط متأخرة.', action: 'توثيق الوحدة', log: () => 'أكد المطور ملكية الوحدة وأصدر تصريح #CLR-0481.' },
           { id: 2, role: 'broker', actor: 'وسيط معتمد', title: 'تسجيل عقد الوساطة المعتمد', desc: `تثبيت عمولة ${fmt(cTotal)} (${state.commPct}% + ${state.commPct}%).`, action: 'توثيق العقد', log: () => `تم تسجيل عقد الوسيط المعتمد بعمولة ${fmt(cTotal)}.` },
           { id: 3, role: 'buyer', actor: 'المشتري ← البنك', title: 'إيداع المشتري في حساب الضمان', desc: `إيداع ${fmt(p + cSide)} (ثمن الوحدة + حصة المشتري من العمولة).`, action: `إيداع ${fmt(p + cSide)}`, log: () => `أودع المشتري ${fmt(p + cSide)} في حساب الضمان البنكي.` },
           { id: 4, role: 'seller', actor: 'البائع ← البنك', title: 'تأمين حصة البائع من العمولة', desc: `حجز ${fmt(cSide)} من ثمن البيع لصالح الوسيط.`, action: 'تأكيد الحجز', log: () => `تم تأمين كامل عمولة الوسيط (${fmt(cTotal)}) بالضمان.` },
           { id: 5, role: 'registry', actor: 'المطور + الشهر العقاري', title: 'التنازل الرسمي والقيد بالشهر العقاري', desc: `تنازل المطور (${fmt(state.devFee)}) + رسوم الشهر والدمغة (${fmt(notaryFee)}).`, action: 'اعتماد التنازل', log: () => 'تم التنازل الرسمي وقيد الطلب بالشهر العقاري #SA-88310.' },
-          { id: 6, role: 'eta', actor: 'البنك ← الضرائب', title: 'توريد الضرائب تلقائياً + شهادة QR', desc: `2.5% تصرفات (${fmt(saleTax)}) + 5% خدمات وساطة (${fmt(brokerTax)}).`, action: `سداد ${fmt(totalTax)}`, log: () => `تم توريد ${fmt(totalTax)} لمصلحة الضرائب وصدرت مخالصة #ETA-99214.` },
-          { id: 7, role: 'bank', actor: 'بنك الضمان', title: 'التسوية والصرف الفوري لجميع الأطراف', desc: `صافي البائع ${fmt(sellerNet)} · صافي الوسيط ${fmt(brokerNet)}.`, action: 'تنفيذ الصرف (خالص)', log: () => `خالص: البائع ${fmt(sellerNet)} · الوسيط ${fmt(brokerNet)} · الضرائب ${fmt(totalTax)}.` },
+          { id: 6, role: 'eta', actor: 'البنك ← الضرائب', title: 'توريد الضرائب تلقائياً + شهادة QR', desc: `2.5% تصرفات (${fmt(saleTax)}) + 5% خدمات وساطة (${fmt(brokerTax)}).`, action: `سداد ${fmt(totalTax)}`, log: () => `تم توريد ${fmt(totalTax)} لمصلحة الضرائب وصدرت مcleard.ة #ETA-99214.` },
+          { id: 7, role: 'bank', actor: 'بنك الضمان', title: 'التسوية والصرف الفوري لجميع الأطراف', desc: `صافي البائع ${fmt(sellerNet)} · صافي الوسيط ${fmt(brokerNet)}.`, action: 'تنفيذ الصرف (مكتمل)', log: () => `تمت التسوية: البائع ${fmt(sellerNet)} · الوسيط ${fmt(brokerNet)} · الضرائب ${fmt(totalTax)}.` },
         ];
       }
       return [
-        { id: 1, role: 'developer', actor: 'Developer', title: 'Verify Ownership & QR Permit', desc: 'Confirms seller ownership & zero unpaid installments.', action: 'Verify Unit', log: () => 'Developer verified ownership & issued Permit #KHL-0481.' },
+        { id: 1, role: 'developer', actor: 'Developer', title: 'Verify Ownership & QR Permit', desc: 'Confirms seller ownership & zero unpaid installments.', action: 'Verify Unit', log: () => 'Developer verified ownership & issued Permit #CLR-0481.' },
         { id: 2, role: 'broker', actor: 'Verified Broker', title: 'Register Broker Mandate', desc: `Locks ${fmt(cTotal)} total commission (${state.commPct}% + ${state.commPct}%).`, action: 'Lock Mandate', log: () => `Broker mandate registered (${fmt(cTotal)} locked).` },
         { id: 3, role: 'buyer', actor: 'Buyer → Bank', title: 'Buyer Wires Funds to Escrow', desc: `Deposits ${fmt(p + cSide)} (price + buyer commission share).`, action: `Wire ${fmt(p + cSide)}`, log: () => `Buyer wired ${fmt(p + cSide)} into licensed bank escrow.` },
         { id: 4, role: 'seller', actor: 'Seller → Bank', title: 'Seller Locks Commission Share', desc: `Earmarks ${fmt(cSide)} seller commission from proceeds.`, action: 'Lock Commission', log: () => `Full ${fmt(cTotal)} broker commission secured.` },
@@ -538,7 +538,7 @@
               ${state.regDone ? `
                 <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-2">
                   <i data-lucide="check-circle-2" class="w-10 h-10 text-emerald-600 mx-auto"></i>
-                  <div class="text-sm font-extrabold text-emerald-900">${T.obRegOk(roleLabel, 'KHL-KYC-84920')}</div>
+                  <div class="text-sm font-extrabold text-emerald-900">${T.obRegOk(roleLabel, 'CLR-KYC-84920')}</div>
                   <button onclick="setRegRole('${state.regRole}')" class="mt-2 px-4 py-1.5 rounded-lg bg-white border border-emerald-200 text-xs font-bold text-emerald-800 cursor-pointer">${T.reset}</button>
                 </div>` : `
                 <form onsubmit="submitReg(event)" class="space-y-3">
@@ -645,7 +645,7 @@
             <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">${T.unitPill}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${state.step >= 1 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500'}">${state.step >= 1 ? 'QR #KHL-0481' : T.pending}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${state.step >= 1 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500'}">${state.step >= 1 ? 'QR #CLR-0481' : T.pending}</span>
               </div>
               <div>
                 <h2 class="text-base font-extrabold text-slate-900">${T.unitTitle}</h2>
@@ -675,7 +675,7 @@
               </div>
               <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
                 <span>${T.bankNote}</span>
-                <span class="font-mono" dir="ltr">EG89-0010-KHL-0481</span>
+                <span class="font-mono" dir="ltr">EG89-0010-CLR-0481</span>
               </div>
             </div>
 
@@ -716,7 +716,7 @@
                 <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>${T.kpi.tax}: ${fmt(totalTax)}</span>
                 ${state.devFee > 0 ? `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>${T.chartDev}: ${fmt(state.devFee)}</span>` : ''}
                 ${notaryFee > 0 ? `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>${T.chartReg}: ${fmt(notaryFee)}</span>` : ''}
-                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0F2347]"></span>${T.chartKhales}: ${fmt(khalesFee)}</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0F2347]"></span>${T.chartCleard}: ${fmt(khalesFee)}</span>
               </div>
             </div>
             <div class="w-full h-3.5 rounded-full bg-slate-100 overflow-hidden flex gap-0.5">
@@ -766,7 +766,7 @@
               <div class="bg-white rounded-2xl border border-slate-200 p-5">
                 <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">${T.certsTitle}</h3>
                 <div class="grid grid-cols-2 gap-2.5">
-                  ${[['KHL-0481', state.step>=1, 'qr-code'], ['BRK-44912', state.step>=2, 'file-signature'], ['SA-88310', state.step>=5, 'stamp'], ['ETA-99214', state.step>=6, 'shield-check']].map(([ref, ok, ic], i) => `
+                  ${[['CLR-0481', state.step>=1, 'qr-code'], ['BRK-44912', state.step>=2, 'file-signature'], ['SA-88310', state.step>=5, 'stamp'], ['ETA-99214', state.step>=6, 'shield-check']].map(([ref, ok, ic], i) => `
                     <div class="p-3 rounded-xl border ${ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
                       <div class="flex items-center justify-between">
                         <i data-lucide="${ic}" class="w-4 h-4 ${ok ? 'text-emerald-600' : 'text-slate-400'}"></i>
@@ -878,9 +878,9 @@
                 <div class="text-[11px] text-slate-500">${T.docSub}</div>
               </div>
               <div class="text-end font-mono text-[11px] text-slate-500 shrink-0" dir="ltr">
-                <div>REF: KHL-ESC-2026-0481</div>
-                <div>IBAN: EG89-0010-KHL-0481</div>
-                <div>PERMIT: #KHL-0481</div>
+                <div>REF: CLR-ESC-2026-0481</div>
+                <div>IBAN: EG89-0010-CLR-0481</div>
+                <div>PERMIT: #CLR-0481</div>
               </div>
             </div>
 
@@ -901,7 +901,7 @@
                   <tr><td class="px-3.5 py-2">${T.kpi.tax} — 2.5% (${fmt(saleTax)}) + 5% (${fmt(brokerTax)})</td><td class="px-3.5 py-2 text-end font-bold text-amber-700">${fmt(totalTax)}</td></tr>
                   <tr><td class="px-3.5 py-2">${T.chartDev}</td><td class="px-3.5 py-2 text-end font-bold">${fmt(state.devFee)}</td></tr>
                   <tr><td class="px-3.5 py-2">${T.chartReg}</td><td class="px-3.5 py-2 text-end font-bold">${fmt(notaryFee)}</td></tr>
-                  <tr><td class="px-3.5 py-2">${T.chartKhales}</td><td class="px-3.5 py-2 text-end font-bold">${fmt(khalesFee)}</td></tr>
+                  <tr><td class="px-3.5 py-2">${T.chartCleard}</td><td class="px-3.5 py-2 text-end font-bold">${fmt(khalesFee)}</td></tr>
                   <tr class="bg-indigo-50/60"><td class="px-3.5 py-2 font-bold">${T.kpi.broker} (${T.kpi.brokerSub})</td><td class="px-3.5 py-2 text-end font-extrabold text-indigo-700">${fmt(brokerNet)}</td></tr>
                   <tr class="bg-emerald-50"><td class="px-3.5 py-2.5 font-extrabold">${T.kpi.seller}</td><td class="px-3.5 py-2.5 text-end font-extrabold text-emerald-700 text-sm">${fmt(sellerNet)}</td></tr>
                 </tbody>
