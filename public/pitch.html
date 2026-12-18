@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>khales. — Executive Partner &amp; Bank Pitch Deck</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@600;700;800&display=swap');
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #0B1528; color: #0f172a; }
+    .slide { display: none; }
+    .slide.active { display: flex; }
+    @media print {
+      @page { size: A4 landscape; margin: 0; }
+      body { background: #fff !important; }
+      .no-print { display: none !important; }
+      .slide { display: flex !important; page-break-after: always; break-after: page; min-height: 100vh !important; height: 100vh !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Deck Control Bar -->
+  <header class="no-print bg-[#071020] text-white border-b border-white/10 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="/" class="text-xl font-extrabold tracking-[-0.04em] text-white">khales<span class="text-emerald-400">.</span></a>
+        <span class="text-xs text-slate-400 border-l border-white/15 pl-3 hidden sm:inline">Executive Partner &amp; Bank Pitch Deck</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="prevSlide()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer inline-flex items-center gap-1">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i><span class="hidden sm:inline">Prev</span>
+        </button>
+        <span id="slideCounter" class="px-3 py-1 rounded-lg bg-white/8 text-xs font-mono text-emerald-300">1 / 10</span>
+        <button onclick="nextSlide()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer inline-flex items-center gap-1">
+          <span class="hidden sm:inline">Next</span><i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+        <button onclick="window.print()" class="ml-2 px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i><span>Print / Save PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slides Container -->
+  <main class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-6xl">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active flex-col justify-between bg-gradient-to-br from-[#0F2347] via-[#132C58] to-[#08152D] text-white rounded-3xl p-10 sm:p-16 min-h-[600px] shadow-2xl border border-white/10">
+        <div class="flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider">Confidential · Partner &amp; Bank Presentation</span>
+          <span class="text-xs font-mono text-slate-400">khales.web.app</span>
+        </div>
+        <div class="my-auto space-y-5 max-w-4xl">
+          <div class="text-6xl sm:text-7xl font-black tracking-[-0.04em] leading-none">khales<span class="text-emerald-400">.</span></div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            Egypt's Digital Real Estate Resale Escrow &amp; Clearing Rail
+          </h1>
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+            Connecting Buyers, Sellers, Licensed Brokers, Master Developers, Egyptian Banks, and the Tax Authority in one safe, atomic transaction.
+          </p>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 text-xs">
+          <div><div class="text-emerald-400 font-extrabold text-lg">0.25%</div><div class="text-slate-300">Frictionless Clearing Fee</div></div>
+          <div><div class="text-emerald-400 font-extrabold text-lg">100%</div><div class="text-slate-300">Bank-Escrowed Protection</div></div>
+          <div><div class="text-emerald-400 font-extrabold text-lg">2.5% + 5%</div><div class="text-slate-300">Automatic Tax Compliance</div></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: THE PROBLEM -->
+      <section class="slide flex-col justify-between bg-white rounded-3xl p-10 sm:p-14 min-h-[600px] shadow-2xl border border-slate-200">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600">01 · The Problem</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Egypt's Multi-Billion Resale Market Runs on Cash, Cheques &amp; Risk</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-6">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-sm font-extrabold text-slate-900">Buyer Fraud &amp; Double-Selling</div>
+            <p class="text-xs text-slate-600 leading-relaxed">No neutral party holds funds during transfer; informal powers of attorney (tawkilat) expose buyers to title fraud and hidden arrears.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-sm font-extrabold text-slate-900">Seller Payment Risk</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Sellers rely on physical cash or post-dated cheques with bounce risk and face future ETA penalties when disposal tax goes unpaid.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-sm font-extrabold text-slate-900">Unprotected Broker Commissions</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Brokers are routinely cut out of deals at closing because Egypt lacks a registered brokerage mandate tied to settlement.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-sm font-extrabold text-slate-900">Developer Leakage</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Informal resales bypass developer offices, leaving compounds with outdated owner records and uncollected transfer (Tanazul) fees.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-sm font-extrabold text-slate-900">State Tax &amp; AML Blind Spot</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Billions in 2.5% real estate disposal tax and 5% brokerage withholding tax go uncollected every year in informal cash deals.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#0F2347] text-white space-y-2">
+            <div class="text-sm font-extrabold text-emerald-400">The Missing Infrastructure</div>
+            <p class="text-xs text-slate-200 leading-relaxed">Listing portals exist (Nawy, Property Finder, Aqar Exit) — but <strong>zero neutral clearing rails</strong> exist to close resales safely.</p>
+          </div>
+        </div>
+        <div class="text-xs text-slate-400 flex justify-between border-t border-slate-100 pt-4">
+          <span>khales. · Executive Deck</span><span>Slide 2 of 10</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: THE SOLUTION -->
+      <section class="slide flex-col justify-between bg-white rounded-3xl p-10 sm:p-14 min-h-[600px] shadow-2xl border border-slate-200">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">02 · The Solution</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">One Neutral Digital Clearing Rail — Zero Competition With Brokers</h2>
+          <p class="text-sm text-slate-600 mt-2 max-w-3xl">No cash moves directly between people. Every pound enters a CBE-licensed partner bank escrow account and releases simultaneously only when ownership transfer and taxes are verified.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-6">
+          <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center">1</div>
+            <div class="text-sm font-extrabold text-slate-900">3-Layer Verification</div>
+            <p class="text-xs text-slate-600">National ID + contract OCR matched directly with Developer or Registry before issuing a Verified QR Permit.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center">2</div>
+            <div class="text-sm font-extrabold text-slate-900">Bank Escrow Lock</div>
+            <p class="text-xs text-slate-600">Segregated sub-account at a licensed Egyptian bank holds purchase price + locked brokerage commission.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center">3</div>
+            <div class="text-sm font-extrabold text-slate-900">Tanazul &amp; Auto-Tax</div>
+            <p class="text-xs text-slate-600">Developer executes official transfer; bank pays 2.5% disposal tax + 5% brokerage tax to ETA with QR clearance.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#0F2347] text-white space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-emerald-400 text-slate-950 font-black flex items-center justify-center">4</div>
+            <div class="text-sm font-extrabold">Atomic Settlement</div>
+            <p class="text-xs text-slate-200">Seller receives net wire, Broker receives protected fee, Developer gets transfer fee, Buyer receives verified closing pack.</p>
+          </div>
+        </div>
+        <div class="text-xs text-slate-400 flex justify-between border-t border-slate-100 pt-4">
+          <span>khales. · Executive Deck</span><span>Slide 3 of 10</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: GLOBAL BENCHMARKS -->
+      <section class="slide flex-col justify-between bg-white rounded-3xl p-10 sm:p-14 min-h-[600px] shadow-2xl border border-slate-200">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">03 · Global Validation</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Synthesizing Proven Global Models — Pioneered First in Egypt</h2>
+        </div>
+        <div class="overflow-x-auto my-6">
+          <table class="w-full text-xs border border-slate-200 rounded-2xl overflow-hidden">
+            <thead class="bg-[#0F2347] text-white text-left">
+              <tr>
+                <th class="px-4 py-3">Market</th>
+                <th class="px-4 py-3">Escrow Holding</th>
+                <th class="px-4 py-3">Broker Protected</th>
+                <th class="px-4 py-3">Seller Tax Auto-Withheld</th>
+                <th class="px-4 py-3">What khales. Borrows</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="px-4 py-3 font-bold">USA (Escrow/Title)</td><td class="px-4 py-3 text-emerald-700 font-bold">Yes (Private)</td><td class="px-4 py-3">Paid at closing</td><td class="px-4 py-3">Foreign / select states</td><td class="px-4 py-3">Neutral closing ledger &amp; 0.25% fee</td></tr>
+              <tr class="bg-slate-50"><td class="px-4 py-3 font-bold">France (Notaire)</td><td class="px-4 py-3 text-emerald-700 font-bold">Yes (Notary)</td><td class="px-4 py-3">Partial</td><td class="px-4 py-3 text-emerald-700 font-bold">Yes (Plus-Value)</td><td class="px-4 py-3">Automatic tax deduction from proceeds</td></tr>
+              <tr><td class="px-4 py-3 font-bold">Dubai (DLD / REST)</td><td class="px-4 py-3 text-emerald-700 font-bold">Digital Sale</td><td class="px-4 py-3">Registered only</td><td class="px-4 py-3">4% transfer fee</td><td class="px-4 py-3">Verified QR listing permit &amp; e-NOC</td></tr>
+              <tr class="bg-slate-50"><td class="px-4 py-3 font-bold">Saudi Arabia (REGA)</td><td class="px-4 py-3">Off-plan (Wafi)</td><td class="px-4 py-3">2.5% legal default</td><td class="px-4 py-3 text-emerald-700 font-bold">5% RETT pre-paid</td><td class="px-4 py-3">Registered broker mandate + tax gate</td></tr>
+              <tr class="bg-emerald-50 font-bold"><td class="px-4 py-3.5 text-[#0F2347] font-black">Egypt · khales.</td><td class="px-4 py-3.5 text-emerald-700">Licensed Bank</td><td class="px-4 py-3.5 text-emerald-700">Locked Upfront</td><td class="px-4 py-3.5 text-emerald-700">2.5% + 5% Auto-Paid</td><td class="px-4 py-3.5 text-[#0F2347]">First unified resale clearing rail</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-xs text-slate-400 flex justify-between border-t border-slate-100 pt-4">
+          <span>khales. · Executive Deck</span><span>Slide 4 of 10</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: ECOSYSTEM PARTNER VALUE -->
+      <section class="slide flex-col justify-between bg-white rounded-3xl p-10 sm:p-14 min-h-[600px] shadow-2xl border border-slate-200">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">04 · Ecosystem Alignment</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Why Every Institutional Partner Wins With khales.</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+          <div class="p-5 rounded-2xl bg-[#0F2347] text-white space-y-2">
+            <div class="text-sm font-extrabold text-emerald-400">Partner Banks (Private &amp; State)</div>
+            <ul class="text-xs text-slate-200 space-y-1.5 list-disc pl-4">
+              <li><strong>Sticky high-value EGP float:</strong> EGP 400M–2B+ average daily escrow balances.</li>
+              <li><strong>Zero-CAC HNW acquisition:</strong> Every buyer, seller, and broker opens/uses bank rails.</li>
+              <li><strong>Retains 60% of float yield</strong> + cross-sell mortgages, wealth, and FX.</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-sm font-extrabold text-slate-900">Master Developers</div>
+            <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+              <li><strong>100% Tanazul fee capture</strong> settled automatically from escrow.</li>
+              <li><strong>Eliminates informal tawkilat</strong> and keeps compound resident registries clean.</li>
+              <li><strong>Boosts primary sales</strong> by giving investors a liquid, safe secondary exit.</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-sm font-extrabold text-slate-900">Licensed Brokerages (Distribution Engine)</div>
+            <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+              <li><strong>Zero competition:</strong> khales. never acts as a broker.</li>
+              <li><strong>Guaranteed commission payout</strong> locked in escrow — ends client bypass forever.</li>
+              <li>Turns top brokerages into a free weekly sales force for khales.</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+            <div class="text-sm font-extrabold text-emerald-900">CBE, Tax Authority (ETA) &amp; Ministry of Housing</div>
+            <ul class="text-xs text-emerald-900/90 space-y-1.5 list-disc pl-4">
+              <li><strong>Automatic 2.5% disposal tax + 5% brokerage tax</strong> on true sale prices.</li>
+              <li><strong>Full AML traceability</strong> moving cash resales into the formal banking system.</li>
+              <li><strong>Higher Law 9/2022 registrations</strong> with zero state infrastructure spend.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="text-xs text-slate-400 flex justify-between border-t border-slate-100 pt-4">
+          <span>khales. · Executive Deck</span><span>Slide 5 of 10</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: BANKING & LEGAL STRUCTURE -->
+      <section class="slide flex-col justify-between bg-white rounded-3xl p-10 sm:p-14 min-h-[600px] shadow-2xl border border-slate-200">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">05 · Banking &amp; Regulatory Architecture</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Asset-Light, CBE-Compliant From Day One</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 my-6">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-xs font-extrabold uppercase text-blue-600">Segregated Custody</div>
+            <div class="text-base font-extrabold text-slate-900">Bank Holds 100% of Funds</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Accounts are titled <strong>"[Bank] — khales. Client Escrow Account"</strong> under Law 194/2020. khales. never holds client money in corporate accounts — eliminating banking-license friction in Phase 1.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-xs font-extrabold uppercase text-emerald-600">Dual-Bank Strategy</div>
+            <div class="text-base font-extrabold text-slate-900">Private Speed + State Scale</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Launch fast with an agile private bank (<strong>CIB / ADCB / QNB</strong>) for luxury compounds, and pair with a state bank (<strong>Banque Misr / NBE</strong>) for nationwide trust and CBE/ETA alignment.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-xs font-extrabold uppercase text-amber-600">Day-1 Tax Compliance</div>
+            <div class="text-base font-extrabold text-slate-900">No New Law Needed to Start</div>
+            <p class="text-xs text-slate-600 leading-relaxed">In Phase 1, the signed Tripartite Escrow Agreement authorizes the bank to pay ETA via the existing e-Finance portal and attach the QR clearance — paving the way for Phase 2 direct ETA API.</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-[#0F2347] text-white text-xs flex flex-wrap items-center justify-between gap-2">
+          <span><strong>Rails Integrated:</strong> Bank RTGS/ACH (unit price) · InstaPay/Fawry (small fees) · e-Finance (ETA tax) · ITIDA e-Signature (binding contracts)</span>
+        </div>
+        <div class="text-xs text-slate-400 flex justify-between border-t border-slate-100 pt-4">
+          <span>khales. · Executive Deck</span><span>Slide 6 of 10</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: REVENUE MODEL -->
+      <section class="slide flex-col justify-between bg-white rounded-3xl p-10 sm:p-14 min-h-[600px] shadow-2xl border border-slate-200">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">06 · Revenue Model (3 Pillars)</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0.63% Blended Revenue While Users Only Feel 0.25%</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase text-slate-400">Pillar 1 · Volume Driver</div>
+            <div class="text-2xl font-black text-[#0F2347] mt-1">0.25% Fee</div>
+            <p class="text-xs text-slate-600 mt-2">Split 50/50 (0.125% buyer + 0.125% seller), capped at EGP 75k on luxury units. <strong>EGP 25,000</strong> on a 10M deal.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-bold uppercase text-emerald-700">Pillar 2 · Profit Engine</div>
+            <div class="text-2xl font-black text-emerald-800 mt-1">+0.30% Float</div>
+            <p class="text-xs text-emerald-900/80 mt-2">40% rebate on ~18% EGP bank yield during 15-day escrow hold (7.2% net p.a.). <strong>EGP 29,600</strong> on a 10M deal — zero user cost.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase text-slate-400">Pillar 3 · High-Margin VAS</div>
+            <div class="text-2xl font-black text-[#0F2347] mt-1">+0.08% VAS</div>
+            <p class="text-xs text-slate-600 mt-2">Ownership checks, Verified QR permits, Broker Pro SaaS, Developer API &amp; mortgage referrals. <strong>~EGP 8,400/deal</strong>.</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#0F2347] text-white grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+          <div><div class="text-slate-400">Worked Example</div><div class="text-base font-extrabold">EGP 10M Resale</div></div>
+          <div><div class="text-slate-400">Broker Keeps</div><div class="text-base font-extrabold text-blue-300">100% Protected</div></div>
+          <div><div class="text-slate-400">ETA Collects</div><div class="text-base font-extrabold text-amber-300">EGP 262.5k–275k</div></div>
+          <div><div class="text-slate-400">khales. Earns</div><div class="text-base font-extrabold text-emerald-400">EGP 63,000 (0.63%)</div></div>
+        </div>
+        <div class="text-xs text-slate-400 flex justify-between border-t border-slate-100 pt-4">
+          <span>khales. · Executive Deck</span><span>Slide 7 of 10</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: FINANCIAL SCALE -->
+      <section class="slide flex-col justify-between bg-white rounded-3xl p-10 sm:p-14 min-h-[600px] shadow-2xl border border-slate-200">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">07 · Unit Economics &amp; Scale</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Profitable at ~50 Deals/Month — Scales to EGP 1.26B+ Revenue</h2>
+          <p class="text-xs text-slate-500 mt-1">Based on EGP 10M average resale ticket, 15-day average escrow hold, and ~93% gross margin.</p>
+        </div>
+        <div class="overflow-x-auto my-6">
+          <table class="w-full text-xs border border-slate-200 rounded-2xl overflow-hidden">
+            <thead class="bg-[#0F2347] text-white text-left">
+              <tr>
+                <th class="px-4 py-3">Metric</th>
+                <th class="px-4 py-3">Traction (1,000/yr · ~83/mo)</th>
+                <th class="px-4 py-3">Scale (5,000/yr · ~417/mo)</th>
+                <th class="px-4 py-3 bg-emerald-600">Clearinghouse (20,000/yr)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="px-4 py-3 font-bold">Annual GMV Cleared</td><td class="px-4 py-3">EGP 10B ($200M)</td><td class="px-4 py-3">EGP 50B ($1.0B)</td><td class="px-4 py-3 font-bold">EGP 200B ($4.0B)</td></tr>
+              <tr class="bg-slate-50"><td class="px-4 py-3 font-bold">Avg. Daily Bank Float</td><td class="px-4 py-3">EGP 411M</td><td class="px-4 py-3">EGP 2.05B</td><td class="px-4 py-3 font-bold">EGP 8.22B</td></tr>
+              <tr><td class="px-4 py-3 font-bold">Clearing Fee (0.25%)</td><td class="px-4 py-3">EGP 25.0M</td><td class="px-4 py-3">EGP 125.0M</td><td class="px-4 py-3">EGP 500.0M</td></tr>
+              <tr class="bg-slate-50"><td class="px-4 py-3 font-bold">Bank Float Share + VAS</td><td class="px-4 py-3">EGP 38.0M</td><td class="px-4 py-3">EGP 190.0M</td><td class="px-4 py-3">EGP 760.0M</td></tr>
+              <tr class="bg-emerald-50 font-extrabold text-slate-900"><td class="px-4 py-3">Total Annual Revenue</td><td class="px-4 py-3 text-emerald-700">EGP 63.0M ($1.26M)</td><td class="px-4 py-3 text-emerald-700">EGP 315.0M ($6.3M)</td><td class="px-4 py-3 text-emerald-800 text-sm">EGP 1.26B ($25.2M)</td></tr>
+              <tr><td class="px-4 py-3 font-bold">Estimated EBITDA</td><td class="px-4 py-3 font-bold">+EGP 23M (36%)</td><td class="px-4 py-3 font-bold">+EGP 200M (64%)</td><td class="px-4 py-3 font-extrabold text-emerald-700">+EGP 950M (75%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-xs text-slate-600"><strong>Rate-Cut Resilience:</strong> Even if CBE rates drop from 20% to 12%, EBITDA margin at scale remains <strong>~71%</strong>.</div>
+        <div class="text-xs text-slate-400 flex justify-between border-t border-slate-100 pt-4">
+          <span>khales. · Executive Deck</span><span>Slide 8 of 10</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: PHASED ROADMAP -->
+      <section class="slide flex-col justify-between bg-white rounded-3xl p-10 sm:p-14 min-h-[600px] shadow-2xl border border-slate-200">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">08 · Phased Rollout</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Launch Private in 90 Days — Scale Nationally With the State</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-6">
+          <div class="p-6 rounded-2xl bg-emerald-50 border-2 border-emerald-400 space-y-3">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold uppercase">Phase 1 · Months 0–6</span>
+            <h3 class="text-base font-extrabold text-slate-900">Anchor Pilot &amp; Proof</h3>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+              <li>Sign <strong>1 Anchor Bank</strong> (CIB / ADCB or Banque Misr).</li>
+              <li>Pilot with <strong>Selena Development (Veranda)</strong> + 2 Cairo/Zayed developers.</li>
+              <li>Onboard 15–20 top brokerages free.</li>
+              <li>Close <strong>50–100 live resales</strong> with contractual ETA tax payment &amp; QR receipts.</li>
+            </ul>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <span class="px-2.5 py-1 rounded-full bg-[#0F2347] text-white text-[10px] font-extrabold uppercase">Phase 2 · Months 6–18</span>
+            <h3 class="text-base font-extrabold text-slate-900">Multi-Bank &amp; State APIs</h3>
+            <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+              <li>Add both State &amp; Private partner banks.</li>
+              <li>Enter <strong>CBE Fintech Sandbox</strong> jointly with anchor bank.</li>
+              <li>Integrate <strong>e-Finance / ETA</strong> real-time tax API &amp; ITIDA e-Signature.</li>
+              <li>Launch <strong>khales. Verified QR Badge</strong> across major listing portals.</li>
+            </ul>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <span class="px-2.5 py-1 rounded-full bg-slate-700 text-white text-[10px] font-extrabold uppercase">Phase 3 · Months 18–36</span>
+            <h3 class="text-base font-extrabold text-slate-900">National Standard</h3>
+            <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+              <li>Direct <strong>Real Estate Registry (Law 9/2022)</strong> e-filing linkage.</li>
+              <li>Formal withholding-agent recognition with ETA.</li>
+              <li>Expand to GCC &amp; regional secondary real estate markets.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="text-xs text-slate-400 flex justify-between border-t border-slate-100 pt-4">
+          <span>khales. · Executive Deck</span><span>Slide 9 of 10</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: THE ASK -->
+      <section class="slide flex-col justify-between bg-gradient-to-br from-[#0F2347] via-[#132C58] to-[#08152D] text-white rounded-3xl p-10 sm:p-16 min-h-[600px] shadow-2xl border border-white/10">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">09 · Partnership Invitation</span>
+          <span class="text-2xl font-black tracking-[-0.04em]">khales<span class="text-emerald-400">.</span></span>
+        </div>
+        <div class="my-auto space-y-6">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight max-w-3xl">
+            Let's Launch Egypt's First Bank-Protected Resale Pilot Together.
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div class="p-5 rounded-2xl bg-white/8 border border-white/15 space-y-1.5">
+              <div class="text-emerald-400 font-extrabold text-sm">For Partner Banks</div>
+              <p class="text-slate-200">Establish our Master Segregated Escrow Agreement &amp; float-share framework for Phase 1 pilot closings.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/8 border border-white/15 space-y-1.5">
+              <div class="text-emerald-400 font-extrabold text-sm">For Developers</div>
+              <p class="text-slate-200">Connect your compound resale &amp; Tanazul workflow for 100% clean ownership records and automated transfer fees.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/8 border border-white/15 space-y-1.5">
+              <div class="text-emerald-400 font-extrabold text-sm">Live Interactive Demo</div>
+              <p class="text-slate-200">Test the complete 7-step resale deal room, unit verification, and digital escrow contract live today.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="/" class="no-print px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold inline-flex items-center gap-2 transition-colors">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              <span>Open Live khales. Platform</span>
+            </a>
+            <span class="text-sm font-mono text-emerald-300">https://khales.web.app</span>
+          </div>
+        </div>
+        <div class="text-xs text-slate-400 flex justify-between border-t border-white/15 pt-4">
+          <span>khales. — Egypt Real Estate Resale Escrow &amp; Clearing Rail</span><span>Slide 10 of 10</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let cur = 0;
+    function showSlide(i) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+      document.getElementById('slideCounter').textContent = `${cur + 1} / ${slides.length}`;
+    }
+    function nextSlide() { showSlide(cur + 1); }
+    function prevSlide() { showSlide(cur - 1); }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+    lucide.createIcons();
+  </script>
+</body>
+</html>
