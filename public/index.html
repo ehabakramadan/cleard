@@ -96,7 +96,7 @@
         ovStagesSub: 'Who acts, where the money sits, and what document you get at each of the 7 stages.',
         ovMoney: 'Money', ovDoc: 'You receive', ovTryBtn: 'Watch these 7 stages run live',
         ovx: {
-          stats: [['0.25%', 'Clearing fee, split between both sides'], ['7', 'Clear steps from verification to payout'], ['2.5% + 5%', 'Taxes paid automatically at closing'], ['4', 'Parties verified: buyer, seller, broker, developer']],
+          stats: [['0.25%', 'Clearing fee, paid by the broker (split buyer/seller on direct deals)'], ['7', 'Clear steps from verification to payout'], ['2.5% + 5%', 'Taxes paid automatically at closing'], ['4', 'Parties verified: buyer, seller, broker, developer']],
           sidesTitle: 'Whichever side you are on, you are protected',
           sellerTag: 'Seller / Unit owner', sellerTitle: 'Sell your unit and get paid safely',
           sellerPts: ['The buyer\'s money is locked in the bank before you hand over anything', 'Your tax clearance QR is issued for you', 'Payout goes straight to your IBAN, no cheques'],
@@ -108,13 +108,14 @@
           cmpHead: ['', 'Normal resale', 'With cleard.'],
           cmpRows: [['Where the money sits', 'Cash or cheques between people', 'Segregated licensed bank escrow'], ['Ownership check', 'Trust the seller\'s papers', 'Verified with the Developer'], ['Broker commission', 'Negotiated at the table, often disputed', 'Locked in the mandate, paid automatically'], ['Taxes', 'Often unpaid or paid later', '2.5% and 5% paid at closing with QR proof'], ['If the transfer fails', 'Chasing the seller', 'Buyer refunded automatically'], ['Payout', 'Days of back and forth', 'One moment, all parties at once']],
           exTitle: 'A real example: a EGP 10,000,000 resale',
-          exSub: 'Illustrative numbers at the platform rates: 2.5% seller broker, 1.5% buyer broker, 2.5% disposal tax, 5% broker withholding tax, and a 0.25% clearing fee split in half. Developer Assignment and Registry fees are extra and depend on the unit.',
-          exRows: [['Buyer pays into escrow', 'EGP 10,162,500', 'Price + 1.5% buyer broker + 0.125% fee'], ['Seller receives', 'EGP 9,487,500', 'After 2.5% broker, 2.5% tax and 0.125% fee'], ['Seller\'s broker receives', 'EGP 237,500', '2.5% less 5% withholding tax'], ['Buyer\'s broker receives', 'EGP 142,500', '1.5% less 5% withholding tax'], ['Tax Authority receives', 'EGP 270,000', '2.5% disposal tax + 5% broker tax'], ['cleard. clearing fee', 'EGP 25,000', '0.25% of the price']],
+          exSub: 'Illustrative numbers at the platform rates: 2.5% seller broker, 1.5% buyer broker, 2.5% disposal tax, 5% broker withholding tax. The 0.25% clearing fee is paid by the two brokers out of their commission (half each), so the buyer and seller pay no platform fee. Developer Assignment and Registry fees are extra and depend on the unit.',
+          exRows: [['Buyer pays into escrow', 'EGP 10,150,000', 'Price + 1.5% buyer broker. No platform fee'], ['Seller receives', 'EGP 9,500,000', 'After 2.5% broker and 2.5% tax. No platform fee'], ['Seller\'s broker receives', 'EGP 225,000', '2.5% less 5% tax less half the 0.25% fee'], ['Buyer\'s broker receives', 'EGP 130,000', '1.5% less 5% tax less half the 0.25% fee'], ['Tax Authority receives', 'EGP 270,000', '2.5% disposal tax + 5% broker tax'], ['cleard. clearing fee', 'EGP 25,000', '0.25% of the price, paid by the brokers']],
           stdTitle: 'The cleard. standard',
           std: [['scale', 'Neutral', 'We never list, sell, or compete with brokers.'], ['landmark', 'Bank-held', 'Money sits only in a licensed partner bank.'], ['receipt', 'Tax-cleared', 'Taxes are paid before anyone is paid.'], ['zap', 'All at once', 'Every party is paid in the same moment.']],
           calcTitle: 'Know your numbers in one minute', calcLabel: 'Resale price (EGP)',
           calcSeller: 'Seller receives', calcBuyer: 'Buyer deposits', calcTax: 'Taxes paid for you',
-          calcNote: 'Assumes 2.5% seller broker and 1.5% buyer broker. Excludes Developer Assignment and Registry fees.',
+          calcNote: 'With brokers: 2.5% seller broker and 1.5% buyer broker, and the broker pays the 0.25% fee. Direct deal: the fee is split buyer/seller. Excludes Developer Assignment and Registry fees.',
+          calcMode: 'Is a broker involved?', calcWith: 'Yes, with broker(s)', calcWithout: 'No, direct deal',
           appTitle: 'The whole resale market in your pocket',
           appSub: 'Follow your operation, documents and payout from your phone. The mobile apps are coming soon.',
           appSoon: 'Coming soon', appStore: 'App Store', play: 'Google Play',
@@ -177,6 +178,9 @@
         brokerModeLabel: 'Brokers Involved',
         oneBroker: '1 Broker (Seller 2.5% + Buyer 1.5% = 4%)',
         twoBrokers: '2 Brokers (Seller Broker 2.5% · Buyer Broker 1.5%)',
+        noBroker: 'No broker (direct deal)',
+        feeBroker: 'cleard. 0.25% fee: paid by the broker(s) out of their commission. Buyer and seller pay nothing extra.',
+        feeNoBroker: 'cleard. 0.25% fee: split 50/50 between buyer and seller on direct deals.',
         reset: 'Reset',
         runDemo: 'Run Full Demo',
         viewAs: 'View as:',
@@ -215,7 +219,7 @@
           '5% Withholding Tax: deducted from each broker\'s commission and paid to the Tax Authority.',
           'Developer Assignment Fee: charged by the developer to move the unit into the buyer\'s name.',
           'Registry & Bar Stamp: official registration fee plus the lawyers\' Bar stamp. Both are capped; the amounts shown are estimates to be verified.',
-          'Clearing fee 0.25%: the cleard. fee, split half buyer and half seller.',
+          'Clearing fee 0.25%: the cleard. fee. Paid by the broker(s) when there is one; split half buyer and half seller on direct deals.',
         ],
         docClauses: [
           'Escrow Lock: Buyer deposits purchase price and agreed buyer commission share into the segregated bank escrow sub-account (IBAN EG89-0010-CLR-0481). Neither Seller, Broker, nor cleard. may withdraw funds before closing.',
@@ -250,17 +254,17 @@
         fmTitle: 'Transparent Pricing & Business Model',
         fmSub: 'cleard. is a neutral clearing rail — never a broker.',
         fmCards: [
-          ['percent', '0.25% Clearing Fee', 'Split 50/50 (0.125% buyer + 0.125% seller), capped at EGP 75,000 on luxury homes. 10x–20x lower than brokerage commission.'],
+          ['percent', '0.25% Clearing Fee', 'Paid by the broker(s) out of their commission, so buyers and sellers pay nothing extra. On direct deals with no broker it is split 50/50 (0.125% each). Capped at EGP 75,000 on luxury homes.'],
           ['landmark', 'Bank Escrow Float Share', 'Funds sit in a licensed bank during the 14–21 day closing window. Partner banks share deposit yield with cleard. at zero cost to users.'],
           ['layers', 'Verified Services (VAS)', 'Unit ownership checks, Verified QR listing permits, Broker Pro tools, Developer Assignment API, and mortgage referrals.'],
         ],
         fmTableTitle: 'Who Pays What on an EGP 10,000,000 Resale',
         fmRows: [
-          ['Seller', 'Receives Net Proceeds', 'EGP 9,487,500', 'Guaranteed bank wire + tax clearance QR'],
-          ['Verified Broker', '2.5%–4.0% Commission (2.5% Seller + 1.5% Buyer, minus 5% tax)', '100% Protected', 'Zero competition from cleard.'],
+          ['Seller', 'Receives Net Proceeds', 'EGP 9,500,000', 'Guaranteed bank wire + tax clearance QR (no platform fee when a broker is involved)'],
+          ['Verified Broker', '2.5%–4.0% Commission (2.5% Seller + 1.5% Buyer, minus 5% tax and the 0.25% fee)', '100% Protected', 'Zero competition from cleard.'],
           ['Tax Authority (ETA)', '2.5% Disposal Tax + 5% Broker Tax', 'EGP 262.5k–270k', 'Auto-withheld & remitted with QR'],
           ['Registry / Notary', 'Law 9/2022 Fee + Bar Stamp (capped)', 'Up to ~EGP 28,900 (estimated cap)', 'Collected cleanly when registering'],
-          ['cleard. Platform', '0.25% Clearing Fee (0.125% each side)', 'EGP 25,000', 'Plus bank escrow float share'],
+          ['cleard. Platform', '0.25% Clearing Fee (paid by broker; 0.125% each side on direct deals)', 'EGP 25,000', 'Plus bank escrow float share'],
         ],
       },
       ar: {
@@ -299,7 +303,7 @@
         ovStagesSub: 'مين بيتحرك، الفلوس فين، وإيه المستند اللي بتستلمه في كل مرحلة من المراحل السبعة.',
         ovMoney: 'الفلوس', ovDoc: 'بتستلم', ovTryBtn: 'شوف المراحل السبعة بتشتغل مباشرة',
         ovx: {
-          stats: [['0.25%', 'رسوم تسوية مناصفة بين الطرفين'], ['7', 'خطوات واضحة من التوثيق للصرف'], ['2.5% + 5%', 'ضرائب بتتدفع تلقائياً مع الإغلاق'], ['4', 'أطراف موثّقة: مشتري، بائع، وسيط، مطور']],
+          stats: [['0.25%', 'رسوم تسوية بيدفعها الوسيط (مناصفة بين الطرفين في العمليات المباشرة)'], ['7', 'خطوات واضحة من التوثيق للصرف'], ['2.5% + 5%', 'ضرائب بتتدفع تلقائياً مع الإغلاق'], ['4', 'أطراف موثّقة: مشتري، بائع، وسيط، مطور']],
           sidesTitle: 'مهما كان مكانك في العملية، حقك محمي',
           sellerTag: 'البائع / مالك الوحدة', sellerTitle: 'بيع وحدتك واستلم فلوسك بأمان',
           sellerPts: ['فلوس المشتري بتتحجز في البنك قبل ما تسلّم أي حاجة', 'مخالصة الضرائب QR بتتصدرلك جاهزة', 'المبلغ بيوصل لحسابك مباشرة من غير شيكات'],
@@ -311,13 +315,14 @@
           cmpHead: ['', 'الريسيل العادي', 'مع كليرد.'],
           cmpRows: [['الفلوس فين', 'كاش أو شيكات بين الناس', 'حساب ضمان منفصل في بنك مرخص'], ['التأكد من الملكية', 'تثق في أوراق البائع', 'متحقق منها مع المطور'], ['عمولة الوسيط', 'بتتفاوض على التربيزة وبتحصل خلافات', 'مثبتة في العقد وبتتدفع تلقائياً'], ['الضرائب', 'غالباً بتتأجل أو بتضيع', '2.5% و 5% بتتدفع مع الإغلاق بإثبات QR'], ['لو التنازل متمشيش', 'تلاحق البائع', 'المشتري بياخد فلوسه تلقائياً'], ['الصرف', 'أيام من الكلام والمتابعة', 'لحظة واحدة وكل الأطراف بتستلم معاً']],
           exTitle: 'مثال حقيقي: عملية ريسيل بـ 10,000,000 جنيه',
-          exSub: 'أرقام توضيحية بنسب المنصة: وسيط البائع 2.5%، وسيط المشتري 1.5%، ضريبة التصرفات 2.5%، ضريبة خدمات الوساطة 5%، ورسوم تسوية 0.25% مناصفة. رسوم التنازل والشهر العقاري إضافية وبتختلف حسب الوحدة.',
-          exRows: [['المشتري بيودّع في الضمان', '10,162,500 ج.م', 'الثمن + 1.5% عمولة وسيطه + 0.125% رسوم'], ['البائع بيستلم', '9,487,500 ج.م', 'بعد 2.5% عمولة وضريبة 2.5% ورسوم 0.125%'], ['وسيط البائع بيستلم', '237,500 ج.م', '2.5% بعد خصم ضريبة 5%'], ['وسيط المشتري بيستلم', '142,500 ج.م', '1.5% بعد خصم ضريبة 5%'], ['مصلحة الضرائب بتستلم', '270,000 ج.م', '2.5% تصرفات + 5% خدمات وساطة'], ['رسوم تسوية كليرد.', '25,000 ج.م', '0.25% من الثمن']],
+          exSub: 'أرقام توضيحية بنسب المنصة: وسيط البائع 2.5%، وسيط المشتري 1.5%، ضريبة التصرفات 2.5%، ضريبة خدمات الوساطة 5%. رسوم التسوية 0.25% بيدفعها الوسيطان من عمولتهم (نص لكل واحد)، فالمشتري والبائع مبيدفعوش أي رسوم للمنصة. رسوم التنازل والشهر العقاري إضافية وبتختلف حسب الوحدة.',
+          exRows: [['المشتري بيودّع في الضمان', '10,150,000 ج.م', 'الثمن + 1.5% عمولة وسيطه. من غير رسوم منصة'], ['البائع بيستلم', '9,500,000 ج.م', 'بعد 2.5% عمولة وضريبة 2.5%. من غير رسوم منصة'], ['وسيط البائع بيستلم', '225,000 ج.م', '2.5% بعد ضريبة 5% وبعد نص رسوم كليرد.'], ['وسيط المشتري بيستلم', '130,000 ج.م', '1.5% بعد ضريبة 5% وبعد نص رسوم كليرد.'], ['مصلحة الضرائب بتستلم', '270,000 ج.م', '2.5% تصرفات + 5% ضريبة وساطة'], ['رسوم تسوية كليرد.', '25,000 ج.م', '0.25% من الثمن، بيدفعها الوسطاء']],
           stdTitle: 'معيار كليرد.',
           std: [['scale', 'محايدة', 'مبنعرض ولا بنبيع ولا بننافس الوسطاء.'], ['landmark', 'في البنك', 'الفلوس بتفضل في بنك شريك مرخص بس.'], ['receipt', 'ضرائب مخلّصة', 'الضرائب بتتدفع قبل ما حد يستلم.'], ['zap', 'مرة واحدة', 'كل الأطراف بتستلم في نفس اللحظة.']],
           calcTitle: 'اعرف أرقامك في دقيقة', calcLabel: 'سعر البيع (ج.م)',
           calcSeller: 'البائع بيستلم', calcBuyer: 'المشتري بيودّع', calcTax: 'ضرائب بتتدفع عنك',
-          calcNote: 'بافتراض عمولة وسيط البائع 2.5% ووسيط المشتري 1.5%. بدون رسوم التنازل والشهر العقاري.',
+          calcNote: 'مع وسيط: عمولة 2.5% للبائع و1.5% للمشتري، والوسيط بيدفع رسوم 0.25%. عملية مباشرة: الرسوم مناصفة بين المشتري والبائع. بدون رسوم التنازل والشهر العقاري.',
+          calcMode: 'هل فيه وسيط؟', calcWith: 'أيوه، فيه وسيط', calcWithout: 'لأ، عملية مباشرة',
           appTitle: 'سوق الريسيل كله في جيبك',
           appSub: 'تابع عمليتك ومستنداتك واستلام فلوسك من موبايلك. تطبيقات الموبايل قريباً.',
           appSoon: 'قريباً', appStore: 'أب ستور', play: 'جوجل بلاي',
@@ -378,6 +383,9 @@
         brokerModeLabel: 'عدد الوسطاء',
         oneBroker: 'وسيط واحد (البائع 2.5% + المشتري 1.5% = 4%)',
         twoBrokers: 'وسيطان (وسيط البائع 2.5% · وسيط المشتري 1.5%)',
+        noBroker: 'من غير وسيط (عملية مباشرة)',
+        feeBroker: 'رسوم كليرد. 0.25%: بيدفعها الوسيط من عمولته. المشتري والبائع مبيدفعوش أي حاجة زيادة.',
+        feeNoBroker: 'رسوم كليرد. 0.25%: بتتقسم مناصفة بين المشتري والبائع في العمليات المباشرة.',
         reset: 'إعادة ضبط',
         runDemo: 'تشغيل العرض الكامل',
         viewAs: 'عرض كـ:',
@@ -416,7 +424,7 @@
           'ضريبة خدمات الوساطة 5%: بتتخصم من عمولة كل وسيط وتتدفع لمصلحة الضرائب.',
           'رسوم التنازل: بيأخدها المطور عشان ينقل الوحدة باسم المشتري.',
           'الشهر العقاري ودمغة المحامين: رسوم التسجيل الرسمي ودمغة النقابة، والاتنين لهم حد أقصى، والمبالغ المعروضة تقديرية ولسه هتتراجع.',
-          'رسوم التسوية 0.25%: رسوم كليرد.، نصها على المشتري ونصها على البائع.',
+          'رسوم التسوية 0.25%: رسوم كليرد. بيدفعها الوسيط لو موجود، ولو العملية مباشرة بتتقسم مناصفة بين المشتري والبائع.',
         ],
         docClauses: [
           'حجز الأموال في البنك: يودع المشتري ثمن الوحدة وحصته من العمولة في حساب الضمان البنكي المستقل (EG89-0010-CLR-0481)، ولا يحق للبائع أو الوسيط أو منصة كليرد. سحب أي مبلغ قبل إتمام التنازل.',
@@ -450,17 +458,17 @@
         fmTitle: 'الرسوم الشفافة ونموذج عمل كليرد.',
         fmSub: 'كليرد. منصة تسوية محايدة — ولا تنافس الوسطاء العقاريين.',
         fmCards: [
-          ['percent', 'رسوم تسوية 0.25% فقط', 'مناصفة (0.125% مشتري + 0.125% بائع) وبحد أقصى 75 ألف جنيه للوحدات الفاخرة — أقل بـ 10 إلى 20 مرة من عمولة الوساطة.'],
+          ['percent', 'رسوم تسوية 0.25% فقط', 'بيدفعها الوسيط من عمولته، فالمشتري والبائع مبيدفعوش حاجة زيادة. وفي العمليات المباشرة من غير وسيط بتتقسم مناصفة (0.125% لكل طرف). وبحد أقصى 75 ألف جنيه للوحدات الفاخرة.'],
           ['landmark', 'مشاركة عائد الضمان البنكي', 'تبقى الأموال بالبنك خلال 14–21 يوماً لإتمام التنازل، ويشارك البنك جزءاً من العائد مع كليرد. بدون أي تكلفة إضافية على العميل.'],
           ['layers', 'خدمات القيمة المضافة', 'فحص الملكية، تصاريح QR الموثّقة، اشتراكات شركات الوساطة، ربط API المطورين، وإحالات التمويل العقاري.'],
         ],
         fmTableTitle: 'توزيع الرسوم على عملية ريسيل بقيمة 10 مليون جنيه',
         fmRows: [
-          ['البائع', 'صافي ثمن البيع', '9,487,500 ج.م', 'تحويل بنكي مضمون + مخالصة ضرائب QR'],
-          ['الوسيط المعتمد', 'عمولة 2.5%–4% (2.5% بائع + 1.5% مشتري، بعد 5% ضريبة)', 'مضمونة 100%', 'كليرد. لا تنافس الوسيط أبداً'],
+          ['البائع', 'صافي ثمن البيع', '9,500,000 ج.م', 'تحويل بنكي مضمون + مخالصة ضرائب QR (من غير رسوم منصة لو فيه وسيط)'],
+          ['الوسيط المعتمد', 'عمولة 2.5%–4% (2.5% بائع + 1.5% مشتري، بعد 5% ضريبة ورسوم 0.25%)', 'مضمونة 100%', 'كليرد. لا تنافس الوسيط أبداً'],
           ['مصلحة الضرائب', '2.5% تصرفات + 5% ضريبة خدمات وساطة', '262.5 – 270 ألف', 'توريد تلقائي بشهادة QR فورية'],
           ['الشهر العقاري', 'رسوم القانون 9/2022 + دمغة المحامين', 'حتى حوالي 28,900 ج.م (تقديري)', 'تُحصّل رسمياً عند التسجيل'],
-          ['منصة كليرد.', 'رسوم تسوية 0.25% (0.125% لكل طرف)', '25,000 ج.م', 'بالإضافة لمشاركة عائد الضمان البنكي'],
+          ['منصة كليرد.', 'رسوم تسوية 0.25% (بيدفعها الوسيط؛ 0.125% لكل طرف في العمليات المباشرة)', '25,000 ج.م', 'بالإضافة لمشاركة عائد الضمان البنكي'],
         ],
       },
     };
@@ -529,7 +537,7 @@
     function signEscrowDoc() { state.escrowSigned = true; render(); }
     function updateDeal() {
       state.price = Math.max(500000, parseFloat(document.getElementById('priceInput').value) || 12500000);
-      state.brokerCount = parseInt(document.getElementById('brokerCountSelect').value, 10) || 2;
+      { const bc = parseInt(document.getElementById('brokerCountSelect').value, 10); state.brokerCount = Number.isNaN(bc) ? 2 : bc; }
       state.devFee = Math.max(0, parseFloat(document.getElementById('devFeeInput').value) || 0);
       state.includeNotary = document.getElementById('notaryCheck').checked;
       render();
@@ -539,45 +547,51 @@
 
     function calc() {
       const p = state.price;
-      const sellerComm = p * (state.sellerCommPct / 100); // 2.5% paid by seller
-      const buyerComm = p * (state.buyerCommPct / 100);   // 1.5% paid by buyer
-      const cTotal = sellerComm + buyerComm;               // 4.0% total
+      const none = state.brokerCount === 0;
+      const dual = state.brokerCount === 2;
+      const sellerComm = none ? 0 : p * (state.sellerCommPct / 100); // 2.5% paid by seller
+      const buyerComm = none ? 0 : p * (state.buyerCommPct / 100);   // 1.5% paid by buyer
+      const cTotal = sellerComm + buyerComm;                          // 4.0% total
+      const khalesFee = Math.min(75000, Math.max(12500, p * 0.0025));
+      // Hybrid fee rule: broker(s) absorb the 0.25% fee; with no broker it is split buyer/seller
+      const brokerFee = none ? 0 : khalesFee;
+      const buyerFee = none ? khalesFee / 2 : 0;
+      const sellerFee = none ? khalesFee / 2 : 0;
       const sellerBrokerTax = sellerComm * 0.05;
       const buyerBrokerTax = buyerComm * 0.05;
       const brokerTax = sellerBrokerTax + buyerBrokerTax;
-      const sellerBrokerNet = sellerComm - sellerBrokerTax;
-      const buyerBrokerNet = buyerComm - buyerBrokerTax;
-      const brokerNet = cTotal - brokerTax;
+      const sellerBrokerNet = sellerComm - sellerBrokerTax - (dual ? brokerFee / 2 : 0);
+      const buyerBrokerNet = buyerComm - buyerBrokerTax - (dual ? brokerFee / 2 : 0);
+      const brokerNet = none ? 0 : cTotal - brokerTax - brokerFee;
       const saleTax = p * 0.025;
       const totalTax = saleTax + brokerTax;
-      const khalesFee = Math.min(75000, Math.max(12500, p * 0.0025));
       const notaryFee = state.includeNotary ? 3900 + Math.min(25000, p * 0.01) : 0;
-      const sellerNet = Math.max(0, p - sellerComm - saleTax - state.devFee - khalesFee / 2);
-      return { p, cSide: buyerComm, sellerComm, buyerComm, cTotal, saleTax, brokerTax, sellerBrokerTax, buyerBrokerTax, totalTax, brokerNet, sellerBrokerNet, buyerBrokerNet, khalesFee, notaryFee, sellerNet };
+      const sellerNet = Math.max(0, p - sellerComm - saleTax - state.devFee - sellerFee);
+      const cSide = buyerComm + buyerFee; // extra the buyer deposits on top of the price
+      return { p, none, dual, cSide, sellerComm, buyerComm, cTotal, saleTax, brokerTax, sellerBrokerTax, buyerBrokerTax, totalTax, brokerNet, sellerBrokerNet, buyerBrokerNet, khalesFee, brokerFee, buyerFee, sellerFee, notaryFee, sellerNet };
     }
 
     function getSteps() {
-      const { p, sellerComm, buyerComm, cTotal, saleTax, brokerTax, totalTax, brokerNet, sellerBrokerNet, buyerBrokerNet, notaryFee, sellerNet } = calc();
-      const dual = state.brokerCount === 2;
+      const { p, none, dual, cSide, sellerComm, buyerComm, cTotal, saleTax, brokerTax, totalTax, brokerNet, sellerBrokerNet, buyerBrokerNet, khalesFee, notaryFee, sellerNet } = calc();
       if (state.lang === 'ar') {
         return [
           { id: 1, role: 'developer', actor: 'المطور', title: 'توثيق ملكية الوحدة وتصريح QR', desc: 'تأكيد الملكية وخلو الوحدة من أي أقساط متأخرة.', action: 'توثيق الوحدة', log: () => 'أكد المطور ملكية الوحدة وأصدر تصريح #CLR-0481.' },
-          { id: 2, role: 'broker', actor: 'وسيط معتمد', title: 'تسجيل عقد الوساطة المعتمد', desc: dual ? `وسيط البائع 2.5% (${fmt(sellerComm)}) · وسيط المشتري 1.5% (${fmt(buyerComm)}) = ${fmt(cTotal)}.` : `وسيط واحد: 2.5% بائع + 1.5% مشتري = 4% (${fmt(cTotal)}).`, action: 'توثيق العقد', log: () => `تم تسجيل عقد الوسيط المعتمد بعمولة ${fmt(cTotal)}.` },
-          { id: 3, role: 'buyer', actor: 'المشتري ← البنك', title: 'إيداع المشتري في حساب الضمان', desc: `إيداع ${fmt(p + buyerComm)} (ثمن الوحدة + 1.5% عمولة المشتري).`, action: `إيداع ${fmt(p + buyerComm)}`, log: () => `أودع المشتري ${fmt(p + buyerComm)} في حساب الضمان البنكي.` },
-          { id: 4, role: 'seller', actor: 'البائع ← البنك', title: 'تأمين حصة البائع من العمولة', desc: `حجز 2.5% (${fmt(sellerComm)}) من ثمن البيع لصالح ${dual ? 'وسيط البائع' : 'الوسيط'}.`, action: 'تأكيد الحجز', log: () => `تم تأمين كامل عمولة الوسيط (${fmt(cTotal)}) بالضمان.` },
+          { id: 2, role: 'broker', actor: 'وسيط معتمد', title: 'تسجيل عقد الوساطة المعتمد', desc: none ? 'مفيش وسيط: رسوم كليرد. 0.25% بتتقسم مناصفة بين البائع والمشتري.' : dual ? `وسيط البائع 2.5% (${fmt(sellerComm)}) · وسيط المشتري 1.5% (${fmt(buyerComm)}) = ${fmt(cTotal)}.` : `وسيط واحد: 2.5% بائع + 1.5% مشتري = 4% (${fmt(cTotal)}).`, action: 'توثيق العقد', log: () => `تم تسجيل عقد الوسيط المعتمد بعمولة ${fmt(cTotal)}.` },
+          { id: 3, role: 'buyer', actor: 'المشتري ← البنك', title: 'إيداع المشتري في حساب الضمان', desc: `إيداع ${fmt(p + cSide)} (${none ? 'ثمن الوحدة + نص رسوم كليرد.' : 'ثمن الوحدة + 1.5% عمولة المشتري'}).`, action: `إيداع ${fmt(p + cSide)}`, log: () => `أودع المشتري ${fmt(p + cSide)} في حساب الضمان البنكي.` },
+          { id: 4, role: 'seller', actor: 'البائع ← البنك', title: 'تأمين حصة البائع من العمولة', desc: none ? `حجز نص رسوم كليرد. (${fmt(khalesFee / 2)}) من متحصلات البائع.` : `حجز 2.5% (${fmt(sellerComm)}) من ثمن البيع لصالح ${dual ? 'وسيط البائع' : 'الوسيط'}. رسوم كليرد. بتتخصم من عمولة الوسيط.`, action: 'تأكيد الحجز', log: () => `تم تأمين كامل عمولة الوسيط (${fmt(cTotal)}) بالضمان.` },
           { id: 5, role: 'registry', actor: 'المطور + الشهر العقاري', title: 'التنازل الرسمي والقيد بالشهر العقاري', desc: `تنازل المطور (${fmt(state.devFee)}) + رسوم الشهر والدمغة (${fmt(notaryFee)}).`, action: 'اعتماد التنازل', log: () => 'تم التنازل الرسمي وقيد الطلب بالشهر العقاري #SA-88310.' },
           { id: 6, role: 'eta', actor: 'البنك ← الضرائب', title: 'توريد الضرائب تلقائياً + شهادة QR', desc: `2.5% تصرفات (${fmt(saleTax)}) + 5% خدمات وساطة (${fmt(brokerTax)}).`, action: `سداد ${fmt(totalTax)}`, log: () => `تم توريد ${fmt(totalTax)} لمصلحة الضرائب وصدرت مخالصة #ETA-99214.` },
-          { id: 7, role: 'bank', actor: 'بنك الضمان', title: 'التسوية والصرف الفوري لجميع الأطراف', desc: dual ? `البائع ${fmt(sellerNet)} · وسيط البائع ${fmt(sellerBrokerNet)} · وسيط المشتري ${fmt(buyerBrokerNet)}.` : `صافي البائع ${fmt(sellerNet)} · صافي الوسيط ${fmt(brokerNet)}.`, action: 'تنفيذ الصرف (مكتمل)', log: () => `تمت التسوية: البائع ${fmt(sellerNet)} · الوسيط ${fmt(brokerNet)} · الضرائب ${fmt(totalTax)}.` },
+          { id: 7, role: 'bank', actor: 'بنك الضمان', title: 'التسوية والصرف الفوري لجميع الأطراف', desc: none ? `صافي البائع ${fmt(sellerNet)}.` : dual ? `البائع ${fmt(sellerNet)} · وسيط البائع ${fmt(sellerBrokerNet)} · وسيط المشتري ${fmt(buyerBrokerNet)}.` : `صافي البائع ${fmt(sellerNet)} · صافي الوسيط ${fmt(brokerNet)}.`, action: 'تنفيذ الصرف (مكتمل)', log: () => `تمت التسوية: البائع ${fmt(sellerNet)} · الوسيط ${fmt(brokerNet)} · الضرائب ${fmt(totalTax)}.` },
         ];
       }
       return [
         { id: 1, role: 'developer', actor: 'Developer', title: 'Verify Ownership & QR Permit', desc: 'Confirms seller ownership & zero unpaid installments.', action: 'Verify Unit', log: () => 'Developer verified ownership & issued Permit #CLR-0481.' },
-        { id: 2, role: 'broker', actor: 'Verified Broker', title: 'Register Broker Mandate', desc: dual ? `Seller Broker 2.5% (${fmt(sellerComm)}) · Buyer Broker 1.5% (${fmt(buyerComm)}) = 4%.` : `Single Broker: 2.5% Seller + 1.5% Buyer = 4% (${fmt(cTotal)}).`, action: 'Lock Mandate', log: () => `Broker mandate registered (${fmt(cTotal)} locked).` },
-        { id: 3, role: 'buyer', actor: 'Buyer → Bank', title: 'Buyer Wires Funds to Escrow', desc: `Deposits ${fmt(p + buyerComm)} (price + 1.5% buyer commission).`, action: `Wire ${fmt(p + buyerComm)}`, log: () => `Buyer wired ${fmt(p + buyerComm)} into licensed bank escrow.` },
-        { id: 4, role: 'seller', actor: 'Seller → Bank', title: 'Seller Locks Commission Share', desc: `Earmarks 2.5% (${fmt(sellerComm)}) from sale proceeds for ${dual ? 'Seller Broker' : 'Broker'}.`, action: 'Lock Commission', log: () => `Full ${fmt(cTotal)} broker commission secured.` },
+        { id: 2, role: 'broker', actor: 'Verified Broker', title: 'Register Broker Mandate', desc: none ? 'No broker: the 0.25% cleard. fee is split between Seller and Buyer.' : dual ? `Seller Broker 2.5% (${fmt(sellerComm)}) · Buyer Broker 1.5% (${fmt(buyerComm)}) = 4%.` : `Single Broker: 2.5% Seller + 1.5% Buyer = 4% (${fmt(cTotal)}).`, action: 'Lock Mandate', log: () => `Broker mandate registered (${fmt(cTotal)} locked).` },
+        { id: 3, role: 'buyer', actor: 'Buyer → Bank', title: 'Buyer Wires Funds to Escrow', desc: `Deposits ${fmt(p + cSide)} (${none ? 'price + half the cleard. fee' : 'price + 1.5% buyer commission'}).`, action: `Wire ${fmt(p + cSide)}`, log: () => `Buyer wired ${fmt(p + cSide)} into licensed bank escrow.` },
+        { id: 4, role: 'seller', actor: 'Seller → Bank', title: 'Seller Locks Commission Share', desc: none ? `Earmarks half the cleard. fee (${fmt(khalesFee / 2)}) from sale proceeds.` : `Earmarks 2.5% (${fmt(sellerComm)}) from sale proceeds for ${dual ? 'Seller Broker' : 'Broker'}. The cleard. fee is deducted from the broker commission.`, action: 'Lock Commission', log: () => `Full ${fmt(cTotal)} broker commission secured.` },
         { id: 5, role: 'registry', actor: 'Developer + Registry', title: 'Official Transfer & Registry Filing', desc: `Developer Assignment (${fmt(state.devFee)}) + Registry & Bar stamp (${fmt(notaryFee)}).`, action: 'Approve Transfer', log: () => 'Developer Assignment done; Registry Ref #SA-88310 filed.' },
         { id: 6, role: 'eta', actor: 'Bank → Tax Authority', title: 'Auto-Remit Taxes + QR Clearance', desc: `2.5% sale tax (${fmt(saleTax)}) + 5% broker tax (${fmt(brokerTax)}).`, action: `Remit ${fmt(totalTax)}`, log: () => `Remitted ${fmt(totalTax)} to ETA; QR Clearance #ETA-99214 issued.` },
-        { id: 7, role: 'bank', actor: 'Escrow Bank', title: 'Instant Multi-Party Payout', desc: dual ? `Seller ${fmt(sellerNet)} · Seller Broker ${fmt(sellerBrokerNet)} · Buyer Broker ${fmt(buyerBrokerNet)}.` : `Seller Net ${fmt(sellerNet)} · Broker Net ${fmt(brokerNet)}.`, action: 'Execute Payout', log: () => `SETTLED: Seller ${fmt(sellerNet)} · Broker ${fmt(brokerNet)} · ETA ${fmt(totalTax)}.` },
+        { id: 7, role: 'bank', actor: 'Escrow Bank', title: 'Instant Multi-Party Payout', desc: none ? `Seller Net ${fmt(sellerNet)}.` : dual ? `Seller ${fmt(sellerNet)} · Seller Broker ${fmt(sellerBrokerNet)} · Buyer Broker ${fmt(buyerBrokerNet)}.` : `Seller Net ${fmt(sellerNet)} · Broker Net ${fmt(brokerNet)}.`, action: 'Execute Payout', log: () => `SETTLED: Seller ${fmt(sellerNet)} · Broker ${fmt(brokerNet)} · ETA ${fmt(totalTax)}.` },
       ];
     }
 
@@ -703,10 +717,11 @@
       const el = document.getElementById('calcPrice');
       if (!el) return;
       const p = Math.max(0, parseFloat(el.value) || 0);
+      const direct = document.getElementById('calcMode').value === 'none';
       const f = (n) => fmt(n);
-      document.getElementById('calcSellerOut').textContent = f(p * (1 - 0.025 - 0.025 - 0.00125));
-      document.getElementById('calcBuyerOut').textContent = f(p * (1 + 0.015 + 0.00125));
-      document.getElementById('calcTaxOut').textContent = f(p * 0.027);
+      document.getElementById('calcSellerOut').textContent = f(direct ? p * (1 - 0.025 - 0.00125) : p * (1 - 0.025 - 0.025));
+      document.getElementById('calcBuyerOut').textContent = f(direct ? p * 1.00125 : p * 1.015);
+      document.getElementById('calcTaxOut').textContent = f(direct ? p * 0.025 : p * 0.027);
     }
 
     function renderOverviewExtra(T) {
@@ -780,6 +795,10 @@
               <label class="block max-w-sm">
                 <span class="text-sm font-bold text-slate-600">${X.calcLabel}</span>
                 <input id="calcPrice" type="number" min="0" step="100000" value="10000000" oninput="calcUpdate()" class="mt-1.5 w-full h-12 px-4 rounded-xl border border-slate-300 text-lg font-extrabold" />
+              </label>
+              <label class="block max-w-sm">
+                <span class="text-sm font-bold text-slate-600">${X.calcMode}</span>
+                <select id="calcMode" onchange="calcUpdate()" class="mt-1.5 w-full h-12 px-3 rounded-xl border border-slate-300 text-base font-bold bg-white"><option value="broker">${X.calcWith}</option><option value="none">${X.calcWithout}</option></select>
               </label>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-sm font-bold text-emerald-800">${X.calcSeller}</div><div id="calcSellerOut" class="text-xl font-extrabold text-emerald-900 mt-1"></div></div>
@@ -994,7 +1013,7 @@
                   <p class="text-xs text-emerald-50 mt-0.5">${T.demoDoneSub}</p>
                   <div class="flex flex-wrap gap-2 mt-2 text-xs font-bold">
                     <span class="px-2 py-0.5 rounded bg-white/15">${T.kpi.seller}: ${fmt(sellerNet)}</span>
-                    ${state.brokerCount === 2
+                    ${state.brokerCount === 0 ? '' : state.brokerCount === 2
                       ? `<span class="px-2 py-0.5 rounded bg-white/15">${state.lang==='ar'?'وسيط البائع':'Seller Broker'}: ${fmt(calc().sellerBrokerNet)}</span><span class="px-2 py-0.5 rounded bg-white/15">${state.lang==='ar'?'وسيط المشتري':'Buyer Broker'}: ${fmt(calc().buyerBrokerNet)}</span>`
                       : `<span class="px-2 py-0.5 rounded bg-white/15">${T.kpi.broker}: ${fmt(brokerNet)}</span>`}
                     <span class="px-2 py-0.5 rounded bg-white/15">${T.kpi.tax}: ${fmt(totalTax)}</span>
@@ -1059,10 +1078,10 @@
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded w-fit ${state.step>=7?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-600'}">${state.step>=7?T.done:T.pending}</span>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-                  <span class="text-[10px] font-bold uppercase text-slate-400">${state.brokerCount===2 ? (state.lang==='ar'?'وسيطان (4%)':'2 Brokers (4%)') : T.kpi.broker}</span>
+                  <span class="text-[10px] font-bold uppercase text-slate-400">${state.brokerCount===0 ? (state.lang==='ar'?'من غير وسيط':'No broker') : state.brokerCount===2 ? (state.lang==='ar'?'وسيطان (4%)':'2 Brokers (4%)') : T.kpi.broker}</span>
                   <div class="my-1.5">
                     <div class="text-base sm:text-lg font-extrabold text-slate-900">${fmt(brokerNet)}</div>
-                    <div class="text-[10.5px] text-slate-500">${state.brokerCount===2 ? (state.lang==='ar'?`بائع ${fmt(calc().sellerBrokerNet)} · مشتري ${fmt(calc().buyerBrokerNet)}`:`Seller ${fmt(calc().sellerBrokerNet)} · Buyer ${fmt(calc().buyerBrokerNet)}`) : T.kpi.brokerSub}</div>
+                    <div class="text-[10.5px] text-slate-500">${state.brokerCount===0 ? (state.lang==='ar'?`رسوم كليرد. نصين: ${fmt(calc().buyerFee)} لكل طرف`:`cleard. fee split: ${fmt(calc().buyerFee)} each`) : state.brokerCount===2 ? (state.lang==='ar'?`بائع ${fmt(calc().sellerBrokerNet)} · مشتري ${fmt(calc().buyerBrokerNet)}`:`Seller ${fmt(calc().sellerBrokerNet)} · Buyer ${fmt(calc().buyerBrokerNet)}`) : T.kpi.brokerSub}</div>
                   </div>
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded w-fit ${state.step>=7?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-600'}">${state.step>=7?T.done:T.pending}</span>
                 </div>
@@ -1121,6 +1140,7 @@
                 <select id="brokerCountSelect" onchange="updateDeal()" class="mt-1 w-full h-9 px-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
                   <option value="2" ${state.brokerCount===2?'selected':''}>${T.twoBrokers}</option>
                   <option value="1" ${state.brokerCount===1?'selected':''}>${T.oneBroker}</option>
+                  <option value="0" ${state.brokerCount===0?'selected':''}>${T.noBroker}</option>
                 </select>
               </label>
               <label class="block">
@@ -1132,6 +1152,7 @@
                 <span>${T.notaryLabel}</span>
               </label>
             </div>
+            <p class="text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5">${state.brokerCount === 0 ? T.feeNoBroker : T.feeBroker}</p>
           </section>
         </main>`;
     }
@@ -1240,11 +1261,11 @@
               <table class="w-full border border-slate-200 rounded-xl overflow-hidden text-xs">
                 <tbody class="divide-y divide-slate-200">
                   <tr class="bg-slate-50"><td class="px-3.5 py-2 font-bold">${T.priceLabel}</td><td class="px-3.5 py-2 text-end font-extrabold">${fmt(p)}</td></tr>
-                  <tr><td class="px-3.5 py-2">${T.commLabel} (${state.brokerCount===2 ? '2 Brokers: 2.5% Seller + 1.5% Buyer' : '1 Broker: 2.5% Seller + 1.5% Buyer'} = 4%)</td><td class="px-3.5 py-2 text-end font-bold">${fmt(cTotal)}</td></tr>
+                  <tr><td class="px-3.5 py-2">${T.commLabel} (${state.brokerCount===0 ? (state.lang==='ar'?'مفيش وسيط':'No broker') : state.brokerCount===2 ? '2 Brokers: 2.5% Seller + 1.5% Buyer' : '1 Broker: 2.5% Seller + 1.5% Buyer'}${state.brokerCount===0 ? '' : ' = 4%'})</td><td class="px-3.5 py-2 text-end font-bold">${fmt(cTotal)}</td></tr>
                   <tr><td class="px-3.5 py-2">${T.kpi.tax} — 2.5% (${fmt(saleTax)}) + 5% (${fmt(brokerTax)})</td><td class="px-3.5 py-2 text-end font-bold text-amber-700">${fmt(totalTax)}</td></tr>
                   <tr><td class="px-3.5 py-2">${T.chartDev}</td><td class="px-3.5 py-2 text-end font-bold">${fmt(state.devFee)}</td></tr>
                   <tr><td class="px-3.5 py-2">${T.chartReg}</td><td class="px-3.5 py-2 text-end font-bold">${fmt(notaryFee)}</td></tr>
-                  <tr><td class="px-3.5 py-2">${T.chartCleard}</td><td class="px-3.5 py-2 text-end font-bold">${fmt(khalesFee)}</td></tr>
+                  <tr><td class="px-3.5 py-2">${T.chartCleard} — ${state.brokerCount===0 ? (state.lang==='ar'?'مناصفة بين البائع والمشتري':'split buyer / seller') : (state.lang==='ar'?'بيدفعها الوسيط':'paid by the broker')}</td><td class="px-3.5 py-2 text-end font-bold">${fmt(khalesFee)}</td></tr>
                   <tr class="bg-indigo-50/60"><td class="px-3.5 py-2 font-bold">${T.kpi.broker} (${T.kpi.brokerSub})</td><td class="px-3.5 py-2 text-end font-extrabold text-indigo-700">${fmt(brokerNet)}</td></tr>
                   <tr class="bg-emerald-50"><td class="px-3.5 py-2.5 font-extrabold">${T.kpi.seller}</td><td class="px-3.5 py-2.5 text-end font-extrabold text-emerald-700 text-sm">${fmt(sellerNet)}</td></tr>
                 </tbody>
