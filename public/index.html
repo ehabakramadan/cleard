@@ -50,6 +50,7 @@
 
   <!-- Dynamic Page Container -->
   <div id="pageRoot" class="flex-1 flex flex-col"></div>
+  <footer id="siteFooter" class="no-print"></footer>
 
   <!-- View / Print Digital Escrow Agreement Modal -->
   <div id="escrowModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" onclick="closeEscrowDoc()">
@@ -94,6 +95,36 @@
         ovStagesTitle: 'Every Stage of the Resale, Step by Step',
         ovStagesSub: 'Who acts, where the money sits, and what document you get at each of the 7 stages.',
         ovMoney: 'Money', ovDoc: 'You receive', ovTryBtn: 'Watch these 7 stages run live',
+        ovx: {
+          stats: [['0.25%', 'Clearing fee, split between both sides'], ['7', 'Clear steps from verification to payout'], ['2.5% + 5%', 'Taxes paid automatically at closing'], ['4', 'Parties verified: buyer, seller, broker, developer']],
+          sidesTitle: 'Whichever side you are on, you are protected',
+          sellerTag: 'Seller / Unit owner', sellerTitle: 'Sell your unit and get paid safely',
+          sellerPts: ['The buyer\'s money is locked in the bank before you hand over anything', 'Your tax clearance QR is issued for you', 'Payout goes straight to your IBAN, no cheques'],
+          sellerBtn: 'Register as a seller',
+          buyerTag: 'Buyer', buyerTitle: 'Buy knowing the unit is clean',
+          buyerPts: ['Ownership is checked with the Developer', 'Your money stays in the bank until the unit is in your name', 'Automatic refund if the transfer fails'],
+          buyerBtn: 'Register as a buyer',
+          cmpTitle: 'How is this different from a normal resale?',
+          cmpHead: ['', 'Normal resale', 'With cleard.'],
+          cmpRows: [['Where the money sits', 'Cash or cheques between people', 'Segregated licensed bank escrow'], ['Ownership check', 'Trust the seller\'s papers', 'Verified with the Developer'], ['Broker commission', 'Negotiated at the table, often disputed', 'Locked in the mandate, paid automatically'], ['Taxes', 'Often unpaid or paid later', '2.5% and 5% paid at closing with QR proof'], ['If the transfer fails', 'Chasing the seller', 'Buyer refunded automatically'], ['Payout', 'Days of back and forth', 'One moment, all parties at once']],
+          exTitle: 'A real example: a EGP 10,000,000 resale',
+          exSub: 'Illustrative numbers at the platform rates: 2.5% seller broker, 1.5% buyer broker, 2.5% disposal tax, 5% broker withholding tax, and a 0.25% clearing fee split in half. Developer Assignment and Registry fees are extra and depend on the unit.',
+          exRows: [['Buyer pays into escrow', 'EGP 10,162,500', 'Price + 1.5% buyer broker + 0.125% fee'], ['Seller receives', 'EGP 9,487,500', 'After 2.5% broker, 2.5% tax and 0.125% fee'], ['Seller\'s broker receives', 'EGP 237,500', '2.5% less 5% withholding tax'], ['Buyer\'s broker receives', 'EGP 142,500', '1.5% less 5% withholding tax'], ['Tax Authority receives', 'EGP 270,000', '2.5% disposal tax + 5% broker tax'], ['cleard. clearing fee', 'EGP 25,000', '0.25% of the price']],
+          stdTitle: 'The cleard. standard',
+          std: [['scale', 'Neutral', 'We never list, sell, or compete with brokers.'], ['landmark', 'Bank-held', 'Money sits only in a licensed partner bank.'], ['receipt', 'Tax-cleared', 'Taxes are paid before anyone is paid.'], ['zap', 'All at once', 'Every party is paid in the same moment.']],
+          calcTitle: 'Know your numbers in one minute', calcLabel: 'Resale price (EGP)',
+          calcSeller: 'Seller receives', calcBuyer: 'Buyer deposits', calcTax: 'Taxes paid for you',
+          calcNote: 'Assumes 2.5% seller broker and 1.5% buyer broker. Excludes Developer Assignment and Registry fees.',
+          appTitle: 'The whole resale market in your pocket',
+          appSub: 'Follow your operation, documents and payout from your phone. The mobile apps are coming soon.',
+          appSoon: 'Coming soon', appStore: 'App Store', play: 'Google Play',
+          ctaTitle: 'Worried your resale is risky?', ctaSub: 'Register, verify your unit, and close with the bank holding the money.', ctaBtn: 'Start now',
+          fAbout: 'Egypt\'s first bank-protected resale clearing platform.',
+          fPlatform: 'Platform', fParties: 'For every party', fContact: 'Partners & banks',
+          fContactTxt: 'Banks, developers and brokers: talk to us about joining the ecosystem.', fContactBtn: 'Become a partner',
+          fRights: '© 2026 cleard. All rights reserved.', fNote: 'Demo platform. All figures are illustrative.',
+          fParty: [['seller', 'Sellers'], ['buyer', 'Buyers'], ['broker', 'Brokers'], ['developer', 'Developers']],
+        },
         ovStages: [
           ['shield-check', '1', 'Unit Verification', 'Developer', 'Owner ID and contract are matched with the Developer. Ownership and zero unpaid installments are confirmed.', 'No money moves yet', 'Verified Listing QR Permit'],
           ['file-signature', '2', 'Broker Mandate', 'Broker', 'The registered broker mandate is locked: 2.5% from the Seller + 1.5% from the Buyer (4% total, one or two brokers).', 'Commission amounts locked', 'Broker Mandate Certificate'],
@@ -259,6 +290,36 @@
         ovStagesTitle: 'كل مرحلة في عملية الريسيل خطوة بخطوة',
         ovStagesSub: 'مين بيتحرك، الفلوس فين، وإيه المستند اللي بتستلمه في كل مرحلة من المراحل السبعة.',
         ovMoney: 'الفلوس', ovDoc: 'بتستلم', ovTryBtn: 'شوف المراحل السبعة بتشتغل مباشرة',
+        ovx: {
+          stats: [['0.25%', 'رسوم تسوية مناصفة بين الطرفين'], ['7', 'خطوات واضحة من التوثيق للصرف'], ['2.5% + 5%', 'ضرائب بتتدفع تلقائياً مع الإغلاق'], ['4', 'أطراف موثّقة: مشتري، بائع، وسيط، مطور']],
+          sidesTitle: 'مهما كان مكانك في العملية، حقك محمي',
+          sellerTag: 'البائع / مالك الوحدة', sellerTitle: 'بيع وحدتك واستلم فلوسك بأمان',
+          sellerPts: ['فلوس المشتري بتتحجز في البنك قبل ما تسلّم أي حاجة', 'مخالصة الضرائب QR بتتصدرلك جاهزة', 'المبلغ بيوصل لحسابك مباشرة من غير شيكات'],
+          sellerBtn: 'سجّل كبائع',
+          buyerTag: 'المشتري', buyerTitle: 'اشتري وأنت متأكد إن الوحدة نضيفة',
+          buyerPts: ['ملكية الوحدة بتتأكد من المطور نفسه', 'فلوسك في البنك لحد ما الوحدة تتنقل باسمك', 'استرداد تلقائي لو التنازل متمشيش'],
+          buyerBtn: 'سجّل كمشتري',
+          cmpTitle: 'إيه الفرق بينها وبين الريسيل العادي؟',
+          cmpHead: ['', 'الريسيل العادي', 'مع كليرد.'],
+          cmpRows: [['الفلوس فين', 'كاش أو شيكات بين الناس', 'حساب ضمان منفصل في بنك مرخص'], ['التأكد من الملكية', 'تثق في أوراق البائع', 'متحقق منها مع المطور'], ['عمولة الوسيط', 'بتتفاوض على التربيزة وبتحصل خلافات', 'مثبتة في العقد وبتتدفع تلقائياً'], ['الضرائب', 'غالباً بتتأجل أو بتضيع', '2.5% و 5% بتتدفع مع الإغلاق بإثبات QR'], ['لو التنازل متمشيش', 'تلاحق البائع', 'المشتري بياخد فلوسه تلقائياً'], ['الصرف', 'أيام من الكلام والمتابعة', 'لحظة واحدة وكل الأطراف بتستلم معاً']],
+          exTitle: 'مثال حقيقي: عملية ريسيل بـ 10,000,000 جنيه',
+          exSub: 'أرقام توضيحية بنسب المنصة: وسيط البائع 2.5%، وسيط المشتري 1.5%، ضريبة التصرفات 2.5%، ضريبة خدمات الوساطة 5%، ورسوم تسوية 0.25% مناصفة. رسوم التنازل والشهر العقاري إضافية وبتختلف حسب الوحدة.',
+          exRows: [['المشتري بيودّع في الضمان', '10,162,500 ج.م', 'الثمن + 1.5% عمولة وسيطه + 0.125% رسوم'], ['البائع بيستلم', '9,487,500 ج.م', 'بعد 2.5% عمولة وضريبة 2.5% ورسوم 0.125%'], ['وسيط البائع بيستلم', '237,500 ج.م', '2.5% بعد خصم ضريبة 5%'], ['وسيط المشتري بيستلم', '142,500 ج.م', '1.5% بعد خصم ضريبة 5%'], ['مصلحة الضرائب بتستلم', '270,000 ج.م', '2.5% تصرفات + 5% خدمات وساطة'], ['رسوم تسوية كليرد.', '25,000 ج.م', '0.25% من الثمن']],
+          stdTitle: 'معيار كليرد.',
+          std: [['scale', 'محايدة', 'مبنعرض ولا بنبيع ولا بننافس الوسطاء.'], ['landmark', 'في البنك', 'الفلوس بتفضل في بنك شريك مرخص بس.'], ['receipt', 'ضرائب مخلّصة', 'الضرائب بتتدفع قبل ما حد يستلم.'], ['zap', 'مرة واحدة', 'كل الأطراف بتستلم في نفس اللحظة.']],
+          calcTitle: 'اعرف أرقامك في دقيقة', calcLabel: 'سعر البيع (ج.م)',
+          calcSeller: 'البائع بيستلم', calcBuyer: 'المشتري بيودّع', calcTax: 'ضرائب بتتدفع عنك',
+          calcNote: 'بافتراض عمولة وسيط البائع 2.5% ووسيط المشتري 1.5%. بدون رسوم التنازل والشهر العقاري.',
+          appTitle: 'سوق الريسيل كله في جيبك',
+          appSub: 'تابع عمليتك ومستنداتك واستلام فلوسك من موبايلك. تطبيقات الموبايل قريباً.',
+          appSoon: 'قريباً', appStore: 'أب ستور', play: 'جوجل بلاي',
+          ctaTitle: 'قلقان إن الريسيل فيه مخاطرة؟', ctaSub: 'سجّل، وثّق وحدتك، وقفّل العملية والبنك ممسك الفلوس.', ctaBtn: 'ابدأ دلوقتي',
+          fAbout: 'أول منصة في مصر لمقاصة إعادة بيع العقارات محمية بنكياً.',
+          fPlatform: 'المنصة', fParties: 'لكل طرف', fContact: 'الشركاء والبنوك',
+          fContactTxt: 'بنوك ومطورين ووسطاء: تكلم معانا عن الانضمام للمنظومة.', fContactBtn: 'كن شريكاً',
+          fRights: '© 2026 كليرد. جميع الحقوق محفوظة.', fNote: 'منصة تجريبية. كل الأرقام توضيحية.',
+          fParty: [['seller', 'البائعين'], ['buyer', 'المشترين'], ['broker', 'الوسطاء'], ['developer', 'المطورين']],
+        },
         ovStages: [
           ['shield-check', '1', 'توثيق الوحدة', 'المطور', 'بنطابق بطاقة المالك مع العقد عند المطور، ونتأكد من الملكية وإن مفيش أقساط متأخرة.', 'لسه مفيش فلوس اتحركت', 'تصريح QR لعرض الوحدة'],
           ['file-signature', '2', 'عقد الوسيط', 'الوسيط', 'بنثبّت عقد الوسيط المسجّل: 2.5% على البائع + 1.5% على المشتري (يعني 4% إجمالي، وسيط واحد أو اتنين).', 'العمولات اتثبتت', 'شهادة عقد الوسيط'],
@@ -618,7 +679,155 @@
               </button>
             </div>
           </div>
+        </section>${renderOverviewExtra(T)}`;
+    }
+
+    function goRole(r) { state.regRole = r; state.regDone = false; setTab('onboarding'); }
+    function calcUpdate() {
+      const el = document.getElementById('calcPrice');
+      if (!el) return;
+      const p = Math.max(0, parseFloat(el.value) || 0);
+      const f = (n) => fmt(n);
+      document.getElementById('calcSellerOut').textContent = f(p * (1 - 0.025 - 0.025 - 0.00125));
+      document.getElementById('calcBuyerOut').textContent = f(p * (1 + 0.015 + 0.00125));
+      document.getElementById('calcTaxOut').textContent = f(p * 0.027);
+    }
+
+    function renderOverviewExtra(T) {
+      const X = T.ovx;
+      const side = (tag, title, pts, btn, role, ic) => `
+        <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-2xs space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#0F2347] text-emerald-300 flex items-center justify-center"><i data-lucide="${ic}" class="w-6 h-6"></i></div>
+            <span class="text-sm font-extrabold text-emerald-700">${tag}</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-slate-900">${title}</h3>
+          <ul class="space-y-2.5">${pts.map((t) => `<li class="flex items-start gap-2.5 text-base text-slate-700"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i><span>${t}</span></li>`).join('')}</ul>
+          <button onclick="goRole('${role}')" class="px-5 py-3 rounded-xl bg-[#0F2347] hover:bg-[#193566] text-white text-sm font-extrabold cursor-pointer transition-colors">${btn}</button>
+        </div>`;
+      return `
+        <section class="bg-[#0F2347] text-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+            ${X.stats.map(([n, l]) => `<div><div class="text-3xl sm:text-4xl font-extrabold text-emerald-400" dir="ltr">${n}</div><div class="text-sm sm:text-base text-slate-200 mt-1">${l}</div></div>`).join('')}
+          </div>
+        </section>
+
+        <section class="bg-slate-50">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${X.sidesTitle}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${side(X.sellerTag, X.sellerTitle, X.sellerPts, X.sellerBtn, 'seller', 'wallet')}
+              ${side(X.buyerTag, X.buyerTitle, X.buyerPts, X.buyerBtn, 'buyer', 'shopping-bag')}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${X.cmpTitle}</h2>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-sm sm:text-base">
+                <thead><tr>${X.cmpHead.map((h, i) => `<th class="px-4 py-3 text-start font-extrabold ${i === 2 ? 'bg-emerald-600 text-white' : i === 1 ? 'bg-slate-100 text-slate-700' : 'bg-white'}">${h}</th>`).join('')}</tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${X.cmpRows.map(([a, b, c]) => `<tr><td class="px-4 py-3.5 font-bold text-slate-900">${a}</td><td class="px-4 py-3.5 text-slate-600">${b}</td><td class="px-4 py-3.5 font-bold text-emerald-800 bg-emerald-50/70">${c}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-slate-50">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6">
+            <div class="space-y-2">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${X.exTitle}</h2>
+              <p class="text-sm sm:text-base text-slate-600">${X.exSub}</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+              ${X.exRows.map(([a, b, c], i) => `<div class="grid grid-cols-12 gap-3 px-5 py-4 items-center ${i % 2 ? 'bg-slate-50/60' : ''}"><div class="col-span-12 sm:col-span-4 font-bold text-slate-900">${a}</div><div class="col-span-6 sm:col-span-3 text-lg font-extrabold text-emerald-700">${b}</div><div class="col-span-6 sm:col-span-5 text-sm text-slate-500">${c}</div></div>`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${X.stdTitle}</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${X.std.map(([ic, t, d]) => `<div class="rounded-2xl border border-slate-200 p-6 space-y-3"><div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center"><i data-lucide="${ic}" class="w-6 h-6 text-emerald-600"></i></div><div class="text-lg font-extrabold text-slate-900">${t}</div><p class="text-base text-slate-600">${d}</p></div>`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-slate-50">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${X.calcTitle}</h2>
+            <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 space-y-5">
+              <label class="block max-w-sm">
+                <span class="text-sm font-bold text-slate-600">${X.calcLabel}</span>
+                <input id="calcPrice" type="number" min="0" step="100000" value="10000000" oninput="calcUpdate()" class="mt-1.5 w-full h-12 px-4 rounded-xl border border-slate-300 text-lg font-extrabold" />
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-sm font-bold text-emerald-800">${X.calcSeller}</div><div id="calcSellerOut" class="text-xl font-extrabold text-emerald-900 mt-1"></div></div>
+                <div class="rounded-2xl bg-slate-100 border border-slate-200 p-4"><div class="text-sm font-bold text-slate-600">${X.calcBuyer}</div><div id="calcBuyerOut" class="text-xl font-extrabold text-slate-900 mt-1"></div></div>
+                <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-sm font-bold text-amber-800">${X.calcTax}</div><div id="calcTaxOut" class="text-xl font-extrabold text-amber-900 mt-1"></div></div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500">${X.calcNote}</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-gradient-to-br from-[#0F2347] to-[#132C58] text-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div class="space-y-3">
+              <h2 class="text-2xl sm:text-3xl font-extrabold">${X.appTitle}</h2>
+              <p class="text-base text-slate-200">${X.appSub}</p>
+            </div>
+            <div class="flex flex-wrap gap-4 lg:justify-end">
+              ${[['apple', X.appStore], ['play', X.play]].map(([ic, n]) => `<div class="relative px-5 py-3 rounded-2xl bg-black border border-white/25 flex items-center gap-3 min-w-[190px] opacity-90"><i data-lucide="${ic === 'apple' ? 'apple' : 'play'}" class="w-7 h-7"></i><div><div class="text-[11px] text-emerald-300 font-bold">${X.appSoon}</div><div class="text-lg font-extrabold leading-tight">${n}</div></div></div>`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-emerald-600 text-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div><h2 class="text-2xl sm:text-3xl font-extrabold">${X.ctaTitle}</h2><p class="text-base text-emerald-50 mt-1">${X.ctaSub}</p></div>
+            <button onclick="setTab('onboarding')" class="px-7 py-3.5 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 text-base font-extrabold cursor-pointer shrink-0 transition-colors">${X.ctaBtn}</button>
+          </div>
         </section>`;
+    }
+
+    function renderFooter(T) {
+      const X = T.ovx;
+      return `
+        <div class="bg-[#08152D] text-slate-300">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="col-span-2 lg:col-span-1 space-y-3">
+              <div class="text-3xl font-extrabold tracking-[-0.04em] text-white">${T.brandHtml}</div>
+              <p class="text-sm leading-relaxed">${X.fAbout}</p>
+            </div>
+            <div class="space-y-3">
+              <div class="text-sm font-extrabold text-white">${X.fPlatform}</div>
+              ${T.tabs.map(([id, lbl]) => `<button onclick="setTab('${id}')" class="block text-sm hover:text-emerald-300 cursor-pointer text-start">${lbl}</button>`).join('')}
+            </div>
+            <div class="space-y-3">
+              <div class="text-sm font-extrabold text-white">${X.fParties}</div>
+              ${X.fParty.map(([id, lbl]) => `<button onclick="goRole('${id}')" class="block text-sm hover:text-emerald-300 cursor-pointer text-start">${lbl}</button>`).join('')}
+            </div>
+            <div class="col-span-2 lg:col-span-1 space-y-3">
+              <div class="text-sm font-extrabold text-white">${X.fContact}</div>
+              <p class="text-sm leading-relaxed">${X.fContactTxt}</p>
+              <button onclick="goRole('developer')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold cursor-pointer">${X.fContactBtn}</button>
+              <div class="flex gap-2 pt-1">
+                <span class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-bold">${X.appStore} · ${X.appSoon}</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-bold">${X.play} · ${X.appSoon}</span>
+              </div>
+            </div>
+          </div>
+          <div class="border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between gap-2 text-xs text-slate-400">
+              <span>${X.fRights}</span><span>${X.fNote}</span>
+            </div>
+          </div>
+        </div>`;
     }
 
     function renderOnboarding(T) {
@@ -1044,6 +1253,9 @@
         em.classList.add('hidden');
       }
 
+      lucide.createIcons();
+      document.getElementById('siteFooter').innerHTML = renderFooter(T);
+      calcUpdate();
       lucide.createIcons();
     }
 
