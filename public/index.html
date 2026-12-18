@@ -17,24 +17,6 @@
       70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
-    .vid-fade { animation: vid-fade .5s ease both; }
-    @keyframes vid-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    @keyframes vid-pop { 0% { opacity: 0; transform: scale(.4); } 100% { opacity: 1; transform: scale(1); } }
-    @keyframes vid-fall { 0% { transform: translateY(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(150px); opacity: 0; } }
-    @keyframes vid-left { 0% { transform: translate(0,0); opacity: 1; } 100% { transform: translate(-170px, 70px); opacity: 0; } }
-    @keyframes vid-mid { 0% { transform: translate(0,0); opacity: 1; } 100% { transform: translate(0, 110px); opacity: 0; } }
-    @keyframes vid-right { 0% { transform: translate(0,0); opacity: 1; } 100% { transform: translate(170px, 70px); opacity: 0; } }
-    @keyframes vid-tick { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
-    @keyframes vid-prog { from { width: 0; } to { width: 100%; } }
-    @keyframes vid-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    .vid-pop { opacity: 0; transform-box: fill-box; transform-origin: center; animation: vid-pop .5s ease forwards; }
-    .vid-coin { animation: vid-fall 1.5s ease-in infinite; }
-    .vid-cl { animation: vid-left 1.6s ease-in infinite; }
-    .vid-cm { animation: vid-mid 1.6s ease-in infinite; }
-    .vid-cr { animation: vid-right 1.6s ease-in infinite; }
-    .vid-tick { stroke-dasharray: 40; stroke-dashoffset: 40; animation: vid-tick .5s ease forwards; }
-    .vid-bob { animation: vid-bob 1.8s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) { .vid-coin,.vid-cl,.vid-cm,.vid-cr,.vid-bob { animation: none; } }
     @media print {
       body * { visibility: hidden !important; }
       #escrowDocPrint, #escrowDocPrint * { visibility: visible !important; }
@@ -114,15 +96,18 @@
         ovMoney: 'Money', ovDoc: 'You receive', ovTryBtn: 'Watch how your money is locked, then released',
         vid: {
           pill: 'See it in action', title: 'How your money is locked, then released',
-          sub: 'A resale from handshake to payout, in under a minute.',
-          play: 'Play', pause: 'Pause',
+          sub: 'A full resale, from verification to payout, in 42 seconds. Press play and turn the voice on.',
+          play: 'Play', pause: 'Pause', soundOn: 'Voice on', soundOff: 'Voice off', full: 'Fullscreen', voiceLang: 'en-US', vo: 'en',
           scenes: [
-            ['Deal agreed', 'Buyer and seller agree on the price for the unit.'],
-            ['Money is locked', 'The buyer pays into a licensed bank escrow account. Nobody can touch it yet.'],
-            ['Everything is verified', 'ID, unit ownership, and developer approval are checked.'],
-            ['Money is released', 'Seller, broker, and tax authority are paid at the same moment.'],
-            ['Deal cleared', 'The unit is in the buyer name and the seller holds a tax clearance QR.'],
+            ['One safe path for every resale', 'Buyer, seller, broker, developer, bank and tax authority, all coordinated around one bank-held payment.'],
+            ['Step 1 · Verify the unit', 'ID, ownership, and developer approval are checked before any money moves.'],
+            ['Step 2 · Money is locked', 'The buyer pays into a licensed bank escrow account. Nobody can touch it yet.'],
+            ['Step 3 · Transfer and tax', 'The official developer assignment is filed and taxes are calculated automatically.'],
+            ['Step 4 · Money is released', 'Seller, broker, and tax authority are paid at the same moment.'],
+            ['Cleared', 'Verified. Paid. Tax-cleared. The unit is in the buyer name and the seller holds a tax-clearance QR.'],
           ],
+          nodes: { buyer: 'Buyer', seller: 'Seller', broker: 'Broker', dev: 'Developer', bank: 'Escrow Bank', state: 'Tax Authority' },
+          L: { checks: ['ID verified', 'Ownership confirmed', 'Developer approved'], unit: 'Unit GA01-001', pay: 'Pay to escrow', confirm: 'Confirm payment', locked: 'Locked in a licensed bank', assigned: 'Ownership transferred', tax: 'Taxes remitted', same: 'All released at the same moment', cleared: 'CLEARED', ill: 'Illustrative figures', cur: 'EGP', qr: 'Tax clearance QR' },
         },
         ovx: {
           stats: [['0.25%', 'Clearing fee, paid by the broker (split buyer/seller on direct deals)'], ['7', 'Clear steps from verification to payout'], ['2.5% + 5%', 'Taxes paid automatically at closing'], ['4', 'Parties verified: buyer, seller, broker, developer']],
@@ -332,15 +317,18 @@
         ovMoney: 'الفلوس', ovDoc: 'بتستلم', ovTryBtn: 'شوف إزاي فلوسك بتتحجز وبعدين بتتصرف',
         vid: {
           pill: 'شوفها بنفسك', title: 'إزاي فلوسك بتتحجز وبعدين بتتصرف',
-          sub: 'عملية ريسيل كاملة من الاتفاق لحد الصرف في أقل من دقيقة.',
-          play: 'تشغيل', pause: 'إيقاف مؤقت',
+          sub: 'عملية ريسيل كاملة، من التوثيق لحد الصرف، في 42 ثانية. دوس تشغيل وفعّل الصوت.',
+          play: 'تشغيل', pause: 'إيقاف مؤقت', soundOn: 'الصوت شغال', soundOff: 'الصوت مقفول', full: 'ملء الشاشة', voiceLang: 'ar-EG', vo: 'ar',
           scenes: [
-            ['اتفقنا على السعر', 'المشتري والبائع بيتفقوا على سعر الوحدة.'],
-            ['الفلوس بتتحجز', 'المشتري بيدفع في حساب ضمان في بنك مرخص. مفيش حد يقدر يلمسها لسه.'],
-            ['كل حاجة بتتراجع', 'البطاقة وملكية الوحدة وموافقة المطور بيتم التأكد منهم.'],
-            ['الفلوس بتتصرف', 'البائع والوسيط والضرائب بياخدوا حقهم في نفس اللحظة.'],
-            ['العملية اتقفلت', 'الوحدة اتنقلت باسم المشتري والبائع معاه مخالصة ضريبية QR.'],
+            ['طريق واحد آمن لكل ريسيل', 'المشتري والبائع والوسيط والمطور والبنك ومصلحة الضرائب، كلهم متنسقين حوالين فلوس محجوزة في البنك.'],
+            ['الخطوة 1 · توثيق الوحدة', 'البطاقة وملكية الوحدة وموافقة المطور بيتم التأكد منهم قبل ما أي فلوس تتحرك.'],
+            ['الخطوة 2 · الفلوس بتتحجز', 'المشتري بيدفع في حساب ضمان في بنك مرخص. مفيش حد يقدر يلمسها لسه.'],
+            ['الخطوة 3 · التنازل والضرائب', 'التنازل الرسمي من المطور بيتسجل والضرائب بتتحسب تلقائياً.'],
+            ['الخطوة 4 · الفلوس بتتصرف', 'البائع والوسيط والضرائب بياخدوا حقهم في نفس اللحظة.'],
+            ['العملية اتقفلت', 'موثّقة، مدفوعة، ومُسدَّدة الضرائب. الوحدة باسم المشتري والبائع معاه مخالصة ضريبية QR.'],
           ],
+          nodes: { buyer: 'المشتري', seller: 'البائع', broker: 'الوسيط', dev: 'المطور', bank: 'بنك الضمان', state: 'مصلحة الضرائب' },
+          L: { checks: ['البطاقة موثّقة', 'الملكية مؤكدة', 'موافقة المطور'], unit: 'وحدة GA01-001', pay: 'ادفع لحساب الضمان', confirm: 'تأكيد الدفع', locked: 'محجوزة في بنك مرخص', assigned: 'تم نقل الملكية', tax: 'تم توريد الضرائب', same: 'الصرف للكل في نفس اللحظة', cleared: 'تمّت العملية', ill: 'أرقام توضيحية', cur: 'ج.م', qr: 'مخالصة ضريبية QR' },
         },
         ovx: {
           stats: [['0.25%', 'رسوم تسوية بيدفعها الوسيط (مناصفة بين الطرفين في العمليات المباشرة)'], ['7', 'خطوات واضحة من التوثيق للصرف'], ['2.5% + 5%', 'ضرائب بتتدفع تلقائياً مع الإغلاق'], ['4', 'أطراف موثّقة: مشتري، بائع، وسيط، مطور']],
@@ -556,6 +544,7 @@
       if (state.tab !== 'overview') { state.tab = 'overview'; render(); }
       const el = document.getElementById('howVideo');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      vid.t = 0; vid.spoken = -1; vid.playing = true; vid.sound = true;
     }
     function setRegRole(r) { state.regRole = r; state.regDone = false; render(); }
     function submitReg(e) { e.preventDefault(); state.regDone = true; render(); }
@@ -989,47 +978,199 @@
     }
 
 
-    // ---------- Animated explainer video ----------
-    const VID_MS = 6500;
-    const vid = { i: 0, playing: true, timer: null };
-    function vidPerson(x, color) {
-      return `<g><circle cx="${x}" cy="196" r="26" fill="#FCD9B6"/><rect x="${x-26}" y="224" width="52" height="64" rx="16" fill="${color}"/>
-        <circle cx="${x-8}" cy="192" r="3" fill="#1F2937"/><circle cx="${x+8}" cy="192" r="3" fill="#1F2937"/>
-        <path d="M${x-9} 205 q9 8 18 0" stroke="#1F2937" stroke-width="3" fill="none"/></g>`;
+    // ---------- Cinematic explainer (canvas motion graphics, deterministic timeline + voice-over) ----------
+    const VID_SCENE = 7, VID_N = 6, VID_TOTAL = VID_SCENE * VID_N;
+    const vid = { t: 0, playing: true, sound: false, raf: 0, last: 0, spoken: -1, visible: true, io: null, audio: null };
+    const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+    const lerp = (a, b, k) => a + (b - a) * k;
+    const ease = (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+    const seg = (s, a, b) => ease(clamp((s - a) / (b - a)));
+    const NODE = { buyer: [170, 380], dev: [640, 135], bank: [640, 400], seller: [1110, 165], broker: [1110, 350], state: [1110, 535] };
+    const NODE_COL = { buyer: '#3B82F6', dev: '#F59E0B', bank: '#10B981', seller: '#22C55E', broker: '#8B5CF6', state: '#EF4444' };
+    const bez = (a, b, c, d, k) => { const u = 1 - k; return u*u*u*a + 3*u*u*k*b + 3*u*k*k*c + k*k*k*d; };
+    function pathPt(P, k) { return [bez(P[0][0], P[1][0], P[2][0], P[3][0], k), bez(P[0][1], P[1][1], P[2][1], P[3][1], k)]; }
+    function mkPath(from, to, bend) {
+      const [x1, y1] = NODE[from], [x2, y2] = NODE[to];
+      const mx = (x1 + x2) / 2;
+      return [[x1, y1], [mx, y1 + (bend || 0)], [mx, y2 + (bend || 0)], [x2, y2]];
     }
-    function vidCoin(x, y, cls, delay) {
-      return `<g class="${cls}" style="animation-delay:${delay}s"><circle cx="${x}" cy="${y}" r="13" fill="#FBBF24" stroke="#B45309" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#92400E">E</text></g>`;
+    function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+    function wrapText(c, text, maxW) {
+      const words = text.split(' '), lines = []; let cur = '';
+      for (const w of words) { const t = cur ? cur + ' ' + w : w; if (c.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
+      if (cur) lines.push(cur); return lines;
     }
-    function vidBank(open) {
-      return `<g><polygon points="220,110 320,60 420,110" fill="#0F2347"/><rect x="230" y="112" width="180" height="14" fill="#193566"/>
-        ${[0,1,2,3].map(i=>`<rect x="${240+i*42}" y="126" width="22" height="92" fill="#E2E8F0"/>`).join('')}
-        <rect x="220" y="218" width="200" height="16" rx="3" fill="#0F2347"/>
-        <circle cx="320" cy="170" r="30" fill="#0F2347" stroke="${open?'#10B981':'#FBBF24'}" stroke-width="6"/>
-        ${open
-          ? `<path d="M308 172 l9 9 l17 -20" stroke="#10B981" stroke-width="6" fill="none" stroke-linecap="round" class="vid-tick"/>`
-          : `<rect x="306" y="168" width="28" height="22" rx="4" fill="#FBBF24"/><path d="M311 168 v-8 a9 9 0 0 1 18 0 v8" stroke="#FBBF24" stroke-width="5" fill="none"/>`}</g>`;
+    function coin(c, x, y, r, a) {
+      c.save(); c.globalAlpha = clamp(a); const g = c.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r);
+      g.addColorStop(0, '#FEF3C7'); g.addColorStop(.5, '#FBBF24'); g.addColorStop(1, '#B45309');
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.strokeStyle = '#92400E'; c.lineWidth = 1.5; c.stroke();
+      c.fillStyle = '#92400E'; c.font = `800 ${r}px Inter, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('E', x, y + 1); c.restore();
     }
-    function vidScene(i) {
-      const bg = '<rect width="640" height="360" fill="#E0F2FE"/><rect y="300" width="640" height="60" fill="#BAE6FD"/>';
-      if (i === 0) return `${bg}${vidPerson(170,'#2563EB')}${vidPerson(470,'#059669')}
-        <g class="vid-bob"><polygon points="260,170 320,120 380,170" fill="#F59E0B"/><rect x="272" y="170" width="96" height="70" fill="#FDE68A"/><rect x="306" y="196" width="28" height="44" fill="#B45309"/></g>
-        <g class="vid-pop" style="animation-delay:.8s"><rect x="268" y="60" width="104" height="38" rx="19" fill="#0F2347"/><text x="320" y="85" text-anchor="middle" font-size="17" font-weight="800" fill="#34D399">12.5M</text></g>
-        <path d="M200 250 q120 40 240 0" stroke="#0F2347" stroke-width="4" fill="none" stroke-dasharray="8 8"/>`;
-      if (i === 1) return `${bg}${vidPerson(90,'#2563EB')}${vidBank(false)}
-        ${[0,1,2,3].map(k=>vidCoin(300+k*14,30,'vid-coin',k*.4)).join('')}
-        <g class="vid-pop" style="animation-delay:2s"><rect x="440" y="150" width="150" height="44" rx="22" fill="#F59E0B"/><rect x="460" y="164" width="14" height="12" rx="2" fill="#fff"/><path d="M463 164 v-4 a4 4 0 0 1 8 0 v4" stroke="#fff" stroke-width="2.5" fill="none"/><text x="528" y="179" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">LOCKED</text></g>`;
-      if (i === 2) return `${bg}<rect x="150" y="30" width="340" height="270" rx="18" fill="#fff" stroke="#94A3B8" stroke-width="3"/>
-        ${[0,1,2].map(k=>`<g><rect x="180" y="${64+k*78}" width="46" height="46" rx="12" fill="#DCFCE7"/>
-          <path d="M191 ${88+k*78} l10 10 l17 -19" stroke="#16A34A" stroke-width="6" fill="none" stroke-linecap="round" class="vid-tick" style="animation-delay:${.6+k*.9}s"/>
-          <rect x="246" y="${72+k*78}" width="${180-k*20}" height="12" rx="6" fill="#CBD5E1"/><rect x="246" y="${94+k*78}" width="${120-k*10}" height="10" rx="5" fill="#E2E8F0"/></g>`).join('')}`;
-      if (i === 3) return `${bg}${vidBank(true)}${vidPerson(90,'#059669')}${vidPerson(550,'#6366F1')}
-        ${[0,1].map(k=>vidCoin(300,150,'vid-cl',k*.7)).join('')}${[0,1].map(k=>vidCoin(320,150,'vid-cm',k*.7+.3)).join('')}${[0,1].map(k=>vidCoin(340,150,'vid-cr',k*.7+.15)).join('')}
-        <g class="vid-pop" style="animation-delay:.3s"><rect x="40" y="320" width="100" height="0"/></g>`;
-      return `${bg}<circle cx="320" cy="160" r="96" fill="#10B981" class="vid-pop"/>
-        <path d="M270 160 l36 38 l66 -72" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" class="vid-tick" style="animation-delay:.5s"/>
-        <g class="vid-pop" style="animation-delay:1.2s"><rect x="440" y="210" width="86" height="86" rx="10" fill="#fff" stroke="#0F2347" stroke-width="4"/>
-        ${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(c=>((r*3+c*5)%3===0)?`<rect x="${452+c*14}" y="${222+r*14}" width="10" height="10" fill="#0F2347"/>`:'').join('')).join('')}</g>`;
+    function stream(c, P, s, a, b, n, speed, color, r) {
+      const on = seg(s, a, a + .4) * (1 - seg(s, b - .4, b)); if (on <= 0) return;
+      for (let i = 0; i < n; i++) {
+        const k = ((s * speed + i / n) % 1), [x, y] = pathPt(P, k), al = on * Math.sin(Math.PI * k);
+        if (color) { c.save(); c.globalAlpha = al * .35; c.fillStyle = color; c.beginPath(); c.arc(x, y, r * 2.2, 0, 7); c.fill(); c.restore(); }
+        coin(c, x, y, r, al * 1.6);
+      }
     }
+    function drawPath(c, P, alpha, col, w, dash) {
+      c.save(); c.globalAlpha = alpha; c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash || []); c.beginPath(); c.moveTo(...P[0]); c.bezierCurveTo(...P[1], ...P[2], ...P[3]); c.stroke(); c.restore();
+    }
+    function icon(c, type, x, y, col) {
+      c.save(); c.translate(x, y); c.fillStyle = '#fff'; c.strokeStyle = '#fff'; c.lineWidth = 4; c.lineCap = 'round'; c.lineJoin = 'round';
+      if (type === 'buyer' || type === 'seller') { c.beginPath(); c.arc(0, -12, 11, 0, 7); c.fill(); c.beginPath(); c.arc(0, 26, 22, Math.PI, 0); c.fill(); }
+      else if (type === 'broker') { rr(c, -22, -10, 44, 32, 6); c.stroke(); c.beginPath(); c.moveTo(-9, -10); c.lineTo(-9, -18); c.lineTo(9, -18); c.lineTo(9, -10); c.stroke(); c.beginPath(); c.moveTo(-22, 4); c.lineTo(22, 4); c.stroke(); }
+      else if (type === 'dev') { c.fillRect(-18, -22, 36, 46); c.fillStyle = col; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) c.fillRect(-12 + j * 10, -16 + i * 14, 6, 8); }
+      else if (type === 'state') { c.beginPath(); c.moveTo(-26, -8); c.lineTo(0, -24); c.lineTo(26, -8); c.closePath(); c.fill(); for (let i = 0; i < 4; i++) c.fillRect(-21 + i * 13, -4, 7, 26); c.fillRect(-28, 24, 56, 5); }
+      c.restore();
+    }
+    function node(c, type, label, active, t) {
+      const [x, y] = NODE[type], col = NODE_COL[type], R = 54;
+      c.save(); c.globalAlpha = .35 + .65 * active;
+      if (active > .05) { const pul = 1 + Math.sin(t * 4) * .04, g = c.createRadialGradient(x, y, 20, x, y, 110 * pul); g.addColorStop(0, col + '88'); g.addColorStop(1, col + '00'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 110 * pul, 0, 7); c.fill(); }
+      c.fillStyle = col; c.beginPath(); c.arc(x, y, R, 0, 7); c.fill(); c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.55)'; c.stroke();
+      icon(c, type, x, y, col);
+      c.fillStyle = '#fff'; c.font = '700 22px Cairo, Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(label, x, y + R + 32); c.restore();
+    }
+    function vault(c, label, t, state, active) {
+      const [x, y] = NODE.bank; c.save(); c.globalAlpha = .4 + .6 * active;
+      if (active > .05) { const g = c.createRadialGradient(x, y, 40, x, y, 190); g.addColorStop(0, '#10B98166'); g.addColorStop(1, '#10B98100'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 190, 0, 7); c.fill(); }
+      c.fillStyle = '#0B1B3A'; rr(c, x - 110, y - 100, 220, 200, 26); c.fill(); c.lineWidth = 5; c.strokeStyle = '#34D399'; c.stroke();
+      c.fillStyle = '#12305F'; rr(c, x - 90, y - 80, 180, 160, 18); c.fill();
+      c.save(); c.translate(x, y); c.rotate(state.dial); c.strokeStyle = '#A7F3D0'; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, 46, 0, 7); c.stroke();
+      for (let i = 0; i < 8; i++) { c.rotate(Math.PI / 4); c.beginPath(); c.moveTo(30, 0); c.lineTo(46, 0); c.stroke(); } c.restore();
+      c.fillStyle = '#34D399'; c.beginPath(); c.arc(x, y, 14, 0, 7); c.fill();
+      const open = state.open; c.strokeStyle = open ? '#34D399' : '#FBBF24'; c.lineWidth = 7; c.beginPath();
+      if (open) { c.arc(x + 16, y - 124, 14, Math.PI, 0); c.moveTo(x + 2, y - 124); c.lineTo(x + 2, y - 106); } else { c.arc(x, y - 124, 16, Math.PI, 0); c.lineTo(x + 16, y - 106); c.moveTo(x - 16, y - 124); c.lineTo(x - 16, y - 106); }
+      c.stroke(); c.fillStyle = open ? '#34D399' : '#FBBF24'; rr(c, x - 24, y - 108, 48, 30, 7); c.fill();
+      c.fillStyle = '#fff'; c.font = '700 22px Cairo, Inter, sans-serif'; c.textAlign = 'center'; c.fillText(label, x, y + 138); c.restore();
+    }
+    function chip(c, x, y, text, col, a, font) {
+      if (a <= 0) return; c.save(); c.globalAlpha = a; c.font = font || '700 20px Cairo, Inter, sans-serif'; const w = c.measureText(text).width + 36;
+      c.fillStyle = col; rr(c, x - w / 2, y - 20, w, 40, 20); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, x, y + 1); c.restore();
+    }
+    function docCard(c, x, y, col) {
+      c.save(); c.translate(x, y); c.rotate(-.08); c.fillStyle = '#fff'; rr(c, -34, -42, 68, 84, 8); c.fill();
+      c.fillStyle = col; c.fillRect(-24, -30, 48, 7); c.fillStyle = '#CBD5E1'; for (let i = 0; i < 4; i++) c.fillRect(-24, -14 + i * 12, 48 - i * 8, 5); c.restore();
+    }
+    function tick(c, x, y, r, prog, col) {
+      if (prog <= 0) return; c.save(); c.fillStyle = col; c.globalAlpha = clamp(prog * 3); c.beginPath(); c.arc(x, y, r * ease(clamp(prog * 2)), 0, 7); c.fill();
+      c.strokeStyle = '#fff'; c.lineWidth = r * .22; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath();
+      const p1 = [x - r * .4, y + r * .02], p2 = [x - r * .1, y + r * .32], p3 = [x + r * .45, y - r * .3], k = clamp(prog * 1.4 - .3);
+      c.moveTo(...p1); if (k < .4) c.lineTo(lerp(p1[0], p2[0], k / .4), lerp(p1[1], p2[1], k / .4)); else { c.lineTo(...p2); c.lineTo(lerp(p2[0], p3[0], (k - .4) / .6), lerp(p2[1], p3[1], (k - .4) / .6)); } c.stroke(); c.restore();
+    }
+    function fmtN(n) { return Math.round(n).toLocaleString('en-US'); }
+    function vidDraw(t) {
+      const cv = document.getElementById('vidCanvas'); if (!cv) return;
+      const c = cv.getContext('2d'), T = I18N[state.lang], V = T.vid, L = V.L, ar = state.lang === 'ar';
+      const idx = Math.min(VID_N - 1, Math.floor(t / VID_SCENE)), s = t - idx * VID_SCENE;
+      c.setTransform(cv.width / 1280, 0, 0, cv.height / 720, 0, 0); c.setLineDash([]); c.textBaseline = 'alphabetic';
+      const bg = c.createLinearGradient(0, 0, 1280, 720); bg.addColorStop(0, '#07122B'); bg.addColorStop(1, '#0F2347'); c.fillStyle = bg; c.fillRect(0, 0, 1280, 720);
+      c.save(); c.globalAlpha = .08; c.strokeStyle = '#7DD3FC'; c.lineWidth = 1; const off = (t * 12) % 48;
+      for (let x = -48 + off; x < 1280; x += 48) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 720); c.stroke(); } for (let y = -48 + off; y < 720; y += 48) { c.beginPath(); c.moveTo(0, y); c.lineTo(1280, y); c.stroke(); } c.restore();
+      for (let i = 0; i < 26; i++) { const px = (i * 173 + t * (6 + i % 5)) % 1280, py = (i * 97 + Math.sin(t + i) * 20 + 720) % 720; c.fillStyle = 'rgba(52,211,153,.25)'; c.beginPath(); c.arc(px, py, 1.5 + (i % 3), 0, 7); c.fill(); }
+      const act = (n) => [1, n === 'seller' || n === 'dev' ? 1 : 0, n === 'buyer' || n === 'bank' ? 1 : 0, n === 'dev' || n === 'buyer' || n === 'state' || n === 'bank' ? 1 : 0, n === 'bank' || n === 'seller' || n === 'broker' || n === 'state' ? 1 : 0, 1][idx];
+      const fadeIn = seg(s, 0, .8), P = { bs: mkPath('buyer', 'bank', 0), sb: mkPath('bank', 'seller', 0), br: mkPath('bank', 'broker', 0), st: mkPath('bank', 'state', 0), ds: mkPath('seller', 'dev', 0), db: mkPath('dev', 'buyer', -40), dbank: mkPath('dev', 'bank', 0) };
+      [P.bs, P.sb, P.br, P.st, P.dbank].forEach((p) => drawPath(c, p, .22 * (idx === 0 ? fadeIn : 1), '#7DD3FC', 2, [6, 8]));
+      const vs = { dial: t * (idx === 4 ? 1.2 : .6), open: idx === 5 || (idx === 4 && s > .5) };
+      vault(c, V.nodes.bank, t, vs, idx === 0 ? fadeIn : idx === 1 ? .35 : 1);
+      ['buyer', 'seller', 'broker', 'dev', 'state'].forEach((n) => node(c, n, V.nodes[n], idx === 0 ? fadeIn : act(n), t));
+      if (idx === 0) { chip(c, 640, 610, L.ill, 'rgba(255,255,255,.14)', seg(s, 2, 3), '600 17px Cairo, Inter, sans-serif'); stream(c, P.bs, s, 1.5, 7, 4, .35, null, 11); stream(c, P.sb, s, 3, 7, 3, .3, null, 9); }
+      if (idx === 1) {
+        const k = seg(s, .6, 2.6), [px, py] = pathPt(P.ds, k); if (k < 1) docCard(c, px, py, '#3B82F6');
+        const ckx = 300, cky = 568; c.save(); c.globalAlpha = seg(s, 2.6, 3.2); c.fillStyle = 'rgba(255,255,255,.08)'; rr(c, ckx - 200, cky - 60, 400, 124, 18); c.fill(); c.restore();
+        L.checks.forEach((tx, i) => { const y = cky - 30 + i * 38, pr = seg(s, 3.2 + i, 4 + i); c.save(); c.globalAlpha = seg(s, 2.8, 3.4); c.fillStyle = '#E2E8F0'; c.font = '600 22px Cairo, Inter, sans-serif'; c.textAlign = ar ? 'right' : 'left'; c.fillText(tx, ar ? ckx + 160 : ckx - 160, y + 8); c.restore(); tick(c, ar ? ckx - 175 : ckx + 175, y, 15, pr, '#22C55E'); });
+        chip(c, NODE.dev[0] + 190, NODE.dev[1], L.unit, '#B45309', seg(s, 1, 1.8));
+        tick(c, NODE.dev[0] + 52, NODE.dev[1] - 46, 22, seg(s, 5.2, 6.2), '#22C55E');
+      }
+      if (idx === 2) {
+        const [bx, by] = NODE.buyer, a = seg(s, .2, .9); c.save(); c.globalAlpha = a; c.translate(bx + 10, by - 190 + (1 - a) * 30);
+        c.fillStyle = '#0B1220'; rr(c, -80, -80, 160, 190, 26); c.fill(); c.lineWidth = 4; c.strokeStyle = '#94A3B8'; c.stroke(); c.fillStyle = '#fff'; rr(c, -68, -64, 136, 160, 14); c.fill();
+        c.fillStyle = '#0F2347'; c.font = '700 14px Cairo, Inter, sans-serif'; c.textAlign = 'center'; c.fillText(L.pay, 0, -38);
+        c.fillStyle = '#059669'; c.font = '800 20px Inter, sans-serif'; c.fillText('12,500,000', 0, -4); c.fillStyle = '#64748B'; c.font = '600 12px Cairo, Inter, sans-serif'; c.fillText(L.cur, 0, 14);
+        const pressed = s > 1.2; c.fillStyle = pressed ? '#047857' : '#10B981'; rr(c, -56, 40, 112, 36, 12); c.fill(); c.fillStyle = '#fff'; c.font = '700 12px Cairo, Inter, sans-serif'; c.fillText(L.confirm, 0, 63);
+        if (pressed) { c.strokeStyle = '#10B98188'; c.lineWidth = 3; c.beginPath(); c.arc(0, 58, 18 + ((s - 1.2) * 60) % 40, 0, 7); c.stroke(); } c.restore();
+        stream(c, P.bs, s, 1.4, 4.4, 9, .5, '#FBBF24', 12);
+        const amt = lerp(0, 12500000, seg(s, 1.6, 4.4)); c.save(); c.globalAlpha = seg(s, 1.4, 2); c.fillStyle = '#34D399'; c.font = '800 38px Inter, sans-serif'; c.textAlign = 'center'; c.fillText(fmtN(amt) + ' ' + (ar ? 'ج.م' : 'EGP'), 640, 580); c.restore();
+        chip(c, 640, 622, '🔒 ' + L.locked, '#B45309', seg(s, 4.4, 5.2));
+      }
+      if (idx === 3) {
+        const k = seg(s, .5, 2.4), [px, py] = pathPt(P.db, k); if (k < 1) docCard(c, px, py, '#F59E0B'); else tick(c, NODE.buyer[0] + 52, NODE.buyer[1] - 46, 22, seg(s, 2.4, 3.2), '#22C55E');
+        chip(c, NODE.buyer[0] + 40, NODE.buyer[1] - 120, L.assigned, '#15803D', seg(s, 2.6, 3.4));
+        stream(c, P.st, s, 3, 6.6, 6, .5, '#F87171', 10);
+        c.save(); c.globalAlpha = seg(s, 3.4, 4.2); c.fillStyle = '#FCA5A5'; c.font = '800 32px Inter, sans-serif'; c.textAlign = 'center'; c.fillText(fmtN(lerp(0, 337500, seg(s, 3.4, 6))), 900, 600); c.restore();
+        chip(c, NODE.state[0], NODE.state[1] - 100, L.tax, '#B91C1C', seg(s, 5.4, 6.2));
+      }
+      if (idx === 4) {
+        [[P.sb, 'seller', 11540000, '#22C55E', 14], [P.br, 'broker', 480000, '#8B5CF6', 10], [P.st, 'state', 337500, '#EF4444', 9]].forEach(([pp, who, amt, col, r]) => {
+          stream(c, pp, s, .9, 6.4, who === 'seller' ? 10 : 6, .55, col, r);
+          const [nx, ny] = NODE[who]; c.save(); c.globalAlpha = seg(s, 1.2, 2); c.fillStyle = col; c.font = '800 26px Inter, sans-serif'; c.textAlign = 'right'; c.fillText(fmtN(amt * seg(s, 1.2, 5.6)), nx - 70, ny - 34); c.restore(); });
+        chip(c, 640, 622, L.same, '#047857', seg(s, 2.6, 3.4));
+      }
+      if (idx === 5) {
+        const a = seg(s, .2, 1.2); c.save(); c.globalAlpha = a * .92; c.fillStyle = '#04122A'; c.fillRect(0, 0, 1280, 720); c.restore();
+        tick(c, 640, 290, 120 * (.6 + .4 * a), seg(s, .3, 1.6), '#10B981');
+        c.save(); c.globalAlpha = seg(s, 1.4, 2.2); c.fillStyle = '#34D399'; c.font = '800 70px Cairo, Inter, sans-serif'; c.textAlign = 'center'; c.fillText(L.cleared, 640, 470); c.restore();
+        [[L.checks[1], 320], [L.tax, 640], [L.checks[2], 960]].forEach(([tx, x], i) => chip(c, x, 540, '✓ ' + tx, '#0F766E', seg(s, 2.2 + i * .5, 3 + i * .5)));
+        c.save(); c.globalAlpha = seg(s, 3.6, 4.4); c.fillStyle = '#fff'; rr(c, 1030, 60, 130, 130, 10); c.fill(); c.fillStyle = '#0F2347'; for (let r = 0; r < 7; r++) for (let q = 0; q < 7; q++) if (((r * 5 + q * 3 + r * q) % 3) === 0) c.fillRect(1044 + q * 16, 74 + r * 16, 12, 12); c.restore();
+        c.save(); c.globalAlpha = seg(s, 3.8, 4.6); c.fillStyle = '#94A3B8'; c.font = '600 16px Cairo, Inter, sans-serif'; c.textAlign = 'center'; c.fillText(L.qr, 1095, 212); c.restore();
+      }
+      const [ttl, cap] = V.scenes[idx], ta = seg(s, 0, .7) * (1 - seg(s, VID_SCENE - .4, VID_SCENE));
+      c.save(); c.globalAlpha = ta; c.fillStyle = '#fff'; c.font = '800 42px Cairo, Inter, sans-serif'; c.textAlign = 'center';
+      c.fillText(ttl, 640, 62 + (1 - seg(s, 0, .7)) * 24); c.restore();
+      c.save(); c.globalAlpha = ta; c.fillStyle = 'rgba(2,8,23,.78)'; c.fillRect(0, 648, 1280, 66); c.fillStyle = '#E2E8F0'; c.font = '600 21px Cairo, Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      const lines = wrapText(c, cap, 1140); lines.forEach((ln, i) => c.fillText(ln, 640, 681 + (i - (lines.length - 1) / 2) * 27)); c.restore();
+      c.fillStyle = 'rgba(255,255,255,.15)'; c.fillRect(0, 714, 1280, 6); c.fillStyle = '#10B981'; c.fillRect(0, 714, 1280 * (t / VID_TOTAL), 6);
+    }
+    // ---- Voice-over: pre-recorded studio files (vo/en-N.mp3, vo/ar-N.mp3) if present, else browser text-to-speech
+    function vidStopVoice() {
+      if (vid.audio) { vid.audio.pause(); vid.audio = null; }
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+    }
+    function vidTTS(i) {
+      if (!('speechSynthesis' in window)) return;
+      const V = I18N[state.lang].vid, u = new SpeechSynthesisUtterance(V.scenes[i][0] + '. ' + V.scenes[i][1]);
+      const voices = speechSynthesis.getVoices(), base = V.voiceLang.split('-')[0];
+      u.voice = voices.find((v) => v.lang.replace('_', '-') === V.voiceLang) || voices.find((v) => v.lang.toLowerCase().startsWith(base)) || null;
+      u.lang = u.voice ? u.voice.lang : V.voiceLang; u.rate = .95; speechSynthesis.speak(u);
+    }
+    function vidSpeak(i) {
+      vidStopVoice(); if (!vid.sound) return;
+      const a = new Audio('vo/' + I18N[state.lang].vid.vo + '-' + i + '.mp3'); vid.audio = a;
+      a.addEventListener('error', () => { if (vid.audio === a) { vid.audio = null; vidTTS(i); } });
+      a.play().catch(() => { if (vid.audio === a) { vid.audio = null; vidTTS(i); } });
+    }
+    function vidUI() {
+      const V = I18N[state.lang].vid, b = document.getElementById('vidBtn'), sb = document.getElementById('vidSoundBtn'), sk = document.getElementById('vidSeekBar'), fb = document.getElementById('vidFullBtn');
+      if (b) b.textContent = vid.playing ? '❚❚ ' + V.pause : '▶ ' + V.play;
+      if (sb) sb.textContent = vid.sound ? '🔊 ' + V.soundOn : '🔇 ' + V.soundOff;
+      if (fb) fb.textContent = '⛶ ' + V.full;
+      if (sk && document.activeElement !== sk) sk.value = Math.round(vid.t / VID_TOTAL * 1000);
+      const cur = Math.min(VID_N - 1, Math.floor(vid.t / VID_SCENE));
+      for (let k = 0; k < VID_N; k++) { const d = document.getElementById('vidDot' + k); if (d) d.className = 'w-3.5 h-3.5 rounded-full cursor-pointer ' + (k === cur ? 'bg-emerald-500' : 'bg-slate-300'); }
+    }
+    function vidLoop(ts) {
+      vid.raf = requestAnimationFrame(vidLoop);
+      if (!document.getElementById('vidCanvas')) { cancelAnimationFrame(vid.raf); return; }
+      const dt = Math.min(.1, (ts - (vid.last || ts)) / 1000); vid.last = ts;
+      if (vid.playing && vid.visible) vid.t = (vid.t + dt) % VID_TOTAL;
+      const i = Math.floor(vid.t / VID_SCENE);
+      if (vid.playing && vid.visible && i !== vid.spoken) { vid.spoken = i; vidSpeak(i); }
+      if (vid.visible) { vidDraw(vid.t); vidUI(); }
+    }
+    function vidInit() {
+      cancelAnimationFrame(vid.raf); const cv = document.getElementById('vidCanvas'); if (!cv) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = 1280 * dpr; cv.height = 720 * dpr;
+      if (vid.io) vid.io.disconnect(); vid.io = new IntersectionObserver((e) => { vid.visible = e[0].isIntersecting; if (!vid.visible) vidStopVoice(); else vid.spoken = -1; }, { threshold: .1 }); vid.io.observe(cv);
+      vid.last = 0; vid.spoken = -1; vid.raf = requestAnimationFrame(vidLoop);
+    }
+    function vidStop() { cancelAnimationFrame(vid.raf); vidStopVoice(); }
+    function vidToggle() { vid.playing = !vid.playing; vid.spoken = -1; if (!vid.playing) vidStopVoice(); }
+    function vidSound() { vid.sound = !vid.sound; vid.spoken = -1; if (!vid.sound) vidStopVoice(); }
+    function vidGo(k) { vid.t = k * VID_SCENE + 1.5; vid.spoken = -1; vidStopVoice(); }
+    function vidSeek(v) { vid.t = Math.min(VID_TOTAL - .01, (v / 1000) * VID_TOTAL); vid.spoken = -1; vidStopVoice(); }
+    function vidFull() { const w = document.getElementById('vidWrap'); if (w.requestFullscreen) w.requestFullscreen(); else if (w.webkitRequestFullscreen) w.webkitRequestFullscreen(); }
     function renderVideo(T) {
       const V = T.vid;
       return `
@@ -1040,42 +1181,26 @@
               <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">${V.title}</h2>
               <p class="text-lg text-slate-600">${V.sub}</p>
             </div>
-            <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-xl bg-white">
-              <div class="relative aspect-video bg-sky-100">
-                <div id="vidStage" class="absolute inset-0"></div>
-                <div id="vidBadge" class="absolute top-3 start-3 px-4 py-1.5 rounded-full bg-white/95 text-[#0F2347] text-sm sm:text-base font-extrabold shadow"></div>
-                <div id="vidCaption" class="absolute bottom-0 inset-x-0 px-5 pt-10 pb-5 text-center text-base sm:text-xl font-bold text-white bg-gradient-to-t from-black/80 to-transparent"></div>
-                <div class="absolute bottom-0 inset-x-0 h-1.5 bg-white/30"><div id="vidProg" class="h-full bg-emerald-400" style="width:0"></div></div>
-              </div>
-              <div class="flex items-center justify-between gap-3 px-5 py-4">
-                <button id="vidBtn" onclick="vidToggle()" class="px-5 py-2.5 rounded-xl bg-[#0F2347] hover:bg-[#193566] text-white text-sm font-extrabold cursor-pointer"></button>
-                <div class="flex gap-2.5">${V.scenes.map((s,k)=>`<button aria-label="${s[0]}" onclick="vidGo(${k})" id="vidDot${k}" class="w-3.5 h-3.5 rounded-full bg-slate-300 cursor-pointer"></button>`).join('')}</div>
+            <div id="vidWrap" class="rounded-3xl overflow-hidden border border-slate-200 shadow-xl bg-[#07122B]">
+              <canvas id="vidCanvas" class="w-full block" style="aspect-ratio:16/9"></canvas>
+              <div class="bg-white px-4 sm:px-5 py-3.5 space-y-3">
+                <input id="vidSeekBar" type="range" min="0" max="1000" value="0" oninput="vidSeek(this.value)" class="w-full accent-emerald-600 cursor-pointer" dir="ltr" />
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button id="vidBtn" onclick="vidToggle()" class="px-4 py-2 rounded-xl bg-[#0F2347] hover:bg-[#193566] text-white text-sm font-extrabold cursor-pointer"></button>
+                    <button id="vidSoundBtn" onclick="vidSound()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold cursor-pointer"></button>
+                    <button id="vidFullBtn" onclick="vidFull()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold cursor-pointer"></button>
+                  </div>
+                  <div class="flex gap-2.5">${V.scenes.map((s, k) => `<button aria-label="${s[0]}" onclick="vidGo(${k})" id="vidDot${k}" class="w-3.5 h-3.5 rounded-full bg-slate-300 cursor-pointer"></button>`).join('')}</div>
+                </div>
               </div>
             </div>
           </div>
         </section>`;
     }
-    function vidShow() {
-      const stage = document.getElementById('vidStage');
-      if (!stage) return;
-      const V = I18N[state.lang].vid;
-      stage.innerHTML = `<svg viewBox="0 0 640 360" class="w-full h-full vid-fade" preserveAspectRatio="xMidYMid slice">${vidScene(vid.i)}</svg>`;
-      document.getElementById('vidBadge').textContent = (vid.i + 1) + '/' + V.scenes.length + ' · ' + V.scenes[vid.i][0];
-      document.getElementById('vidCaption').textContent = V.scenes[vid.i][1];
-      V.scenes.forEach((_, k) => { const d = document.getElementById('vidDot' + k); if (d) d.className = 'w-3.5 h-3.5 rounded-full cursor-pointer ' + (k === vid.i ? 'bg-emerald-500' : 'bg-slate-300'); });
-      const b = document.getElementById('vidBtn'); b.textContent = vid.playing ? '❚❚ ' + V.pause : '▶ ' + V.play;
-      const pr = document.getElementById('vidProg');
-      pr.style.animation = 'none'; void pr.offsetWidth;
-      pr.style.width = vid.playing ? '' : '0';
-      if (vid.playing) pr.style.animation = 'vid-prog ' + VID_MS + 'ms linear forwards';
-      clearTimeout(vid.timer);
-      if (vid.playing) vid.timer = setTimeout(() => { vid.i = (vid.i + 1) % V.scenes.length; vidShow(); }, VID_MS);
-    }
-    function vidToggle() { vid.playing = !vid.playing; vidShow(); }
-    function vidGo(k) { vid.i = k; vidShow(); }
 
     function render() {
-      clearTimeout(vid.timer);
+      vidStop();
       const T = I18N[state.lang];
       document.getElementById('brandMark').innerHTML = T.brandHtml;
       document.getElementById('brandSub').textContent = T.brandSub;
@@ -1182,7 +1307,7 @@
       document.getElementById('siteFooter').innerHTML = renderFooter(T);
       calcUpdate();
       lucide.createIcons();
-      vidShow();
+      vidInit();
     }
 
     render();
