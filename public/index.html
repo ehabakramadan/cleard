@@ -17,6 +17,12 @@
       70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
+    @media print {
+      body * { visibility: hidden !important; }
+      #escrowDocPrint, #escrowDocPrint * { visibility: visible !important; }
+      #escrowDocPrint { position: fixed; inset: 0; background: #fff; padding: 16mm; box-shadow: none !important; border: none !important; max-height: none !important; overflow: visible !important; }
+      .no-print { display: none !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -44,6 +50,11 @@
 
   <!-- Dynamic Page Container -->
   <div id="pageRoot" class="flex-1 flex flex-col"></div>
+
+  <!-- View / Print Digital Escrow Agreement Modal -->
+  <div id="escrowModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" onclick="closeEscrowDoc()">
+    <div id="escrowDocWrap" class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-hidden shadow-2xl border border-slate-200 flex flex-col" onclick="event.stopPropagation()"></div>
+  </div>
 
   <script>
     const I18N = {
@@ -138,6 +149,20 @@
           bank: ['7. Escrow Bank View', 'Holds segregated deal funds under CBE rules and executes atomic multi-party settlement.'],
         },
         showAll: 'Show All',
+        viewAgreementBtn: 'View / Print Escrow Agreement',
+        docTitle: 'Tripartite Digital Real Estate Escrow & Clearing Agreement',
+        docSub: 'Binding multi-party settlement contract · Governed by Egyptian Law & CBE Escrow Rules',
+        docPrint: 'Print / Save PDF',
+        docSign: 'Sign Digitally (Simulate)',
+        docSigned: 'Digitally Signed by All Parties',
+        docPartiesTitle: '1. Parties & Verified Unit',
+        docFinanceTitle: '2. Financial Schedule & Automatic Tax Deductions',
+        docReleaseTitle: '3. Conditions for Bank Release & Cancellation Rules',
+        docClauses: [
+          'Escrow Lock: Buyer deposits purchase price and agreed buyer commission share into the segregated bank escrow sub-account (IBAN EG89-0010-KHL-0481). Neither Seller, Broker, nor khales. may withdraw funds before closing.',
+          'Release Conditions: Bank releases funds simultaneously ONLY after (a) Developer confirms official Tanazul (contract transfer) to Buyer, and (b) ETA 2.5% Disposal Tax & 5% Broker Withholding Tax are remitted with QR clearance.',
+          'Default & Refund Protection: If Developer transfer fails or Seller defaults past the agreed closing deadline (14–21 days), Bank refunds Buyer 100% of escrowed purchase price automatically under contract terms.',
+        ],
         unitPill: 'Veranda Sahl Hasheesh · Unit GA01-001',
         unitTitle: '2-Bedroom Garden Residence — Resale',
         unitMeta: 'Court G · Bldg GA01 · 125 m² BUA + 56 m² Garden · Selena Development',
@@ -267,6 +292,20 @@
           bank: ['7. واجهة بنك الضمان', 'إدارة حساب الضمان تحت رقابة المركزي وتنفيذ الصرف الفوري لجميع الأطراف.'],
         },
         showAll: 'عرض الكل',
+        viewAgreementBtn: 'عرض وطباعة عقد الضمان الرقمي',
+        docTitle: 'اتفاقية ضمان وتسوية إعادة بيع عقار (عقد رقمي ثلاثي)',
+        docSub: 'اتفاقية ملزمة لجميع الأطراف · تحت إشراف البنك المرخص والقانون المصري',
+        docPrint: 'طباعة / حفظ PDF',
+        docSign: 'توقيع إلكتروني (محاكاة)',
+        docSigned: 'تم التوقيع الإلكتروني من جميع الأطراف',
+        docPartiesTitle: '1. أطراف الصفقة وبيانات الوحدة الموثّقة',
+        docFinanceTitle: '2. الجدول المالي والخصومات الضريبية التلقائية',
+        docReleaseTitle: '3. شروط الإفراج البنكي وضمان الاسترداد',
+        docClauses: [
+          'حجز الأموال في البنك: يودع المشتري ثمن الوحدة وحصته من العمولة في حساب الضمان البنكي المستقل (EG89-0010-KHL-0481)، ولا يحق للبائع أو الوسيط أو منصة خالص سحب أي مبلغ قبل إتمام التنازل.',
+          'شروط الصرف الفوري: يقوم البنك بصرف جميع المستحقات في لحظة واحدة فقط بعد (أ) اعتماد المطور للتنازل الرسمي باسم المشتري، و(ب) توريد ضريبة التصرفات 2.5% وضريبة السمسرة 5% وإصدار شهادة QR.',
+          'حماية الاسترداد والإلغاء: في حال تعثر التنازل أو تراجع البائع بعد المدة المتفق عليها (14–21 يوماً)، يعيد البنك كامل أموال المشتري لحسابه تلقائياً وفق شروط العقد.',
+        ],
         unitPill: 'فيراندا سهل حشيش · وحدة GA01-001',
         unitTitle: 'شقة غرفتين بحديقة — إعادة بيع (ريسيل)',
         unitMeta: 'كورت G · مبنى GA01 · 125 م² + حديقة 56 م² · سيلينا للتطوير العقاري',
@@ -323,6 +362,8 @@
       commPct: 2.5,
       devFee: 150000,
       includeNotary: true,
+      escrowOpen: false,
+      escrowSigned: false,
       logs: [],
       runningAuto: false,
     };
@@ -351,6 +392,9 @@
       render();
     }
     function setRole(r) { state.role = r; render(); }
+    function openEscrowDoc() { state.escrowOpen = true; render(); }
+    function closeEscrowDoc() { state.escrowOpen = false; render(); }
+    function signEscrowDoc() { state.escrowSigned = true; render(); }
     function updateDeal() {
       state.price = Math.max(500000, parseFloat(document.getElementById('priceInput').value) || 12500000);
       state.commPct = parseFloat(document.getElementById('commSelect').value) || 2.5;
@@ -571,6 +615,9 @@
                 </button>`).join('')}
             </div>
             <div class="flex items-center gap-2 shrink-0">
+              <button onclick="openEscrowDoc()" class="px-3 py-1.5 rounded-lg bg-[#0F2347] hover:bg-[#193566] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-400"></i><span>${T.viewAgreementBtn}</span>
+              </button>
               <button onclick="resetDemo()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">${T.reset}</button>
               <button onclick="runAutoDemo()" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer">
                 <i data-lucide="play" class="w-3.5 h-3.5"></i><span>${T.runDemo}</span>
@@ -796,6 +843,80 @@
       else if (state.tab === 'onboarding') root.innerHTML = renderOnboarding(T);
       else if (state.tab === 'dealroom') root.innerHTML = renderDealRoom(T);
       else root.innerHTML = renderFees(T);
+
+      // Escrow Agreement Modal
+      const em = document.getElementById('escrowModal');
+      if (state.escrowOpen) {
+        const { p, cSide, cTotal, saleTax, brokerTax, totalTax, brokerNet, khalesFee, notaryFee, sellerNet } = calc();
+        em.classList.remove('hidden');
+        document.getElementById('escrowDocWrap').innerHTML = `
+          <div class="bg-[#0F2347] text-white px-5 py-3.5 flex items-center justify-between gap-3 shrink-0 no-print">
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold truncate">${T.docTitle}</div>
+              <div class="text-[11px] text-slate-300 truncate">${T.docSub}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i><span>${T.docPrint}</span>
+              </button>
+              <button onclick="closeEscrowDoc()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <div id="escrowDocPrint" class="overflow-y-auto p-5 sm:p-7 space-y-5 text-xs text-slate-800 bg-white">
+            <div class="flex items-start justify-between border-b border-slate-200 pb-4 gap-4">
+              <div>
+                <div class="text-2xl font-extrabold tracking-tight text-[#0F2347]">${T.brandHtml}</div>
+                <div class="text-sm font-extrabold text-slate-900 mt-1">${T.docTitle}</div>
+                <div class="text-[11px] text-slate-500">${T.docSub}</div>
+              </div>
+              <div class="text-end font-mono text-[11px] text-slate-500 shrink-0" dir="ltr">
+                <div>REF: KHL-ESC-2026-0481</div>
+                <div>IBAN: EG89-0010-KHL-0481</div>
+                <div>PERMIT: #KHL-0481</div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0F2347]">${T.docPartiesTitle}</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                <div><strong>${T.unitPill}</strong><div class="text-slate-500">${T.unitMeta}</div></div>
+                <div>${T.bankNote}<div class="text-slate-500">KYC Verified · Seller · Buyer · Verified Broker</div></div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0F2347]">${T.docFinanceTitle}</h4>
+              <table class="w-full border border-slate-200 rounded-xl overflow-hidden text-xs">
+                <tbody class="divide-y divide-slate-200">
+                  <tr class="bg-slate-50"><td class="px-3.5 py-2 font-bold">${T.priceLabel}</td><td class="px-3.5 py-2 text-end font-extrabold">${fmt(p)}</td></tr>
+                  <tr><td class="px-3.5 py-2">${T.commLabel} (${state.commPct}% + ${state.commPct}%)</td><td class="px-3.5 py-2 text-end font-bold">${fmt(cTotal)}</td></tr>
+                  <tr><td class="px-3.5 py-2">${T.kpi.tax} — 2.5% (${fmt(saleTax)}) + 5% (${fmt(brokerTax)})</td><td class="px-3.5 py-2 text-end font-bold text-amber-700">${fmt(totalTax)}</td></tr>
+                  <tr><td class="px-3.5 py-2">${T.chartDev}</td><td class="px-3.5 py-2 text-end font-bold">${fmt(state.devFee)}</td></tr>
+                  <tr><td class="px-3.5 py-2">${T.chartReg}</td><td class="px-3.5 py-2 text-end font-bold">${fmt(notaryFee)}</td></tr>
+                  <tr><td class="px-3.5 py-2">${T.chartKhales}</td><td class="px-3.5 py-2 text-end font-bold">${fmt(khalesFee)}</td></tr>
+                  <tr class="bg-indigo-50/60"><td class="px-3.5 py-2 font-bold">${T.kpi.broker} (${T.kpi.brokerSub})</td><td class="px-3.5 py-2 text-end font-extrabold text-indigo-700">${fmt(brokerNet)}</td></tr>
+                  <tr class="bg-emerald-50"><td class="px-3.5 py-2.5 font-extrabold">${T.kpi.seller}</td><td class="px-3.5 py-2.5 text-end font-extrabold text-emerald-700 text-sm">${fmt(sellerNet)}</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0F2347]">${T.docReleaseTitle}</h4>
+              <ul class="space-y-1.5 list-disc ps-5 text-slate-700 leading-relaxed">
+                ${T.docClauses.map((c) => `<li>${c}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-3 flex-wrap no-print">
+              ${state.escrowSigned
+                ? `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-xs"><i data-lucide="check-circle-2" class="w-4 h-4"></i>${T.docSigned}</span>`
+                : `<button onclick="signEscrowDoc()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">${T.docSign}</button>`}
+              <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">${T.docPrint}</button>
+            </div>
+          </div>`;
+      } else {
+        em.classList.add('hidden');
+      }
 
       lucide.createIcons();
     }
