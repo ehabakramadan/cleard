@@ -80,7 +80,7 @@
         ovFlow: [
           ['shield-check', '1. Verify Unit', 'Upload contract & ID; Developer confirms ownership.'],
           ['landmark', '2. Bank Escrow', 'Buyer locks funds in a licensed Egyptian bank account.'],
-          ['file-check-2', '3. Transfer & Tax', 'Official Tanazul + automatic 2.5% & 5% tax payment.'],
+          ['file-check-2', '3. Transfer & Tax', 'Official Developer Assignment + automatic 2.5% & 5% tax payment.'],
           ['check-circle-2', '4. Instant Payout', 'Seller, Broker, and State all get paid simultaneously.'],
         ],
         ovWhoTitle: 'Built for Every Party in the Transaction',
@@ -113,7 +113,7 @@
         obUnitSub: 'Uploading a contract is only step 1 — cleard. confirms directly with the developer or registry before issuing a QR permit.',
         obUnitCode: 'Project & Unit Code',
         obUploadId: 'Owner National ID (Front & Back)',
-        obUploadContract: 'Unit Contract / Tanazul PDF',
+        obUploadContract: 'Unit Contract / Assignment PDF',
         obUploadHint: 'Click to simulate document upload',
         obUploaded: 'Uploaded & OCR Matched',
         obVerifyBtn: 'Verify with Developer & Issue QR Permit',
@@ -125,7 +125,15 @@
         obGoDeal: 'Proceed to Live Deal Room →',
         // Deal Room
         drTitle: 'Live Resale Deal Room',
-        drSub: 'Interactive 7-step clearing simulation with real Egyptian taxes and fees.',
+        drSub: 'Watch a real EGP resale clear step by step — click any role or press Run Full Demo.',
+        demoBannerTitle: 'Live Clearing in Progress',
+        demoDoneTitle: 'Deal 100% Cleared & Settled!',
+        demoDoneSub: 'All funds released simultaneously, taxes remitted with QR clearance, and official assignment completed.',
+        demoOpenContract: 'Open Escrow Agreement',
+        demoReplay: 'Replay Demo',
+        brokerModeLabel: 'Brokers Involved',
+        oneBroker: '1 Broker (Seller 2.5% + Buyer 1.5% = 4%)',
+        twoBrokers: '2 Brokers (Seller Broker 2.5% · Buyer Broker 1.5%)',
         reset: 'Reset',
         runDemo: 'Run Full Demo',
         viewAs: 'View as:',
@@ -140,7 +148,7 @@
           { id: 'bank', label: '7. Escrow Bank', icon: 'landmark' },
         ],
         roleCards: {
-          developer: ['1. Developer View', 'Verifies unit ownership, zero unpaid installments, and executes official Tanazul.'],
+          developer: ['1. Developer View', 'Verifies unit ownership, zero unpaid installments, and executes official Developer Assignment.'],
           broker: ['2. Verified Broker View', 'Commission is locked in escrow upfront and released automatically (minus 5% withholding tax).'],
           buyer: ['3. Buyer View', 'Funds stay safe in a licensed bank escrow until ownership transfers to your name.'],
           seller: ['4. Seller View', 'Guaranteed bank transfer after 2.5% disposal tax & commission — zero cheque risk.'],
@@ -160,7 +168,7 @@
         docReleaseTitle: '3. Conditions for Bank Release & Cancellation Rules',
         docClauses: [
           'Escrow Lock: Buyer deposits purchase price and agreed buyer commission share into the segregated bank escrow sub-account (IBAN EG89-0010-CLR-0481). Neither Seller, Broker, nor cleard. may withdraw funds before closing.',
-          'Release Conditions: Bank releases funds simultaneously ONLY after (a) Developer confirms official Tanazul (contract transfer) to Buyer, and (b) ETA 2.5% Disposal Tax & 5% Broker Withholding Tax are remitted with QR clearance.',
+          'Release Conditions: Bank releases funds simultaneously ONLY after (a) Developer confirms official Developer Assignment (contract transfer) to Buyer, and (b) ETA 2.5% Disposal Tax & 5% Broker Withholding Tax are remitted with QR clearance.',
           'Default & Refund Protection: If Developer transfer fails or Seller defaults past the agreed closing deadline (14–21 days), Bank refunds Buyer 100% of escrowed purchase price automatically under contract terms.',
         ],
         unitPill: 'Veranda Sahl Hasheesh · Unit GA01-001',
@@ -168,7 +176,7 @@
         unitMeta: 'Court G · Bldg GA01 · 125 m² BUA + 56 m² Garden · Selena Development',
         priceLabel: 'Resale Price (EGP)',
         commLabel: 'Broker Commission',
-        tanazulLabel: 'Developer Transfer Fee (EGP)',
+        tanazulLabel: 'Developer Assignment Fee (EGP)',
         notaryLabel: 'Registry & Bar Stamp',
         bankNote: 'Escrow Bank: <strong class="text-slate-800">Banque Misr / CIB</strong>',
         kpi: {
@@ -179,7 +187,7 @@
         },
         chartTitle: 'Complete Money & Fee Breakdown (Every Party)',
         chartCleard: 'cleard. (0.25%)',
-        chartDev: 'Developer Tanazul',
+        chartDev: 'Developer Assignment',
         chartReg: 'Registry / Notary',
         wfTitle: '7-Step Clearing Sequence',
         certsTitle: 'Digital Closing Pack',
@@ -193,7 +201,7 @@
         fmCards: [
           ['percent', '0.25% Clearing Fee', 'Split 50/50 (0.125% buyer + 0.125% seller), capped at EGP 75,000 on luxury homes. 10x–20x lower than brokerage commission.'],
           ['landmark', 'Bank Escrow Float Share', 'Funds sit in a licensed bank during the 14–21 day closing window. Partner banks share deposit yield with cleard. at zero cost to users.'],
-          ['layers', 'Verified Services (VAS)', 'Unit ownership checks, Verified QR listing permits, Broker Pro tools, Developer Tanazul API, and mortgage referrals.'],
+          ['layers', 'Verified Services (VAS)', 'Unit ownership checks, Verified QR listing permits, Broker Pro tools, Developer Assignment API, and mortgage referrals.'],
         ],
         fmTableTitle: 'Who Pays What on an EGP 10,000,000 Resale',
         fmRows: [
@@ -207,7 +215,7 @@
       ar: {
         dir: 'rtl',
         langBtn: 'EN',
-        brandHtml: 'cleard<span class="text-emerald-400">.</span>',
+        brandHtml: 'كليرد<span class="text-emerald-400">.</span>',
         brandSub: 'منصة مصر الآمنة لضمان وتسوية إعادة بيع العقارات',
         hdrCta: 'تسجيل / توثيق وحدة',
         tabs: [
@@ -231,7 +239,7 @@
         ovWhoTitle: 'حماية متكاملة لكل طرف في العملية',
         ovWho: [
           ['shopping-bag', 'المشتري', 'فلوسك محجوزة بالبنك ومش بتخرج إلا بعد ما الوحدة تتنقل باسمك رسمياً.'],
-          ['wallet', 'البائع', 'تحويل بنكي مضمون بدون شيكات مرتدة + شهادة مcleard.ة ضريبية فورية.'],
+          ['wallet', 'البائع', 'تحويل بنكي مضمون بدون شيكات مرتدة + شهادة مخالصة ضريبية فورية.'],
           ['briefcase', 'الوسيط العقاري', 'مش بننافس الوسطاء — عمولتك محجوزة بالضمان وتتحولك تلقائياً.'],
           ['building-2', 'المطور العقاري', 'سجلات ملكية نظيفة وتحصيل تلقائي لرسوم التنازل الرسمية.'],
           ['landmark', 'الدولة والبنوك', 'تحصيل 2.5% تصرفات + 5% ضريبة خدمات وساطة بشفافية بنكية كاملة.'],
@@ -268,7 +276,15 @@
         ],
         obGoDeal: 'الانتقال لغرفة إتمام العملية ←',
         drTitle: 'غرفة إتمام عملية الريسيل (مباشر)',
-        drSub: 'محاكاة تفاعلية من 7 خطوات شاملة كل الضرائب والرسوم الرسمية في مصر.',
+        drSub: 'شوف عملية ريسيل حقيقية بتتم خطوة بخطوة — اضغط على أي دور أو شغل العرض الكامل.',
+        demoBannerTitle: 'جاري تنفيذ التسوية المباشرة',
+        demoDoneTitle: 'تمت العملية بنجاح 100% — كليرد!',
+        demoDoneSub: 'تم صرف جميع المستحقات في لحظة واحدة، وتوريد الضرائب بشهادة QR، وإتمام التنازل الرسمي.',
+        demoOpenContract: 'فتح عقد الضمان للطباعة',
+        demoReplay: 'إعادة العرض',
+        brokerModeLabel: 'عدد الوسطاء',
+        oneBroker: 'وسيط واحد (البائع 2.5% + المشتري 1.5% = 4%)',
+        twoBrokers: 'وسيطان (وسيط البائع 2.5% · وسيط المشتري 1.5%)',
         reset: 'إعادة ضبط',
         runDemo: 'تشغيل العرض الكامل',
         viewAs: 'عرض كـ:',
@@ -288,7 +304,7 @@
           buyer: ['3. واجهة المشتري', 'أموالك محجوزة بالبنك ومش بتتصرف إلا بعد نقل الوحدة باسمك رسمياً.'],
           seller: ['4. واجهة البائع', 'تحويل بنكي مضمون بعد ضريبة 2.5% والعمولة — بدون أي شيكات.'],
           registry: ['5. واجهة الشهر العقاري', 'استلام ملف نقل ملكية مكتمل وفق القانون 9/2022 مع سداد الرسوم والدمغة.'],
-          eta: ['6. واجهة مصلحة الضرائب', 'تحصيل 2.5% تصرفات + 5% ضريبة خدمات وساطة تلقائياً وإصدار مcleard.ة QR.'],
+          eta: ['6. واجهة مصلحة الضرائب', 'تحصيل 2.5% تصرفات + 5% ضريبة خدمات وساطة تلقائياً وإصدار مخالصة QR.'],
           bank: ['7. واجهة بنك الضمان', 'إدارة حساب الضمان تحت رقابة المركزي وتنفيذ الصرف الفوري لجميع الأطراف.'],
         },
         showAll: 'عرض الكل',
@@ -326,7 +342,7 @@
         chartReg: 'الشهر العقاري',
         wfTitle: 'مسار إتمام العملية (7 خطوات)',
         certsTitle: 'ملف الإغلاق الرقمي',
-        certs: ['تصريح الوحدة QR', 'عقد الوسيط', 'التنازل الرسمي', 'مcleard.ة الضرائب'],
+        certs: ['تصريح الوحدة QR', 'عقد الوسيط', 'التنازل الرسمي', 'مخالصة الضرائب'],
         issued: 'صادرة', pending: 'انتظار', done: 'مكتمل',
         ledgerTitle: 'سجل التسوية الفوري',
         emptyLog: 'اضغط الخطوة 1 بالأسفل أو <strong>تشغيل العرض الكامل</strong>.',
@@ -339,7 +355,7 @@
         ],
         fmTableTitle: 'توزيع الرسوم على عملية ريسيل بقيمة 10 مليون جنيه',
         fmRows: [
-          ['البائع', 'صافي ثمن البيع', '9,487,500 ج.م', 'تحويل بنكي مضمون + مcleard.ة ضرائب QR'],
+          ['البائع', 'صافي ثمن البيع', '9,487,500 ج.م', 'تحويل بنكي مضمون + مخالصة ضرائب QR'],
           ['الوسيط المعتمد', 'عمولة 2.5%–5% (بعد 5% ضريبة)', 'مضمونة 100%', 'cleard. لا تنافس الوسيط أبداً'],
           ['مصلحة الضرائب', '2.5% تصرفات + 5% ضريبة خدمات وساطة', '262.5 – 275 ألف', 'توريد تلقائي بشهادة QR فورية'],
           ['الشهر العقاري', 'رسوم القانون 9/2022 + دمغة المحامين', 'حتى 28,900 ج.م', 'تُحصّل رسمياً عند التسجيل'],
@@ -359,7 +375,9 @@
       step: 0,
       role: 'all',
       price: 12500000,
-      commPct: 2.5,
+      brokerCount: 2,
+      sellerCommPct: 2.5,
+      buyerCommPct: 1.5,
       devFee: 150000,
       includeNotary: true,
       escrowOpen: false,
@@ -391,13 +409,13 @@
       state.unitVerified = true;
       render();
     }
-    function setRole(r) { state.role = r; render(); }
+    function setRole(r) { state.role = r; render(); const el = document.getElementById('clearingSequence'); if (el && state.tab === 'dealroom' && r !== 'all') el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
     function openEscrowDoc() { state.escrowOpen = true; render(); }
     function closeEscrowDoc() { state.escrowOpen = false; render(); }
     function signEscrowDoc() { state.escrowSigned = true; render(); }
     function updateDeal() {
       state.price = Math.max(500000, parseFloat(document.getElementById('priceInput').value) || 12500000);
-      state.commPct = parseFloat(document.getElementById('commSelect').value) || 2.5;
+      state.brokerCount = parseInt(document.getElementById('brokerCountSelect').value, 10) || 2;
       state.devFee = Math.max(0, parseFloat(document.getElementById('devFeeInput').value) || 0);
       state.includeNotary = document.getElementById('notaryCheck').checked;
       render();
@@ -406,39 +424,45 @@
 
     function calc() {
       const p = state.price;
-      const cSide = p * (state.commPct / 100);
-      const cTotal = cSide * 2;
-      const saleTax = p * 0.025;
-      const brokerTax = cTotal * 0.05;
-      const totalTax = saleTax + brokerTax;
+      const sellerComm = p * (state.sellerCommPct / 100); // 2.5% paid by seller
+      const buyerComm = p * (state.buyerCommPct / 100);   // 1.5% paid by buyer
+      const cTotal = sellerComm + buyerComm;               // 4.0% total
+      const sellerBrokerTax = sellerComm * 0.05;
+      const buyerBrokerTax = buyerComm * 0.05;
+      const brokerTax = sellerBrokerTax + buyerBrokerTax;
+      const sellerBrokerNet = sellerComm - sellerBrokerTax;
+      const buyerBrokerNet = buyerComm - buyerBrokerTax;
       const brokerNet = cTotal - brokerTax;
+      const saleTax = p * 0.025;
+      const totalTax = saleTax + brokerTax;
       const khalesFee = Math.min(75000, Math.max(12500, p * 0.0025));
       const notaryFee = state.includeNotary ? 3900 + Math.min(25000, p * 0.01) : 0;
-      const sellerNet = Math.max(0, p - cSide - saleTax - state.devFee - khalesFee / 2);
-      return { p, cSide, cTotal, saleTax, brokerTax, totalTax, brokerNet, khalesFee, notaryFee, sellerNet };
+      const sellerNet = Math.max(0, p - sellerComm - saleTax - state.devFee - khalesFee / 2);
+      return { p, cSide: buyerComm, sellerComm, buyerComm, cTotal, saleTax, brokerTax, sellerBrokerTax, buyerBrokerTax, totalTax, brokerNet, sellerBrokerNet, buyerBrokerNet, khalesFee, notaryFee, sellerNet };
     }
 
     function getSteps() {
-      const { p, cSide, cTotal, saleTax, brokerTax, totalTax, brokerNet, notaryFee, sellerNet } = calc();
+      const { p, sellerComm, buyerComm, cTotal, saleTax, brokerTax, totalTax, brokerNet, sellerBrokerNet, buyerBrokerNet, notaryFee, sellerNet } = calc();
+      const dual = state.brokerCount === 2;
       if (state.lang === 'ar') {
         return [
           { id: 1, role: 'developer', actor: 'المطور', title: 'توثيق ملكية الوحدة وتصريح QR', desc: 'تأكيد الملكية وخلو الوحدة من أي أقساط متأخرة.', action: 'توثيق الوحدة', log: () => 'أكد المطور ملكية الوحدة وأصدر تصريح #CLR-0481.' },
-          { id: 2, role: 'broker', actor: 'وسيط معتمد', title: 'تسجيل عقد الوساطة المعتمد', desc: `تثبيت عمولة ${fmt(cTotal)} (${state.commPct}% + ${state.commPct}%).`, action: 'توثيق العقد', log: () => `تم تسجيل عقد الوسيط المعتمد بعمولة ${fmt(cTotal)}.` },
-          { id: 3, role: 'buyer', actor: 'المشتري ← البنك', title: 'إيداع المشتري في حساب الضمان', desc: `إيداع ${fmt(p + cSide)} (ثمن الوحدة + حصة المشتري من العمولة).`, action: `إيداع ${fmt(p + cSide)}`, log: () => `أودع المشتري ${fmt(p + cSide)} في حساب الضمان البنكي.` },
-          { id: 4, role: 'seller', actor: 'البائع ← البنك', title: 'تأمين حصة البائع من العمولة', desc: `حجز ${fmt(cSide)} من ثمن البيع لصالح الوسيط.`, action: 'تأكيد الحجز', log: () => `تم تأمين كامل عمولة الوسيط (${fmt(cTotal)}) بالضمان.` },
+          { id: 2, role: 'broker', actor: 'وسيط معتمد', title: 'تسجيل عقد الوساطة المعتمد', desc: dual ? `وسيط البائع 2.5% (${fmt(sellerComm)}) · وسيط المشتري 1.5% (${fmt(buyerComm)}) = ${fmt(cTotal)}.` : `وسيط واحد: 2.5% بائع + 1.5% مشتري = 4% (${fmt(cTotal)}).`, action: 'توثيق العقد', log: () => `تم تسجيل عقد الوسيط المعتمد بعمولة ${fmt(cTotal)}.` },
+          { id: 3, role: 'buyer', actor: 'المشتري ← البنك', title: 'إيداع المشتري في حساب الضمان', desc: `إيداع ${fmt(p + buyerComm)} (ثمن الوحدة + 1.5% عمولة المشتري).`, action: `إيداع ${fmt(p + buyerComm)}`, log: () => `أودع المشتري ${fmt(p + buyerComm)} في حساب الضمان البنكي.` },
+          { id: 4, role: 'seller', actor: 'البائع ← البنك', title: 'تأمين حصة البائع من العمولة', desc: `حجز 2.5% (${fmt(sellerComm)}) من ثمن البيع لصالح ${dual ? 'وسيط البائع' : 'الوسيط'}.`, action: 'تأكيد الحجز', log: () => `تم تأمين كامل عمولة الوسيط (${fmt(cTotal)}) بالضمان.` },
           { id: 5, role: 'registry', actor: 'المطور + الشهر العقاري', title: 'التنازل الرسمي والقيد بالشهر العقاري', desc: `تنازل المطور (${fmt(state.devFee)}) + رسوم الشهر والدمغة (${fmt(notaryFee)}).`, action: 'اعتماد التنازل', log: () => 'تم التنازل الرسمي وقيد الطلب بالشهر العقاري #SA-88310.' },
-          { id: 6, role: 'eta', actor: 'البنك ← الضرائب', title: 'توريد الضرائب تلقائياً + شهادة QR', desc: `2.5% تصرفات (${fmt(saleTax)}) + 5% خدمات وساطة (${fmt(brokerTax)}).`, action: `سداد ${fmt(totalTax)}`, log: () => `تم توريد ${fmt(totalTax)} لمصلحة الضرائب وصدرت مcleard.ة #ETA-99214.` },
-          { id: 7, role: 'bank', actor: 'بنك الضمان', title: 'التسوية والصرف الفوري لجميع الأطراف', desc: `صافي البائع ${fmt(sellerNet)} · صافي الوسيط ${fmt(brokerNet)}.`, action: 'تنفيذ الصرف (مكتمل)', log: () => `تمت التسوية: البائع ${fmt(sellerNet)} · الوسيط ${fmt(brokerNet)} · الضرائب ${fmt(totalTax)}.` },
+          { id: 6, role: 'eta', actor: 'البنك ← الضرائب', title: 'توريد الضرائب تلقائياً + شهادة QR', desc: `2.5% تصرفات (${fmt(saleTax)}) + 5% خدمات وساطة (${fmt(brokerTax)}).`, action: `سداد ${fmt(totalTax)}`, log: () => `تم توريد ${fmt(totalTax)} لمصلحة الضرائب وصدرت مخالصة #ETA-99214.` },
+          { id: 7, role: 'bank', actor: 'بنك الضمان', title: 'التسوية والصرف الفوري لجميع الأطراف', desc: dual ? `البائع ${fmt(sellerNet)} · وسيط البائع ${fmt(sellerBrokerNet)} · وسيط المشتري ${fmt(buyerBrokerNet)}.` : `صافي البائع ${fmt(sellerNet)} · صافي الوسيط ${fmt(brokerNet)}.`, action: 'تنفيذ الصرف (مكتمل)', log: () => `تمت التسوية: البائع ${fmt(sellerNet)} · الوسيط ${fmt(brokerNet)} · الضرائب ${fmt(totalTax)}.` },
         ];
       }
       return [
         { id: 1, role: 'developer', actor: 'Developer', title: 'Verify Ownership & QR Permit', desc: 'Confirms seller ownership & zero unpaid installments.', action: 'Verify Unit', log: () => 'Developer verified ownership & issued Permit #CLR-0481.' },
-        { id: 2, role: 'broker', actor: 'Verified Broker', title: 'Register Broker Mandate', desc: `Locks ${fmt(cTotal)} total commission (${state.commPct}% + ${state.commPct}%).`, action: 'Lock Mandate', log: () => `Broker mandate registered (${fmt(cTotal)} locked).` },
-        { id: 3, role: 'buyer', actor: 'Buyer → Bank', title: 'Buyer Wires Funds to Escrow', desc: `Deposits ${fmt(p + cSide)} (price + buyer commission share).`, action: `Wire ${fmt(p + cSide)}`, log: () => `Buyer wired ${fmt(p + cSide)} into licensed bank escrow.` },
-        { id: 4, role: 'seller', actor: 'Seller → Bank', title: 'Seller Locks Commission Share', desc: `Earmarks ${fmt(cSide)} seller commission from proceeds.`, action: 'Lock Commission', log: () => `Full ${fmt(cTotal)} broker commission secured.` },
-        { id: 5, role: 'registry', actor: 'Developer + Registry', title: 'Official Transfer & Registry Filing', desc: `Developer Tanazul (${fmt(state.devFee)}) + Registry & Bar stamp (${fmt(notaryFee)}).`, action: 'Approve Transfer', log: () => 'Developer Tanazul done; Registry Ref #SA-88310 filed.' },
+        { id: 2, role: 'broker', actor: 'Verified Broker', title: 'Register Broker Mandate', desc: dual ? `Seller Broker 2.5% (${fmt(sellerComm)}) · Buyer Broker 1.5% (${fmt(buyerComm)}) = 4%.` : `Single Broker: 2.5% Seller + 1.5% Buyer = 4% (${fmt(cTotal)}).`, action: 'Lock Mandate', log: () => `Broker mandate registered (${fmt(cTotal)} locked).` },
+        { id: 3, role: 'buyer', actor: 'Buyer → Bank', title: 'Buyer Wires Funds to Escrow', desc: `Deposits ${fmt(p + buyerComm)} (price + 1.5% buyer commission).`, action: `Wire ${fmt(p + buyerComm)}`, log: () => `Buyer wired ${fmt(p + buyerComm)} into licensed bank escrow.` },
+        { id: 4, role: 'seller', actor: 'Seller → Bank', title: 'Seller Locks Commission Share', desc: `Earmarks 2.5% (${fmt(sellerComm)}) from sale proceeds for ${dual ? 'Seller Broker' : 'Broker'}.`, action: 'Lock Commission', log: () => `Full ${fmt(cTotal)} broker commission secured.` },
+        { id: 5, role: 'registry', actor: 'Developer + Registry', title: 'Official Transfer & Registry Filing', desc: `Developer Assignment (${fmt(state.devFee)}) + Registry & Bar stamp (${fmt(notaryFee)}).`, action: 'Approve Transfer', log: () => 'Developer Assignment done; Registry Ref #SA-88310 filed.' },
         { id: 6, role: 'eta', actor: 'Bank → Tax Authority', title: 'Auto-Remit Taxes + QR Clearance', desc: `2.5% sale tax (${fmt(saleTax)}) + 5% broker tax (${fmt(brokerTax)}).`, action: `Remit ${fmt(totalTax)}`, log: () => `Remitted ${fmt(totalTax)} to ETA; QR Clearance #ETA-99214 issued.` },
-        { id: 7, role: 'bank', actor: 'Escrow Bank', title: 'Instant Multi-Party Payout', desc: `Seller Net ${fmt(sellerNet)} · Broker Net ${fmt(brokerNet)}.`, action: 'Execute Payout', log: () => `SETTLED: Seller ${fmt(sellerNet)} · Broker ${fmt(brokerNet)} · ETA ${fmt(totalTax)}.` },
+        { id: 7, role: 'bank', actor: 'Escrow Bank', title: 'Instant Multi-Party Payout', desc: dual ? `Seller ${fmt(sellerNet)} · Seller Broker ${fmt(sellerBrokerNet)} · Buyer Broker ${fmt(buyerBrokerNet)}.` : `Seller Net ${fmt(sellerNet)} · Broker Net ${fmt(brokerNet)}.`, action: 'Execute Payout', log: () => `SETTLED: Seller ${fmt(sellerNet)} · Broker ${fmt(brokerNet)} · ETA ${fmt(totalTax)}.` },
       ];
     }
 
@@ -454,12 +478,15 @@
       if (state.runningAuto) return;
       if (state.step >= 7) resetDemo();
       state.runningAuto = true;
+      state.role = 'all';
+      render();
       for (let i = state.step + 1; i <= 7; i++) {
         if (!state.runningAuto) break;
-        await new Promise((r) => setTimeout(r, 600));
+        await new Promise((r) => setTimeout(r, 900));
         completeStep(i);
       }
       state.runningAuto = false;
+      render();
     }
 
     function renderOverview(T) {
@@ -641,95 +668,44 @@
               <button onclick="setRole('all')" class="px-3 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-bold text-emerald-800 cursor-pointer shrink-0">${T.showAll}</button>
             </div>` : ''}
 
-          <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">${T.unitPill}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${state.step >= 1 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500'}">${state.step >= 1 ? 'QR #CLR-0481' : T.pending}</span>
-              </div>
-              <div>
-                <h2 class="text-base font-extrabold text-slate-900">${T.unitTitle}</h2>
-                <p class="text-[11px] text-slate-500 mt-0.5">${T.unitMeta}</p>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <label class="block">
-                  <span class="text-[10px] font-bold uppercase text-slate-400">${T.priceLabel}</span>
-                  <input id="priceInput" type="number" step="100000" value="${state.price}" onchange="updateDeal()" class="mt-1 w-full h-9 px-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
-                </label>
-                <label class="block">
-                  <span class="text-[10px] font-bold uppercase text-slate-400">${T.commLabel}</span>
-                  <select id="commSelect" onchange="updateDeal()" class="mt-1 w-full h-9 px-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-                    <option value="2.5" ${state.commPct===2.5?'selected':''}>2.5% + 2.5% (5%)</option>
-                    <option value="2.0" ${state.commPct===2.0?'selected':''}>2.0% + 2.0% (4%)</option>
-                    <option value="1.5" ${state.commPct===1.5?'selected':''}>1.5% + 1.5% (3%)</option>
-                  </select>
-                </label>
-                <label class="block">
-                  <span class="text-[10px] font-bold uppercase text-slate-400">${T.tanazulLabel}</span>
-                  <input id="devFeeInput" type="number" step="10000" value="${state.devFee}" onchange="updateDeal()" class="mt-1 w-full h-9 px-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
-                </label>
-                <label class="flex items-center gap-2 pt-5 text-xs font-bold text-slate-700 cursor-pointer">
-                  <input id="notaryCheck" type="checkbox" ${state.includeNotary?'checked':''} onchange="updateDeal()" class="w-4 h-4 accent-emerald-600" />
-                  <span>${T.notaryLabel}</span>
-                </label>
-              </div>
-              <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                <span>${T.bankNote}</span>
-                <span class="font-mono" dir="ltr">EG89-0010-CLR-0481</span>
-              </div>
-            </div>
-
-            <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="bg-[#0F2347] text-white rounded-2xl p-4 flex flex-col justify-between">
-                <span class="text-[10px] font-bold uppercase text-blue-200">${T.kpi.vault}</span>
-                <div class="my-2">
-                  <div class="text-lg font-extrabold">${fmt(vaultBal)}</div>
-                  <div class="text-[11px] text-slate-300">${state.step < 3 ? (state.lang==='ar' ? `المطلوب إيداعه: ${fmt(p + cSide)}` : `To deposit: ${fmt(p + cSide)}`) : vaultSub}</div>
+          ${state.runningAuto ? `
+            <div class="rounded-2xl bg-[#0F2347] text-white px-5 py-3.5 flex items-center justify-between gap-4 shadow-md border border-emerald-400/30">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">${T.demoBannerTitle} · ${state.step}/7</div>
+                  <div class="text-sm font-bold truncate">${(getSteps()[Math.min(6, state.step)] || getSteps()[6]).title}</div>
                 </div>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white/10 w-fit">${state.step}/7</span>
               </div>
-              <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-                <span class="text-[10px] font-bold uppercase text-slate-400">${T.kpi.broker}</span>
-                <div class="my-2"><div class="text-lg font-extrabold text-slate-900">${fmt(brokerNet)}</div><div class="text-[11px] text-slate-500">${T.kpi.brokerSub}</div></div>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded w-fit ${state.step>=7?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-600'}">${state.step>=7?T.done:T.pending}</span>
+              <div class="w-32 sm:w-48 h-2 rounded-full bg-white/15 overflow-hidden shrink-0">
+                <div style="width:${Math.round((state.step / 7) * 100)}%" class="h-full bg-emerald-400 transition-all duration-300"></div>
               </div>
-              <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-                <span class="text-[10px] font-bold uppercase text-slate-400">${T.kpi.tax}</span>
-                <div class="my-2"><div class="text-lg font-extrabold text-slate-900">${fmt(totalTax)}</div><div class="text-[11px] text-slate-500">${T.kpi.taxSub}</div></div>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded w-fit ${state.step>=6?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-600'}">${state.step>=6?T.issued:T.pending}</span>
+            </div>` : state.step >= 7 ? `
+            <div class="rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                  <i data-lucide="check-circle-2" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                  <div class="text-base font-extrabold">${T.demoDoneTitle}</div>
+                  <p class="text-xs text-emerald-50 mt-0.5">${T.demoDoneSub}</p>
+                  <div class="flex flex-wrap gap-2 mt-2 text-xs font-bold">
+                    <span class="px-2 py-0.5 rounded bg-white/15">${T.kpi.seller}: ${fmt(sellerNet)}</span>
+                    ${state.brokerCount === 2
+                      ? `<span class="px-2 py-0.5 rounded bg-white/15">${state.lang==='ar'?'وسيط البائع':'Seller Broker'}: ${fmt(calc().sellerBrokerNet)}</span><span class="px-2 py-0.5 rounded bg-white/15">${state.lang==='ar'?'وسيط المشتري':'Buyer Broker'}: ${fmt(calc().buyerBrokerNet)}</span>`
+                      : `<span class="px-2 py-0.5 rounded bg-white/15">${T.kpi.broker}: ${fmt(brokerNet)}</span>`}
+                    <span class="px-2 py-0.5 rounded bg-white/15">${T.kpi.tax}: ${fmt(totalTax)}</span>
+                  </div>
+                </div>
               </div>
-              <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-                <span class="text-[10px] font-bold uppercase text-slate-400">${T.kpi.seller}</span>
-                <div class="my-2"><div class="text-lg font-extrabold text-slate-900">${fmt(sellerNet)}</div><div class="text-[11px] text-slate-500">${T.kpi.sellerSub}</div></div>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded w-fit ${state.step>=7?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-600'}">${state.step>=7?T.done:T.pending}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openEscrowDoc()" class="px-4 py-2 rounded-xl bg-white text-emerald-900 hover:bg-emerald-50 text-xs font-extrabold cursor-pointer">${T.demoOpenContract}</button>
+                <button onclick="resetDemo(); runAutoDemo();" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer">${T.demoReplay}</button>
               </div>
-            </div>
-          </section>
+            </div>` : ''}
 
-          <!-- Complete Money-Split Chart -->
-          <section class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <span class="text-xs font-extrabold text-slate-800">${T.chartTitle}</span>
-              <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
-                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>${T.kpi.seller}: ${fmt(sellerNet)}</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>${T.kpi.broker}: ${fmt(brokerNet)}</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>${T.kpi.tax}: ${fmt(totalTax)}</span>
-                ${state.devFee > 0 ? `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>${T.chartDev}: ${fmt(state.devFee)}</span>` : ''}
-                ${notaryFee > 0 ? `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>${T.chartReg}: ${fmt(notaryFee)}</span>` : ''}
-                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0F2347]"></span>${T.chartCleard}: ${fmt(khalesFee)}</span>
-              </div>
-            </div>
-            <div class="w-full h-3.5 rounded-full bg-slate-100 overflow-hidden flex gap-0.5">
-              <div style="width:${pct(sellerNet)}%" class="bg-emerald-500 h-full"></div>
-              <div style="width:${pct(brokerNet)}%" class="bg-indigo-500 h-full"></div>
-              <div style="width:${pct(totalTax)}%" class="bg-amber-500 h-full"></div>
-              ${state.devFee > 0 ? `<div style="width:${pct(state.devFee)}%" class="bg-sky-500 h-full"></div>` : ''}
-              ${notaryFee > 0 ? `<div style="width:${pct(notaryFee)}%" class="bg-rose-500 h-full"></div>` : ''}
-              <div style="width:${pct(khalesFee)}%" class="bg-[#0F2347] h-full"></div>
-            </div>
-          </section>
-
-          <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- 7-STEP CLEARING SEQUENCE AT THE TOP (VISIBLE IMMEDIATELY — ZERO SCROLLING) -->
+          <section id="clearingSequence" class="grid grid-cols-1 lg:grid-cols-12 gap-5 scroll-mt-32">
             <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
               <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <h3 class="text-sm font-extrabold text-slate-900">${T.wfTitle}</h3>
@@ -740,9 +716,9 @@
                   const done = state.step >= s.id, active = state.step + 1 === s.id;
                   const match = state.role === 'all' || state.role === s.role;
                   return `
-                    <div class="rounded-xl border px-3.5 py-3 flex items-center justify-between gap-3 ${
-                      done ? 'bg-emerald-50/50 border-emerald-200' : active ? 'bg-blue-50/60 border-blue-300' : 'bg-slate-50/60 border-slate-200/80 opacity-75'
-                    } ${!match ? 'opacity-35' : ''}">
+                    <div class="rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-3 transition-all ${
+                      done ? 'bg-emerald-50/50 border-emerald-200' : active ? 'bg-blue-50/70 border-blue-400 shadow-xs' : 'bg-slate-50/60 border-slate-200/80 opacity-75'
+                    } ${!match ? 'opacity-30' : ''}">
                       <div class="flex items-center gap-3 min-w-0">
                         <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${
                           done ? 'bg-emerald-600 text-white' : active ? 'bg-blue-600 text-white step-pulse' : 'bg-slate-200 text-slate-600'
@@ -762,32 +738,95 @@
               </div>
             </div>
 
+            <!-- Live Money KPIs + Closing Pack + Ledger -->
             <div class="lg:col-span-5 space-y-4">
-              <div class="bg-white rounded-2xl border border-slate-200 p-5">
-                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">${T.certsTitle}</h3>
-                <div class="grid grid-cols-2 gap-2.5">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-[#0F2347] text-white rounded-2xl p-4 flex flex-col justify-between">
+                  <span class="text-[10px] font-bold uppercase text-blue-200">${T.kpi.vault}</span>
+                  <div class="my-1.5">
+                    <div class="text-base sm:text-lg font-extrabold">${fmt(vaultBal)}</div>
+                    <div class="text-[11px] text-slate-300">${state.step < 3 ? (state.lang==='ar' ? `المطلوب: ${fmt(p + cSide)}` : `To deposit: ${fmt(p + cSide)}`) : vaultSub}</div>
+                  </div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white/10 w-fit">${state.step}/7</span>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+                  <span class="text-[10px] font-bold uppercase text-slate-400">${T.kpi.seller}</span>
+                  <div class="my-1.5"><div class="text-base sm:text-lg font-extrabold text-slate-900">${fmt(sellerNet)}</div><div class="text-[11px] text-slate-500">${T.kpi.sellerSub}</div></div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded w-fit ${state.step>=7?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-600'}">${state.step>=7?T.done:T.pending}</span>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+                  <span class="text-[10px] font-bold uppercase text-slate-400">${state.brokerCount===2 ? (state.lang==='ar'?'وسيطان (4%)':'2 Brokers (4%)') : T.kpi.broker}</span>
+                  <div class="my-1.5">
+                    <div class="text-base sm:text-lg font-extrabold text-slate-900">${fmt(brokerNet)}</div>
+                    <div class="text-[10.5px] text-slate-500">${state.brokerCount===2 ? (state.lang==='ar'?`بائع ${fmt(calc().sellerBrokerNet)} · مشتري ${fmt(calc().buyerBrokerNet)}`:`Seller ${fmt(calc().sellerBrokerNet)} · Buyer ${fmt(calc().buyerBrokerNet)}`) : T.kpi.brokerSub}</div>
+                  </div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded w-fit ${state.step>=7?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-600'}">${state.step>=7?T.done:T.pending}</span>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+                  <span class="text-[10px] font-bold uppercase text-slate-400">${T.kpi.tax}</span>
+                  <div class="my-1.5"><div class="text-base sm:text-lg font-extrabold text-slate-900">${fmt(totalTax)}</div><div class="text-[11px] text-slate-500">${T.kpi.taxSub}</div></div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded w-fit ${state.step>=6?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-600'}">${state.step>=6?T.issued:T.pending}</span>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 p-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">${T.certsTitle}</h3>
+                <div class="grid grid-cols-2 gap-2">
                   ${[['CLR-0481', state.step>=1, 'qr-code'], ['BRK-44912', state.step>=2, 'file-signature'], ['SA-88310', state.step>=5, 'stamp'], ['ETA-99214', state.step>=6, 'shield-check']].map(([ref, ok, ic], i) => `
-                    <div class="p-3 rounded-xl border ${ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+                    <div class="p-2.5 rounded-xl border ${ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
                       <div class="flex items-center justify-between">
-                        <i data-lucide="${ic}" class="w-4 h-4 ${ok ? 'text-emerald-600' : 'text-slate-400'}"></i>
+                        <i data-lucide="${ic}" class="w-3.5 h-3.5 ${ok ? 'text-emerald-600' : 'text-slate-400'}"></i>
                         <span class="text-[10px] font-bold uppercase ${ok ? 'text-emerald-700' : 'text-slate-400'}">${ok ? T.issued : T.pending}</span>
                       </div>
-                      <div class="text-xs font-bold text-slate-900 mt-2">${T.certs[i]}</div>
+                      <div class="text-xs font-bold text-slate-900 mt-1.5">${T.certs[i]}</div>
                       <div class="text-[10px] font-mono text-slate-500" dir="ltr">${ok ? ref : '—'}</div>
                     </div>`).join('')}
                 </div>
               </div>
-              <div class="bg-white rounded-2xl border border-slate-200 p-5">
-                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">${T.ledgerTitle}</h3>
-                <div class="space-y-2 max-h-[300px] overflow-y-auto text-xs">
-                  ${state.logs.length === 0 ? `<div class="text-slate-400 text-center py-6">${T.emptyLog}</div>` :
+
+              <div class="bg-white rounded-2xl border border-slate-200 p-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">${T.ledgerTitle}</h3>
+                <div class="space-y-1.5 max-h-[180px] overflow-y-auto text-xs">
+                  ${state.logs.length === 0 ? `<div class="text-slate-400 text-center py-4">${T.emptyLog}</div>` :
                     state.logs.map((l) => `
-                      <div class="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-2">
+                      <div class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-2">
                         <div class="text-slate-700"><strong class="text-blue-700">#${l.step}</strong> ${l.text}</div>
                         <span class="font-mono text-[10px] text-slate-400 shrink-0" dir="ltr">${l.time}</span>
                       </div>`).join('')}
                 </div>
               </div>
+            </div>
+          </section>
+
+          <!-- Deal Parameters (Price, 1 vs 2 Brokers, Assignment Fee & Registry) -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">${T.unitPill}</span>
+                <span class="text-xs text-slate-500 ms-2">${T.unitMeta}</span>
+              </div>
+              <span class="text-[11px] text-slate-500">${T.bankNote} · <span class="font-mono" dir="ltr">EG89-0010-CLR-0481</span></span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <label class="block">
+                <span class="text-[10px] font-bold uppercase text-slate-400">${T.priceLabel}</span>
+                <input id="priceInput" type="number" step="100000" value="${state.price}" onchange="updateDeal()" class="mt-1 w-full h-9 px-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
+              </label>
+              <label class="block">
+                <span class="text-[10px] font-bold uppercase text-slate-400">${T.brokerModeLabel}</span>
+                <select id="brokerCountSelect" onchange="updateDeal()" class="mt-1 w-full h-9 px-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                  <option value="2" ${state.brokerCount===2?'selected':''}>${T.twoBrokers}</option>
+                  <option value="1" ${state.brokerCount===1?'selected':''}>${T.oneBroker}</option>
+                </select>
+              </label>
+              <label class="block">
+                <span class="text-[10px] font-bold uppercase text-slate-400">${T.tanazulLabel}</span>
+                <input id="devFeeInput" type="number" step="10000" value="${state.devFee}" onchange="updateDeal()" class="mt-1 w-full h-9 px-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
+              </label>
+              <label class="flex items-center gap-2 pt-5 text-xs font-bold text-slate-700 cursor-pointer">
+                <input id="notaryCheck" type="checkbox" ${state.includeNotary?'checked':''} onchange="updateDeal()" class="w-4 h-4 accent-emerald-600" />
+                <span>${T.notaryLabel}</span>
+              </label>
             </div>
           </section>
         </main>`;
@@ -897,7 +936,7 @@
               <table class="w-full border border-slate-200 rounded-xl overflow-hidden text-xs">
                 <tbody class="divide-y divide-slate-200">
                   <tr class="bg-slate-50"><td class="px-3.5 py-2 font-bold">${T.priceLabel}</td><td class="px-3.5 py-2 text-end font-extrabold">${fmt(p)}</td></tr>
-                  <tr><td class="px-3.5 py-2">${T.commLabel} (${state.commPct}% + ${state.commPct}%)</td><td class="px-3.5 py-2 text-end font-bold">${fmt(cTotal)}</td></tr>
+                  <tr><td class="px-3.5 py-2">${T.commLabel} (${state.brokerCount===2 ? '2 Brokers: 2.5% Seller + 1.5% Buyer' : '1 Broker: 2.5% Seller + 1.5% Buyer'} = 4%)</td><td class="px-3.5 py-2 text-end font-bold">${fmt(cTotal)}</td></tr>
                   <tr><td class="px-3.5 py-2">${T.kpi.tax} — 2.5% (${fmt(saleTax)}) + 5% (${fmt(brokerTax)})</td><td class="px-3.5 py-2 text-end font-bold text-amber-700">${fmt(totalTax)}</td></tr>
                   <tr><td class="px-3.5 py-2">${T.chartDev}</td><td class="px-3.5 py-2 text-end font-bold">${fmt(state.devFee)}</td></tr>
                   <tr><td class="px-3.5 py-2">${T.chartReg}</td><td class="px-3.5 py-2 text-end font-bold">${fmt(notaryFee)}</td></tr>
