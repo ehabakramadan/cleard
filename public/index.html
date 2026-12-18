@@ -29,6 +29,10 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openRegModal('buyer')" id="regBtn" class="px-3 py-1.5 rounded-lg bg-white text-[#0F2347] hover:bg-emerald-50 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs">
+          <i data-lucide="user-plus" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span id="regLabel"></span>
+        </button>
         <button onclick="toggleLang()" id="langBtn" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20 cursor-pointer transition-colors">
           العربية
         </button>
@@ -96,6 +100,9 @@
       <div id="kpiGrid" class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
     </section>
 
+    <!-- Visual Money-Flow Breakdown Chart -->
+    <section id="splitChart" class="bg-white rounded-2xl border border-slate-200 p-4"></section>
+
     <!-- Interactive 7-Step Flow + Certificates & Feed -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
@@ -126,11 +133,51 @@
     <section id="moreDetails" class="bg-white rounded-2xl border border-slate-200 overflow-hidden"></section>
   </main>
 
+  <!-- Registration & KYC Onboarding Modal -->
+  <div id="regModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeRegModal()">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+      <div class="bg-[#0F2347] text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div>
+          <div id="regModalTitle" class="text-base font-extrabold"></div>
+          <div id="regModalSub" class="text-[11px] text-slate-300 mt-0.5"></div>
+        </div>
+        <button onclick="closeRegModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div id="regTabs" class="grid grid-cols-4 gap-1.5 p-1 rounded-xl bg-slate-100"></div>
+        <form id="regForm" onsubmit="submitReg(event)" class="space-y-3"></form>
+        <div id="regSuccess" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-center space-y-1.5"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const I18N = {
       en: {
         dir: 'ltr',
         langToggle: 'العربية',
+        register: 'Register',
+        regTitle: 'Join khales. — Verified Onboarding',
+        regSub: 'Instant digital KYC & bank-ready account setup',
+        regRoles: [
+          ['buyer', 'Buyer'],
+          ['seller', 'Seller'],
+          ['broker', 'Broker'],
+          ['developer', 'Developer'],
+        ],
+        regFields: {
+          buyer: [['Full Name', 'e.g. Ahmed Hassan'], ['National ID / Passport', '14-digit National ID'], ['Mobile Number', '+20 10 ...'], ['Refund / Bank IBAN', 'EG...']],
+          seller: [['Owner Full Name', 'e.g. Mohamed Ali'], ['National ID', '14-digit National ID'], ['Project & Unit Code', 'e.g. Veranda · GA01-001'], ['Receiving Bank IBAN', 'EG...']],
+          broker: [['Broker / Agency Name', 'e.g. Prime Realty Egypt'], ['Tax Card & Brokerage Reg. No.', 'Tax / License ID'], ['Mobile Number', '+20 10 ...'], ['Commission Bank IBAN', 'EG...']],
+          developer: [['Developer Company Name', 'e.g. Selena Development'], ['Commercial Register No.', 'CR #'], ['Authorized Signatory', 'Full Name'], ['Transfer Fee IBAN', 'EG...']],
+        },
+        regSubmit: 'Submit & Verify Identity',
+        regDoneTitle: 'Account Verified & Ready',
+        regDoneDesc: (role, id) => `Your ${role} profile (${id}) is verified and linked to the khales. clearing rail.`,
+        chartTitle: 'Visual Money Breakdown (Live)',
+        chartKhales: 'khales. (0.25%)',
         brandHtml: 'khales<span class="text-emerald-400">.</span>',
         protoBadge: 'Resale Escrow Rail',
         reset: 'Reset',
@@ -229,6 +276,26 @@
       ar: {
         dir: 'rtl',
         langToggle: 'EN',
+        register: 'تسجيل',
+        regTitle: 'انضم إلى «خالص.» — تسجيل موثّق',
+        regSub: 'التحقق الرقمي من الهوية وربط الحساب البنكي فوراً',
+        regRoles: [
+          ['buyer', 'مشتري'],
+          ['seller', 'بائع'],
+          ['broker', 'وسيط'],
+          ['developer', 'مطور'],
+        ],
+        regFields: {
+          buyer: [['الاسم بالكامل', 'مثال: أحمد حسن'], ['الرقم القومي / جواز السفر', '14 رقم'], ['رقم الموبايل', '010...'], ['رقم الحساب البنكي (IBAN)', 'EG...']],
+          seller: [['اسم المالك بالكامل', 'مثال: محمد علي'], ['الرقم القومي', '14 رقم'], ['المشروع وكود الوحدة', 'مثال: فيراندا · GA01-001'], ['حساب استلام الثمن (IBAN)', 'EG...']],
+          broker: [['اسم الوسيط / الشركة', 'مثال: برايم للعقارات'], ['البطاقة الضريبية / سجل الوساطة', 'رقم التسجيل'], ['رقم الموبايل', '010...'], ['حساب استلام العمولة (IBAN)', 'EG...']],
+          developer: [['اسم شركة التطوير', 'مثال: سيلينا للتطوير العقاري'], ['رقم السجل التجاري', 'السجل التجاري'], ['المفوض بالتوقيع', 'الاسم بالكامل'], ['حساب رسوم التنازل (IBAN)', 'EG...']],
+        },
+        regSubmit: 'تسجيل وتوثيق الهوية',
+        regDoneTitle: 'تم توثيق الحساب بنجاح',
+        regDoneDesc: (role, id) => `حسابك كـ (${role}) برقم (${id}) جاهز الآن للتعامل عبر منصة خالص.`,
+        chartTitle: 'توزيع أموال الصفقة (تحديث مباشر)',
+        chartKhales: 'خالص (0.25%)',
         brandHtml: 'خالص<span class="text-emerald-400">.</span>',
         protoBadge: 'منصة ضمان الريسيل',
         reset: 'إعادة',
@@ -334,6 +401,9 @@
       commPct: 2.5,
       showWho: false,
       showDna: false,
+      regOpen: false,
+      regTab: 'buyer',
+      regSubmitted: false,
       logs: [],
       runningAuto: false,
     };
@@ -349,6 +419,10 @@
     }
     function toggleWho() { state.showWho = !state.showWho; render(); }
     function toggleDna() { state.showDna = !state.showDna; render(); }
+    function openRegModal(tab) { state.regOpen = true; state.regTab = tab || 'buyer'; state.regSubmitted = false; render(); }
+    function closeRegModal() { state.regOpen = false; render(); }
+    function setRegTab(tab) { state.regTab = tab; state.regSubmitted = false; render(); }
+    function submitReg(e) { e.preventDefault(); state.regSubmitted = true; render(); }
 
     function getSteps() {
       const p = state.price, c = p * (state.commPct / 100), cTotal = c * 2;
@@ -411,6 +485,7 @@
 
       document.getElementById('brandMark').innerHTML = T.brandHtml;
       document.getElementById('protoBadge').textContent = T.protoBadge;
+      document.getElementById('regLabel').textContent = T.register;
       document.getElementById('langBtn').textContent = T.langToggle;
       document.getElementById('resetLabel').textContent = T.reset;
       document.getElementById('autoLabel').textContent = T.runDemo;
@@ -554,6 +629,61 @@
           </div>
           <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded w-fit ${sSt[1]}">${sSt[0]}</span>
         </div>`;
+
+      // Visual Money-Split Chart
+      const khalesFee = Math.min(75000, Math.max(12500, p * 0.0025));
+      const totalFlow = sellerNet + brokerNet + totalTax + khalesFee;
+      const pct = (v) => Math.max(2, (v / totalFlow) * 100).toFixed(1);
+      document.getElementById('splitChart').innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+          <span class="text-xs font-extrabold text-slate-800">${T.chartTitle}</span>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>${T.kpi.seller}: ${fmt(sellerNet)}</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>${T.kpi.broker}: ${fmt(brokerNet)}</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>${T.kpi.tax}: ${fmt(totalTax)}</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0F2347]"></span>${T.chartKhales}: ${fmt(khalesFee)}</span>
+          </div>
+        </div>
+        <div class="w-full h-3.5 rounded-full bg-slate-100 overflow-hidden flex gap-0.5">
+          <div style="width:${pct(sellerNet)}%" class="bg-emerald-500 h-full transition-all duration-300"></div>
+          <div style="width:${pct(brokerNet)}%" class="bg-indigo-500 h-full transition-all duration-300"></div>
+          <div style="width:${pct(totalTax)}%" class="bg-amber-500 h-full transition-all duration-300"></div>
+          <div style="width:${pct(khalesFee)}%" class="bg-[#0F2347] h-full transition-all duration-300"></div>
+        </div>`;
+
+      // Registration Modal
+      const rm = document.getElementById('regModal');
+      if (state.regOpen) {
+        rm.classList.remove('hidden');
+        document.getElementById('regModalTitle').textContent = T.regTitle;
+        document.getElementById('regModalSub').textContent = T.regSub;
+        document.getElementById('regTabs').innerHTML = T.regRoles.map(([id, lbl]) => `
+          <button type="button" onclick="setRegTab('${id}')" class="py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+            state.regTab === id ? 'bg-[#0F2347] text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+          }">${lbl}</button>`).join('');
+        const formEl = document.getElementById('regForm');
+        const okEl = document.getElementById('regSuccess');
+        if (state.regSubmitted) {
+          formEl.classList.add('hidden');
+          okEl.classList.remove('hidden');
+          const rLabel = (T.regRoles.find((x) => x[0] === state.regTab) || ['', state.regTab])[1];
+          okEl.innerHTML = `
+            <i data-lucide="check-circle-2" class="w-8 h-8 text-emerald-600 mx-auto"></i>
+            <div class="text-sm font-extrabold text-emerald-900">${T.regDoneTitle}</div>
+            <p class="text-xs text-emerald-800">${T.regDoneDesc(rLabel, 'KHL-KYC-' + Math.floor(10000 + Math.random() * 89999))}</p>`;
+        } else {
+          formEl.classList.remove('hidden');
+          okEl.classList.add('hidden');
+          formEl.innerHTML = T.regFields[state.regTab].map(([lbl, ph]) => `
+            <label class="block">
+              <span class="text-[11px] font-bold text-slate-600">${lbl}</span>
+              <input required type="text" placeholder="${ph}" class="mt-1 w-full h-9 px-3 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-emerald-600" />
+            </label>`).join('') + `
+            <button type="submit" class="w-full h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer transition-colors mt-1">${T.regSubmit}</button>`;
+        }
+      } else {
+        rm.classList.add('hidden');
+      }
 
       // Steps
       document.getElementById('wfTitle').textContent = T.wfTitle;
