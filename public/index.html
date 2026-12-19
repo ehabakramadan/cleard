@@ -7,9 +7,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap');
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; }
-    html[dir="rtl"] body { font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.75; }
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #F8FAFC; color: #0F172A; }
+    html[dir="rtl"] body { font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.75; }
     html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4 { line-height: 1.65 !important; letter-spacing: 0 !important; }
     .step-pulse { animation: pulse-ring 2s infinite; }
     @keyframes pulse-ring {
@@ -73,26 +73,26 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- Sovereign Top Navigation -->
-  <header class="bg-[#0F2347] text-white border-b border-white/10 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <button onclick="setTab('overview')" class="flex items-center gap-3 cursor-pointer text-left">
-        <span id="brandMark" class="text-2xl sm:text-[28px] font-extrabold tracking-[-0.04em] leading-none text-white select-none">cleard<span class="text-emerald-400">.</span></span>
-        <span id="brandSub" class="hidden lg:inline-block text-[11px] text-slate-300 border-s border-white/20 ps-3"></span>
+  <!-- Crisp Architectural Header (Preserves Blue & Green cleard. Logo) -->
+  <header class="bg-white/90 backdrop-blur-md text-[#0F2347] border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+      <button onclick="setTab('overview')" class="flex items-center gap-3 cursor-pointer text-start">
+        <span id="brandMark" class="text-2xl sm:text-[28px] font-extrabold tracking-[-0.04em] leading-none text-[#0F2347] select-none">cleard<span class="text-emerald-500">.</span></span>
+        <span id="brandSub" class="hidden lg:inline-block text-[11px] font-medium text-slate-500 border-s border-slate-200 ps-3"></span>
       </button>
 
-      <!-- Main 4-Tab Navigation -->
-      <nav id="mainNav" class="hidden md:flex items-center gap-1 bg-white/8 p-1 rounded-xl border border-white/10"></nav>
+      <!-- Desktop Navigation -->
+      <nav id="mainNav" class="hidden md:flex items-center gap-1 bg-slate-100/90 p-1 rounded-full border border-slate-200/80"></nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="toggleLang()" id="langBtn" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20 cursor-pointer transition-colors">
+        <button onclick="toggleLang()" id="langBtn" class="px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-[#0F2347] text-xs font-bold border border-slate-200 cursor-pointer transition-colors">
           العربية
         </button>
-        <button onclick="setTab('onboarding')" id="hdrCta" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer transition-colors shadow-sm"></button>
+        <button onclick="setTab('onboarding')" id="hdrCta" class="px-4 py-2 rounded-full bg-[#0F2347] hover:bg-emerald-600 text-white text-xs font-extrabold cursor-pointer transition-colors shadow-xs"></button>
       </div>
     </div>
-    <!-- Mobile Tabs -->
-    <div id="mobileNav" class="md:hidden px-4 pb-2.5 flex items-center gap-1.5 overflow-x-auto"></div>
+    <!-- Mobile Nav -->
+    <div id="mobileNav" class="md:hidden px-4 pb-3 flex items-center gap-1.5 overflow-x-auto"></div>
   </header>
 
   <!-- Dynamic Page Container -->
@@ -109,7 +109,7 @@
       en: {
         dir: 'ltr',
         langBtn: 'العربية',
-        brandHtml: 'cleard<span class="text-emerald-400">.</span>',
+        brandHtml: 'cleard<span class="text-emerald-500">.</span>',
         brandSub: "Egypt's Real Estate Resale Escrow & Clearing Rail",
         hdrCta: 'Register / Verify',
         tabs: [
@@ -119,7 +119,7 @@
         ],
         // Overview
         ovPill: "Egypt's First Bank-Protected Resale Clearing Platform",
-        ovH1: 'Every resale in Egypt — <span class="text-emerald-400">verified, paid, and tax-cleared in one place.</span>',
+        ovH1: 'Every resale in Egypt — <span class="text-emerald-600">verified, paid, and tax-cleared in one place.</span>',
         ovSub: 'cleard. coordinates the Buyer, Seller, Broker, Developer, Bank, and Tax Authority around one bank-held payment, so nobody loses money, commission, or ownership. We never list or match deals: we clear them.',
         ovBtn1: 'Watch How It Works',
         ovBtn2: 'Register or Verify a Unit',
@@ -348,7 +348,7 @@
       ar: {
         dir: 'rtl',
         langBtn: 'EN',
-        brandHtml: 'كليرد<span class="text-emerald-400">.</span>',
+        brandHtml: 'كليرد<span class="text-emerald-500">.</span>',
         brandSub: 'منصة مصر الآمنة لضمان وتسوية إعادة بيع العقارات',
         hdrCta: 'تسجيل / توثيق وحدة',
         tabs: [
@@ -357,7 +357,7 @@
           ['fees', 'الرسوم ونموذج العمل', 'pie-chart'],
         ],
         ovPill: 'أول منصة مصرية محمية بنكياً لتسوية إعادة بيع العقارات',
-        ovH1: 'كل عملية ريسيل في مصر — <span class="text-emerald-400">موثّقة، مضمونة، ومُسدَّدة الضرائب في مكان واحد.</span>',
+        ovH1: 'كل عملية ريسيل في مصر — <span class="text-emerald-600">موثّقة، مضمونة، ومُسدَّدة الضرائب في مكان واحد.</span>',
         ovSub: 'كليرد. بتنسّق بين المشتري والبائع والوسيط والمطور والبنك ومصلحة الضرائب حوالين فلوس محجوزة في البنك، عشان الكل ياخد حقه بدون أي مخاطرة. إحنا مبنعرضش ولا بنطابق، إحنا بنقفّل العملية.',
         ovBtn1: 'شوف الفكرة في فيديو',
         ovBtn2: 'سجّل حساب أو وثّق وحدة',
@@ -702,90 +702,122 @@
     }
 
     function renderOverview(T) {
+      const X = T.ovx;
       return `
-        <section class="bg-gradient-to-b from-[#0F2347] via-[#132C58] to-[#0F2347] text-white">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
-            <div class="max-w-3xl space-y-4">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                ${T.ovPill}
-              </div>
-              <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">${T.ovH1}</h1>
-              <p class="text-sm sm:text-base text-slate-200 max-w-2xl">${T.ovSub}</p>
-              <div class="flex flex-wrap items-center gap-3 pt-2">
-                <button onclick="goVideo()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-lg transition-colors">
-                  <i data-lucide="play-circle" class="w-4 h-4"></i>
-                  <span>${T.ovBtn1}</span>
-                </button>
-                <button onclick="setTab('onboarding')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors">
-                  <i data-lucide="user-check" class="w-4 h-4 text-emerald-300"></i>
-                  <span>${T.ovBtn2}</span>
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <div class="text-lg sm:text-xl font-extrabold text-emerald-300 mb-5">${T.ovFlowTitle}</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                ${T.ovFlow.map(([ic, title, desc]) => `
-                  <div class="rounded-3xl bg-white/8 border border-white/15 p-7 sm:p-8 space-y-4">
-                    <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center">
-                      <i data-lucide="${ic}" class="w-8 h-8 text-emerald-300"></i>
-                    </div>
-                    <div class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">${title}</div>
-                    <p class="text-lg text-slate-200 leading-relaxed">${desc}</p>
-                  </div>`).join('')}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-5">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${T.ovWhoTitle}</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            ${T.ovWho.map(([ic, title, desc]) => `
-              <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs space-y-3">
-                <div class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center">
-                  <i data-lucide="${ic}" class="w-7 h-7 text-emerald-600"></i>
+        <!-- Original Asymmetric Light Hero + Deep Navy Escrow Ledger Card -->
+        <section class="relative overflow-hidden bg-white border-b border-slate-200/80" style="background-image: radial-gradient(720px 340px at 15% 0%, rgba(16,185,129,0.08), transparent 70%), radial-gradient(640px 320px at 90% 15%, rgba(15,35,71,0.06), transparent 70%);">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>${T.ovPill}</span>
                 </div>
-                <div class="text-xl font-extrabold text-slate-900">${title}</div>
-                <p class="text-base text-slate-600 leading-relaxed">${desc}</p>
-              </div>`).join('')}
+                <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F2347]">${T.ovH1}</h1>
+                <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">${T.ovSub}</p>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <button onclick="goVideo()" class="px-6 py-3.5 rounded-full bg-[#0F2347] hover:bg-[#193566] text-white text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-md transition-colors">
+                    <i data-lucide="play-circle" class="w-4 h-4 text-emerald-400"></i>
+                    <span>${T.ovBtn1}</span>
+                  </button>
+                  <button onclick="setTab('onboarding')" class="px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#0F2347] border border-slate-300 text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors">
+                    <i data-lucide="user-check" class="w-4 h-4 text-emerald-600"></i>
+                    <span>${T.ovBtn2}</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Signature Deep Navy Escrow Blueprint Card -->
+              <div class="lg:col-span-5">
+                <div class="rounded-[28px] bg-[#0F2347] text-white p-6 sm:p-7 shadow-2xl border border-slate-800 space-y-5">
+                  <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                    <div class="text-xl font-extrabold tracking-[-0.04em]" dir="ltr">cleard<span class="text-emerald-400">.</span></div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                      <span>${state.lang === 'ar' ? 'حساب ضمان بنكي مرخص' : 'Licensed Bank Escrow'}</span>
+                    </span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3.5">
+                    ${X.stats.map(([n, l], i) => `
+                      <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-4 space-y-1.5">
+                        <div class="text-2xl sm:text-3xl font-extrabold ${i % 2 === 0 ? 'text-emerald-400' : 'text-white'}" dir="ltr">${n}</div>
+                        <div class="text-xs text-slate-300 leading-snug">${l}</div>
+                      </div>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section class="bg-white border-t border-slate-200">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
-            <div class="max-w-2xl space-y-2">
-              <h2 class="text-2xl font-extrabold text-slate-900">${T.ovStagesTitle}</h2>
-              <p class="text-sm text-slate-600">${T.ovStagesSub}</p>
+        <!-- Large Numbered Bento Summary Cards (4 Steps) -->
+        <section class="bg-[#F8FAFC] border-b border-slate-200/80">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-10">
+            <div class="space-y-2 max-w-2xl">
+              <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-emerald-600">01 — 04</div>
+              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#0F2347]">${T.ovFlowTitle}</h2>
             </div>
-            <ol class="relative space-y-4 border-s-2 border-emerald-200 ps-6">
-              ${T.ovStages.map(([ic, n, title, actor, desc, money, doc]) => `
-                <li class="relative">
-                  <span class="absolute -start-[39px] top-4 w-8 h-8 rounded-full bg-[#0F2347] text-emerald-300 text-sm font-extrabold flex items-center justify-center ring-4 ring-white">${n}</span>
-                  <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-                    <div class="lg:col-span-5 flex items-start gap-3">
-                      <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
-                        <i data-lucide="${ic}" class="w-5 h-5 text-emerald-600"></i>
-                      </div>
-                      <div>
-                        <div class="text-base font-extrabold text-slate-900">${title}</div>
-                        <span class="inline-block mt-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#0F2347] text-white">${actor}</span>
-                      </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${T.ovFlow.map(([ic, title, desc], i) => `
+                <div class="rounded-[28px] bg-white border border-slate-200/90 p-8 sm:p-10 space-y-5 shadow-2xs hover:border-emerald-300 transition-colors">
+                  <div class="flex items-center justify-between">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center">
+                      <i data-lucide="${ic}" class="w-7 h-7 text-emerald-600"></i>
                     </div>
-                    <p class="lg:col-span-4 text-sm text-slate-600 leading-relaxed">${desc}</p>
-                    <div class="lg:col-span-3 space-y-1.5 text-xs">
-                      <div class="flex items-center gap-1.5 text-slate-700"><i data-lucide="banknote" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i><span><strong>${T.ovMoney}:</strong> ${money}</span></div>
-                      <div class="flex items-center gap-1.5 text-slate-700"><i data-lucide="file-check-2" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i><span><strong>${T.ovDoc}:</strong> ${doc}</span></div>
+                    <span class="text-4xl font-extrabold tracking-tight text-slate-200" dir="ltr">0${i + 1}</span>
+                  </div>
+                  <div class="text-2xl sm:text-3xl font-extrabold text-[#0F2347] leading-tight">${title}</div>
+                  <p class="text-lg text-slate-600 leading-relaxed">${desc}</p>
+                </div>`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- Asymmetric 2+3 Bento Grid: Built for Every Party -->
+        <section class="bg-white border-b border-slate-200/80">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-10">
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#0F2347]">${T.ovWhoTitle}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+              ${T.ovWho.map(([ic, title, desc], i) => `
+                <div class="${i < 2 ? 'md:col-span-3 bg-[#F8FAFC]' : 'md:col-span-2 bg-white'} rounded-[26px] border border-slate-200/90 p-7 space-y-4 shadow-2xs">
+                  <div class="w-12 h-12 rounded-2xl ${i < 2 ? 'bg-[#0F2347] text-emerald-400' : 'bg-emerald-50 text-emerald-600 border border-emerald-200'} flex items-center justify-center">
+                    <i data-lucide="${ic}" class="w-6 h-6"></i>
+                  </div>
+                  <div class="text-xl sm:text-2xl font-extrabold text-[#0F2347]">${title}</div>
+                  <p class="text-base text-slate-600 leading-relaxed">${desc}</p>
+                </div>`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- Unified Banking Ledger: 7 Stages -->
+        <section class="bg-[#F8FAFC] border-b border-slate-200/80">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div class="max-w-2xl space-y-2">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#0F2347]">${T.ovStagesTitle}</h2>
+                <p class="text-base text-slate-600">${T.ovStagesSub}</p>
+              </div>
+              <button onclick="goVideo()" class="px-5 py-3 rounded-full bg-[#0F2347] hover:bg-[#193566] text-white text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shrink-0 transition-colors">
+                <i data-lucide="play-circle" class="w-4 h-4 text-emerald-400"></i><span>${T.ovTryBtn}</span>
+              </button>
+            </div>
+            <div class="rounded-[28px] border border-slate-200 bg-white divide-y divide-slate-100 overflow-hidden shadow-2xs">
+              ${T.ovStages.map(([ic, n, title, actor, desc, money, doc]) => `
+                <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center hover:bg-slate-50/70 transition-colors">
+                  <div class="lg:col-span-5 flex items-center gap-4">
+                    <span class="w-10 h-10 rounded-full bg-[#0F2347] text-emerald-400 text-sm font-extrabold flex items-center justify-center shrink-0" dir="ltr">0${n}</span>
+                    <div>
+                      <div class="text-base font-extrabold text-[#0F2347]">${title}</div>
+                      <span class="inline-block mt-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${actor}</span>
                     </div>
                   </div>
-                </li>`).join('')}
-            </ol>
-            <div>
-              <button onclick="goVideo()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-lg transition-colors">
-                <i data-lucide="play-circle" class="w-4 h-4"></i><span>${T.ovTryBtn}</span>
-              </button>
+                  <p class="lg:col-span-4 text-sm text-slate-600 leading-relaxed">${desc}</p>
+                  <div class="lg:col-span-3 space-y-1.5 text-xs">
+                    <div class="flex items-center gap-1.5 text-slate-700"><i data-lucide="banknote" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i><span><strong>${T.ovMoney}:</strong> ${money}</span></div>
+                    <div class="flex items-center gap-1.5 text-slate-700"><i data-lucide="file-check-2" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i><span><strong>${T.ovDoc}:</strong> ${doc}</span></div>
+                  </div>
+                </div>`).join('')}
             </div>
           </div>
         </section>${renderOverviewExtra(T)}`;
@@ -805,108 +837,122 @@
 
     function renderOverviewExtra(T) {
       const X = T.ovx;
-      const side = (tag, title, pts, btn, role, ic) => `
-        <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-2xs space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-[#0F2347] text-emerald-300 flex items-center justify-center"><i data-lucide="${ic}" class="w-6 h-6"></i></div>
-            <span class="text-sm font-extrabold text-emerald-700">${tag}</span>
-          </div>
-          <h3 class="text-xl font-extrabold text-slate-900">${title}</h3>
-          <ul class="space-y-2.5">${pts.map((t) => `<li class="flex items-start gap-2.5 text-base text-slate-700"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i><span>${t}</span></li>`).join('')}</ul>
-          <button onclick="goRole('${role}')" class="px-5 py-3 rounded-xl bg-[#0F2347] hover:bg-[#193566] text-white text-sm font-extrabold cursor-pointer transition-colors">${btn}</button>
-        </div>`;
       return `
-        <section class="bg-[#0F2347] text-white">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-6">
-            ${X.stats.map(([n, l]) => `<div class="text-center px-2"><div class="text-3xl sm:text-4xl font-extrabold text-emerald-400 text-center" dir="ltr">${n}</div><div class="text-sm sm:text-base text-slate-200 mt-1 text-center">${l}</div></div>`).join('')}
-          </div>
-        </section>
-
-        <section class="bg-slate-50">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${X.sidesTitle}</h2>
+        <!-- Editorial High-Contrast Protection Split: Seller (White) vs Buyer (Deep Navy) -->
+        <section class="bg-white border-b border-slate-200/80">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-10">
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#0F2347]">${X.sidesTitle}</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              ${side(X.sellerTag, X.sellerTitle, X.sellerPts, X.sellerBtn, 'seller', 'wallet')}
-              ${side(X.buyerTag, X.buyerTitle, X.buyerPts, X.buyerBtn, 'buyer', 'shopping-bag')}
+              <div class="rounded-[28px] border border-slate-200 bg-[#F8FAFC] p-8 sm:p-10 space-y-5 flex flex-col justify-between">
+                <div class="space-y-4">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-extrabold text-emerald-700">
+                    <i data-lucide="wallet" class="w-4 h-4"></i><span>${X.sellerTag}</span>
+                  </div>
+                  <h3 class="text-2xl font-extrabold text-[#0F2347]">${X.sellerTitle}</h3>
+                  <ul class="space-y-3">${X.sellerPts.map((t) => `<li class="flex items-start gap-2.5 text-base text-slate-700"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i><span>${t}</span></li>`).join('')}</ul>
+                </div>
+                <div class="pt-2"><button onclick="goRole('seller')" class="px-6 py-3 rounded-full bg-[#0F2347] hover:bg-[#193566] text-white text-sm font-extrabold cursor-pointer transition-colors">${X.sellerBtn}</button></div>
+              </div>
+
+              <div class="rounded-[28px] bg-[#0F2347] text-white p-8 sm:p-10 shadow-xl space-y-5 flex flex-col justify-between">
+                <div class="space-y-4">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-extrabold text-emerald-300">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i><span>${X.buyerTag}</span>
+                  </div>
+                  <h3 class="text-2xl font-extrabold text-white">${X.buyerTitle}</h3>
+                  <ul class="space-y-3">${X.buyerPts.map((t) => `<li class="flex items-start gap-2.5 text-base text-slate-200"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i><span>${t}</span></li>`).join('')}</ul>
+                </div>
+                <div class="pt-2"><button onclick="goRole('buyer')" class="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold cursor-pointer transition-colors">${X.buyerBtn}</button></div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section class="bg-white">
-          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${X.cmpTitle}</h2>
-            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+        <!-- Clean Comparison Ledger -->
+        <section class="bg-[#F8FAFC] border-b border-slate-200/80">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#0F2347]">${X.cmpTitle}</h2>
+            <div class="overflow-x-auto rounded-[24px] border border-slate-200 bg-white shadow-2xs">
               <table class="w-full text-sm sm:text-base">
-                <thead><tr>${X.cmpHead.map((h, i) => `<th class="px-4 py-3 text-start font-extrabold ${i === 2 ? 'bg-emerald-600 text-white' : i === 1 ? 'bg-slate-100 text-slate-700' : 'bg-white'}">${h}</th>`).join('')}</tr></thead>
+                <thead><tr>${X.cmpHead.map((h, i) => `<th class="px-5 py-4 text-start font-extrabold ${i === 2 ? 'bg-[#0F2347] text-emerald-400' : i === 1 ? 'bg-slate-100 text-slate-600' : 'bg-white text-[#0F2347]'}">${h}</th>`).join('')}</tr></thead>
                 <tbody class="divide-y divide-slate-100">
-                  ${X.cmpRows.map(([a, b, c]) => `<tr><td class="px-4 py-3.5 font-bold text-slate-900">${a}</td><td class="px-4 py-3.5 text-slate-600">${b}</td><td class="px-4 py-3.5 font-bold text-emerald-800 bg-emerald-50/70">${c}</td></tr>`).join('')}
+                  ${X.cmpRows.map(([a, b, c]) => `<tr><td class="px-5 py-4 font-bold text-[#0F2347]">${a}</td><td class="px-5 py-4 text-slate-500">${b}</td><td class="px-5 py-4 font-bold text-emerald-800 bg-emerald-50/50">${c}</td></tr>`).join('')}
                 </tbody>
               </table>
             </div>
           </div>
         </section>
 
-        <section class="bg-slate-50">
-          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6">
+        <!-- Worked EGP Example + Governance Standards -->
+        <section class="bg-white border-b border-slate-200/80">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-6">
             <div class="space-y-2">
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${X.exTitle}</h2>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#0F2347]">${X.exTitle}</h2>
               <p class="text-sm sm:text-base text-slate-600">${X.exSub}</p>
             </div>
-            <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-              ${X.exRows.map(([a, b, c], i) => `<div class="grid grid-cols-12 gap-3 px-5 py-4 items-center ${i % 2 ? 'bg-slate-50/60' : ''}"><div class="col-span-12 sm:col-span-4 font-bold text-slate-900">${a}</div><div class="col-span-6 sm:col-span-3 text-lg font-extrabold text-emerald-700">${b}</div><div class="col-span-6 sm:col-span-5 text-sm text-slate-500">${c}</div></div>`).join('')}
+            <div class="rounded-[24px] border border-slate-200 bg-[#F8FAFC] divide-y divide-slate-200/70 overflow-hidden">
+              ${X.exRows.map(([a, b, c]) => `<div class="grid grid-cols-12 gap-3 px-6 py-4 items-center bg-white hover:bg-slate-50/60"><div class="col-span-12 sm:col-span-4 font-bold text-[#0F2347]">${a}</div><div class="col-span-6 sm:col-span-3 text-lg font-extrabold text-emerald-700">${b}</div><div class="col-span-6 sm:col-span-5 text-sm text-slate-500">${c}</div></div>`).join('')}
             </div>
           </div>
         </section>
 
-        <section class="bg-white">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${X.stdTitle}</h2>
+        <section class="bg-[#F8FAFC] border-b border-slate-200/80">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#0F2347]">${X.stdTitle}</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              ${X.std.map(([ic, t, d]) => `<div class="rounded-2xl border border-slate-200 p-6 space-y-3"><div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center"><i data-lucide="${ic}" class="w-6 h-6 text-emerald-600"></i></div><div class="text-lg font-extrabold text-slate-900">${t}</div><p class="text-base text-slate-600">${d}</p></div>`).join('')}
+              ${X.std.map(([ic, t, d]) => `<div class="rounded-[24px] bg-white border border-slate-200 p-6 space-y-3 shadow-2xs"><div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center"><i data-lucide="${ic}" class="w-5 h-5 text-emerald-600"></i></div><div class="text-lg font-extrabold text-[#0F2347]">${t}</div><p class="text-sm text-slate-600 leading-relaxed">${d}</p></div>`).join('')}
             </div>
           </div>
         </section>
 
-        <section class="bg-slate-50">
-          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${X.calcTitle}</h2>
-            <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 space-y-5">
-              <label class="block max-w-sm">
-                <span class="text-sm font-bold text-slate-600">${X.calcLabel}</span>
-                <input id="calcPrice" type="number" min="0" step="100000" value="10000000" oninput="calcUpdate()" class="mt-1.5 w-full h-12 px-4 rounded-xl border border-slate-300 text-lg font-extrabold" />
-              </label>
-              <label class="block max-w-sm">
-                <span class="text-sm font-bold text-slate-600">${X.calcMode}</span>
-                <select id="calcMode" onchange="calcUpdate()" class="mt-1.5 w-full h-12 px-3 rounded-xl border border-slate-300 text-base font-bold bg-white"><option value="broker">${X.calcWith}</option><option value="none">${X.calcWithout}</option></select>
-              </label>
+        <!-- Settlement Calculator -->
+        <section class="bg-white border-b border-slate-200/80">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#0F2347]">${X.calcTitle}</h2>
+            <div class="rounded-[28px] bg-[#F8FAFC] border border-slate-200 p-6 sm:p-8 space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="block">
+                  <span class="text-sm font-bold text-slate-600">${X.calcLabel}</span>
+                  <input id="calcPrice" type="number" min="0" step="100000" value="10000000" oninput="calcUpdate()" class="mt-1.5 w-full h-12 px-4 rounded-xl border border-slate-300 bg-white text-lg font-extrabold text-[#0F2347]" />
+                </label>
+                <label class="block">
+                  <span class="text-sm font-bold text-slate-600">${X.calcMode}</span>
+                  <select id="calcMode" onchange="calcUpdate()" class="mt-1.5 w-full h-12 px-3 rounded-xl border border-slate-300 bg-white text-base font-bold text-[#0F2347]"><option value="broker">${X.calcWith}</option><option value="none">${X.calcWithout}</option></select>
+                </label>
+              </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-sm font-bold text-emerald-800">${X.calcSeller}</div><div id="calcSellerOut" class="text-xl font-extrabold text-emerald-900 mt-1"></div></div>
-                <div class="rounded-2xl bg-slate-100 border border-slate-200 p-4"><div class="text-sm font-bold text-slate-600">${X.calcBuyer}</div><div id="calcBuyerOut" class="text-xl font-extrabold text-slate-900 mt-1"></div></div>
-                <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-sm font-bold text-amber-800">${X.calcTax}</div><div id="calcTaxOut" class="text-xl font-extrabold text-amber-900 mt-1"></div></div>
+                <div class="rounded-2xl bg-white border border-emerald-200 p-5 shadow-2xs"><div class="text-sm font-bold text-emerald-700">${X.calcSeller}</div><div id="calcSellerOut" class="text-xl font-extrabold text-[#0F2347] mt-1"></div></div>
+                <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-2xs"><div class="text-sm font-bold text-slate-600">${X.calcBuyer}</div><div id="calcBuyerOut" class="text-xl font-extrabold text-[#0F2347] mt-1"></div></div>
+                <div class="rounded-2xl bg-white border border-amber-200 p-5 shadow-2xs"><div class="text-sm font-bold text-amber-700">${X.calcTax}</div><div id="calcTaxOut" class="text-xl font-extrabold text-[#0F2347] mt-1"></div></div>
               </div>
               <p class="text-xs sm:text-sm text-slate-500">${X.calcNote}</p>
             </div>
           </div>
         </section>
 
-        <section class="bg-gradient-to-br from-[#0F2347] to-[#132C58] text-white">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-            <div class="space-y-3">
-              <h2 class="text-2xl sm:text-3xl font-extrabold">${X.appTitle}</h2>
-              <p class="text-base text-slate-200">${X.appSub}</p>
-            </div>
-            <div class="flex flex-wrap gap-4 lg:justify-end">
-              ${[['apple', X.appStore], ['play', X.play]].map(([ic, n]) => `<div class="relative px-5 py-3 rounded-2xl bg-black border border-white/25 flex items-center gap-3 min-w-[190px] opacity-90"><img src="${ic === 'apple' ? 'https://cdn.simpleicons.org/apple/ffffff' : 'https://cdn.simpleicons.org/googleplay'}" alt="" class="w-7 h-7" /><div><div class="text-[11px] text-emerald-300 font-bold">${X.appSoon}</div><div class="text-lg font-extrabold leading-tight">${n}</div></div></div>`).join('')}
-            </div>
-          </div>
-        </section>
-
         ${renderVideo(T)}
 
-        <section class="bg-emerald-600 text-white">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div><h2 class="text-2xl sm:text-3xl font-extrabold">${X.ctaTitle}</h2><p class="text-base text-emerald-50 mt-1">${X.ctaSub}</p></div>
-            <button onclick="setTab('onboarding')" class="px-7 py-3.5 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 text-base font-extrabold cursor-pointer shrink-0 transition-colors">${X.ctaBtn}</button>
+        <!-- Inset Deep Navy App & Final CTA Showcase -->
+        <section class="bg-[#F8FAFC] py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-[32px] bg-[#0F2347] text-white p-8 sm:p-12 space-y-10 shadow-2xl">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/10 pb-8">
+                <div class="space-y-2 max-w-2xl">
+                  <h2 class="text-2xl sm:text-3xl font-extrabold">${X.ctaTitle}</h2>
+                  <p class="text-base text-slate-300">${X.ctaSub}</p>
+                </div>
+                <button onclick="setTab('onboarding')" class="px-7 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold cursor-pointer shrink-0 transition-colors">${X.ctaBtn}</button>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                <div class="space-y-1.5">
+                  <div class="text-lg font-extrabold text-white">${X.appTitle}</div>
+                  <p class="text-sm text-slate-300">${X.appSub}</p>
+                </div>
+                <div class="flex flex-wrap gap-3.5 lg:justify-end">
+                  ${[['apple', X.appStore], ['play', X.play]].map(([ic, n]) => `<div class="px-5 py-3 rounded-2xl bg-white/8 border border-white/15 flex items-center gap-3 min-w-[185px]"><img src="${ic === 'apple' ? 'https://cdn.simpleicons.org/apple/ffffff' : 'https://cdn.simpleicons.org/googleplay'}" alt="" class="w-6 h-6" /><div><div class="text-[11px] text-emerald-300 font-bold">${X.appSoon}</div><div class="text-base font-extrabold leading-tight">${n}</div></div></div>`).join('')}
+                </div>
+              </div>
+            </div>
           </div>
         </section>`;
     }
@@ -1357,7 +1403,7 @@
 
     function vidStop() { cancelAnimationFrame(vid.raf); }
     function vidToggle() { vid.playing = !vid.playing; vidUI(); }
-    function vidGo(k) { vid.t = k * VID_SCENE + 3.2; vid.lastIdx = -1; vidUpdate(vid.t); vidUI(); }
+    function vidGo(k) { vid.t = k * VID_SCENE + 4.8; vid.lastIdx = -1; vidUpdate(vid.t); vidUI(); }
     function vidSeek(v) { vid.t = Math.min(VID_TOTAL - 0.01, (v / 1000) * VID_TOTAL); vidUpdate(vid.t); vidUI(); }
     function vidFull() { const w = document.getElementById('vidWrap'); if (w.requestFullscreen) w.requestFullscreen(); else if (w.webkitRequestFullscreen) w.webkitRequestFullscreen(); }
 
@@ -1416,10 +1462,10 @@
       document.getElementById('hdrCta').textContent = T.hdrCta;
 
       const navHtml = T.tabs.map(([id, lbl, ic]) => `
-        <button onclick="setTab('${id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
-          state.tab === id ? 'bg-white text-[#0F2347] shadow-xs' : 'text-slate-200 hover:bg-white/10'
+        <button onclick="setTab('${id}')" class="px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
+          state.tab === id ? 'bg-white text-[#0F2347] shadow-xs' : 'text-slate-600 hover:text-[#0F2347]'
         }">
-          <i data-lucide="${ic}" class="w-3.5 h-3.5 ${state.tab === id ? 'text-emerald-600' : 'text-emerald-300'}"></i>
+          <i data-lucide="${ic}" class="w-3.5 h-3.5 ${state.tab === id ? 'text-emerald-600' : 'text-slate-400'}"></i>
           <span>${lbl}</span>
         </button>`).join('');
       document.getElementById('mainNav').innerHTML = navHtml;
