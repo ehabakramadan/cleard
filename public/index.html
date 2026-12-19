@@ -951,7 +951,7 @@
                   <p class="text-sm text-slate-300">${X.appSub}</p>
                 </div>
                 <div class="flex flex-wrap gap-3.5 lg:justify-end">
-                  ${[['apple', X.appStore], ['play', X.play]].map(([ic, n]) => `<div class="px-5 py-3 rounded-2xl bg-white/8 border border-white/15 flex items-center gap-3 min-w-[185px]"><img src="${ic === 'apple' ? 'https://cdn.simpleicons.org/apple/ffffff' : 'https://cdn.simpleicons.org/googleplay'}" alt="" class="w-6 h-6" /><div><div class="text-[11px] text-emerald-300 font-bold">${X.appSoon}</div><div class="text-base font-extrabold leading-tight">${n}</div></div></div>`).join('')}
+                  ${[['apple', X.appStore], ['play', X.play]].map(([ic, n]) => `<div class="px-5 py-3 rounded-2xl bg-white/8 border border-white/15 flex items-center gap-3 min-w-[185px]"><img src="${ic === 'apple' ? 'https://cdn.simpleicons.org/apple/ffffff' : 'https://cdn.simpleicons.org/googleplay/ffffff'}" alt="" class="w-6 h-6" /><div><div class="text-[11px] text-emerald-300 font-bold">${X.appSoon}</div><div class="text-base font-extrabold leading-tight">${n}</div></div></div>`).join('')}
                 </div>
               </div>
             </div>
@@ -1108,7 +1108,7 @@
 
 
     // ---------- Executive Motion Graphics Explainer (pure vector + kinetic UI, bilingual EN/AR) ----------
-    const VID_SCENE = 6.5, VID_N = 5, VID_TOTAL = VID_SCENE * VID_N;
+    const VID_SCENE = 11.0, VID_N = 5, VID_TOTAL = VID_SCENE * VID_N;
     const vid = { t: 0, playing: true, raf: 0, last: 0, visible: true, io: null, lastIdx: -1 };
     const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
     const lerp = (a, b, k) => a + (b - a) * k;
@@ -1314,7 +1314,7 @@
       if (idx === 0) {
         let allDone = true;
         for (let i = 0; i < 3; i++) {
-          const done = s > 1.3 + i * 1.25;
+          const done = s > 1.8 + i * 1.8;
           if (!done) allDone = false;
           const dot = document.getElementById('mgCkDot' + i);
           const st = document.getElementById('mgCkSt' + i);
@@ -1333,15 +1333,15 @@
           b.className = 'px-3 py-1 rounded-full border text-xs font-extrabold transition-colors duration-300 ' + (allDone ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-amber-50 border-amber-200 text-amber-700');
         }
       } else if (idx === 1) {
-        const p = seg(s, 0.5, 4.0);
+        const p = seg(s, 0.8, 5.8);
         const amtEl = document.getElementById('mgEscrowAmt');
         const barEl = document.getElementById('mgEscrowBar');
         const pillEl = document.getElementById('mgLockPill');
         if (amtEl) amtEl.textContent = fmtN(12500000 * p) + ' ' + cur;
         if (barEl) barEl.style.width = (p * 100).toFixed(1) + '%';
-        if (pillEl) pillEl.style.opacity = s > 3.8 ? '1' : '0';
+        if (pillEl) pillEl.style.opacity = s > 5.5 ? '1' : '0';
       } else if (idx === 2) {
-        const p1 = seg(s, 0.6, 3.2), p2 = seg(s, 1.4, 4.2);
+        const p1 = seg(s, 0.8, 4.4), p2 = seg(s, 2.0, 5.8);
         const b1 = document.getElementById('mgS3Bar1'), b2 = document.getElementById('mgS3Bar2');
         const sA = document.getElementById('mgS3A'), sB = document.getElementById('mgS3B');
         if (b1) b1.style.width = (p1 * 100).toFixed(1) + '%';
@@ -1349,7 +1349,7 @@
         if (sA) { sA.textContent = p1 >= 0.98 ? M.s1Ok : '···'; sA.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ' + (p1 >= 0.98 ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'); }
         if (sB) { sB.textContent = p2 >= 0.98 ? M.s3Qr : '···'; sB.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ' + (p2 >= 0.98 ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'); }
       } else if (idx === 3) {
-        const p = seg(s, 0.6, 4.4);
+        const p = seg(s, 0.8, 6.0);
         const eS = document.getElementById('mgPay_seller'), eB = document.getElementById('mgPay_broker'), eT = document.getElementById('mgPay_state');
         if (eS) eS.textContent = '+' + fmtN(11540000 * p) + ' ' + cur;
         if (eB) eB.textContent = '+' + fmtN(480000 * p) + ' ' + cur;
@@ -1405,7 +1405,7 @@
 
     function vidStop() { cancelAnimationFrame(vid.raf); }
     function vidToggle() { vid.playing = !vid.playing; vidUI(); }
-    function vidGo(k) { vid.t = k * VID_SCENE + 4.8; vid.lastIdx = -1; vidUpdate(vid.t); vidUI(); }
+    function vidGo(k) { vid.t = k * VID_SCENE + 7.2; vid.lastIdx = -1; vidUpdate(vid.t); vidUI(); }
     function vidSeek(v) { vid.t = Math.min(VID_TOTAL - 0.01, (v / 1000) * VID_TOTAL); vidUpdate(vid.t); vidUI(); }
     function vidFull() { const w = document.getElementById('vidWrap'); if (w.requestFullscreen) w.requestFullscreen(); else if (w.webkitRequestFullscreen) w.webkitRequestFullscreen(); }
 
