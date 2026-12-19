@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كليرد. — أول منصة مصرية لتسوية إعادة بيع العقارات بضمان بنكي</title>
+  <title>cleard. — Egypt's First Bank-Protected Resale Clearing Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
@@ -585,7 +585,7 @@
     };
 
     let state = {
-      lang: 'ar',
+      lang: 'en',
       tab: 'overview',
       regRole: 'buyer',
       regDone: false,
@@ -614,7 +614,7 @@
       document.documentElement.lang = state.lang;
       document.documentElement.dir = I18N[state.lang].dir;
       document.title = state.lang === 'ar'
-        ? 'كليرد. — أول منصة مصرية محمية بنكياً لتسوية إعادة بيع العقارات'
+        ? 'كليرد. — أول منصة مصرية لتسوية إعادة بيع العقارات بضمان بنكي'
         : "cleard. — Egypt's First Bank-Protected Resale Clearing Platform";
       render();
     }
