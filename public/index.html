@@ -73,22 +73,22 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- Crisp Architectural Header (Preserves Blue & Green cleard. Logo) -->
-  <header class="bg-[#EEF2F7]/92 backdrop-blur-md text-[#0F2347] border-b border-slate-200/80 sticky top-0 z-40">
+  <!-- Deep Navy Architectural Header (Easy on the Eyes, Pill Nav) -->
+  <header class="bg-[#0B1B3A]/95 backdrop-blur-md text-white border-b border-white/10 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
       <button onclick="setTab('overview')" class="flex items-center gap-3 cursor-pointer text-start">
-        <span id="brandMark" class="text-2xl sm:text-[28px] font-extrabold tracking-[-0.04em] leading-none text-[#0F2347] select-none">cleard<span class="text-emerald-500">.</span></span>
-        <span id="brandSub" class="hidden lg:inline-block text-[11px] font-medium text-slate-500 border-s border-slate-200 ps-3"></span>
+        <span id="brandMark" class="text-2xl sm:text-[28px] font-extrabold tracking-[-0.04em] leading-none text-white select-none">cleard<span class="text-emerald-400">.</span></span>
+        <span id="brandSub" class="hidden lg:inline-block text-[11px] font-medium text-slate-300 border-s border-white/20 ps-3"></span>
       </button>
 
       <!-- Desktop Navigation -->
-      <nav id="mainNav" class="hidden md:flex items-center gap-1 bg-slate-100/90 p-1 rounded-full border border-slate-200/80"></nav>
+      <nav id="mainNav" class="hidden md:flex items-center gap-1 bg-white/8 p-1 rounded-full border border-white/12"></nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="toggleLang()" id="langBtn" class="px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-[#0F2347] text-xs font-bold border border-slate-200 cursor-pointer transition-colors">
+        <button onclick="toggleLang()" id="langBtn" class="px-3.5 py-2 rounded-full bg-white/12 hover:bg-white/20 text-white text-xs font-bold border border-white/20 cursor-pointer transition-colors">
           العربية
         </button>
-        <button onclick="setTab('onboarding')" id="hdrCta" class="px-4 py-2 rounded-full bg-[#0F2347] hover:bg-emerald-600 text-white text-xs font-extrabold cursor-pointer transition-colors shadow-xs"></button>
+        <button onclick="setTab('onboarding')" id="hdrCta" class="px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer transition-colors shadow-xs"></button>
       </div>
     </div>
     <!-- Mobile Nav -->
@@ -119,7 +119,7 @@
         ],
         // Overview
         ovPill: "Egypt's First Bank-Protected Resale Clearing Platform",
-        ovH1: 'Every resale in Egypt — <span class="text-emerald-600">verified, paid, and tax-cleared in one place.</span>',
+        ovH1: 'Every resale in Egypt — <span class="text-emerald-400">verified, paid, and tax-cleared in one place.</span>',
         ovSub: 'cleard. coordinates the Buyer, Seller, Broker, Developer, Bank, and Tax Authority around one bank-held payment, so nobody loses money, commission, or ownership. We never list or match deals: we clear them.',
         ovBtn1: 'Watch How It Works',
         ovBtn2: 'Register or Verify a Unit',
@@ -347,87 +347,87 @@
       },
       ar: {
         dir: 'rtl',
-        langBtn: 'EN',
+        langBtn: 'English',
         brandHtml: 'كليرد<span class="text-emerald-500">.</span>',
-        brandSub: 'منصة مصر الآمنة لضمان وتسوية إعادة بيع العقارات',
+        brandSub: 'أول منصة مصرية بتأمّن وتقفّل بيع وشرا الريسيل في البنك',
         hdrCta: 'تسجيل / توثيق وحدة',
         tabs: [
           ['overview', 'الرئيسية', 'sparkles'],
           ['onboarding', 'التسجيل وتوثيق وحدة', 'user-check'],
           ['fees', 'الرسوم ونموذج العمل', 'pie-chart'],
         ],
-        ovPill: 'أول منصة مصرية محمية بنكياً لتسوية إعادة بيع العقارات',
-        ovH1: 'كل عملية ريسيل في مصر — <span class="text-emerald-600">موثّقة، مضمونة، ومُسدَّدة الضرائب في مكان واحد.</span>',
-        ovSub: 'كليرد. بتنسّق بين المشتري والبائع والوسيط والمطور والبنك ومصلحة الضرائب حوالين فلوس محجوزة في البنك، عشان الكل ياخد حقه بدون أي مخاطرة. إحنا مبنعرضش ولا بنطابق، إحنا بنقفّل العملية.',
+        ovPill: 'أول منصة مصرية بتأمّن عملية الريسيل في البنك',
+        ovH1: 'كل عملية ريسيل في مصر — <span class="text-emerald-400">متوثّقة، مضمونة، وضرايبها مدفوعة في مكان واحد.</span>',
+        ovSub: 'كليرد. بتجمّع المشتري والبائع والوسيط والمطور والبنك ومصلحة الضرائب على حساب ضمان واحد في البنك، عشان كل واحد ياخد حقه من غير أي مخاطرة. إحنا مش بنعرض شقق ولا بننافس حد، إحنا بنقفّل البيعة بأمان.',
         ovBtn1: 'شوف الفكرة في فيديو',
         ovBtn2: 'سجّل حساب أو وثّق وحدة',
-        ovFlowTitle: 'كيف تتم العملية في 4 خطوات واضحة',
+        ovFlowTitle: 'إزاي بتتم العملية في 4 خطوات واضحة',
         ovFlow: [
-          ['shield-check', '1. توثيق الوحدة', 'رفع العقد والبطاقة وتأكيد الملكية من المطور.'],
-          ['landmark', '2. حساب ضمان بنكي', 'المشتري يودع الفلوس في بنك مصري مرخص.'],
-          ['file-check-2', '3. التنازل والضرائب', 'تنازل رسمي من المطور + توريد تلقائي للضرائب.'],
-          ['check-circle-2', '4. الصرف الفوري', 'البائع والوسيط والدولة يستلموا حقوقهم معاً.'],
+          ['shield-check', '1. توثيق الوحدة', 'بترفع العقد والبطاقة، والمطور بيأكد الملكية.'],
+          ['landmark', '2. حساب ضمان بنكي', 'المشتري بيودّع الفلوس في بنك مصري مرخص.'],
+          ['file-check-2', '3. التنازل والضرائب', 'تنازل رسمي من المطور + ضريبة التصرفات العقارية وضريبة خدمات الوساطة.'],
+          ['check-circle-2', '4. الصرف الفوري', 'البائع والوسيط والدولة كل واحد بياخد حقه في نفس اللحظة.'],
         ],
-        ovWhoTitle: 'حماية متكاملة لكل طرف في العملية',
+        ovWhoTitle: 'حماية كاملة لكل طرف في العملية',
         ovWho: [
-          ['shopping-bag', 'المشتري', 'فلوسك محجوزة بالبنك ومش بتخرج إلا بعد ما الوحدة تتنقل باسمك رسمياً.'],
+          ['shopping-bag', 'المشتري', 'فلوسك محجوزة في البنك ومش بتخرج إلا بعد ما الوحدة تتنقل باسمك رسمياً.'],
           ['wallet', 'البائع', 'تحويل بنكي مضمون + شهادة مخالصة ضريبية فورية.'],
-          ['briefcase', 'الوسيط العقاري', 'مش بننافس الوسطاء — عمولتك محجوزة بالضمان وتتحولك تلقائياً.'],
-          ['building-2', 'المطور العقاري', 'سجلات ملكية موثّقة ومحدّثة + تحصيل تلقائي لرسوم التنازل الرسمية.'],
-          ['landmark', 'الدولة والبنوك', 'تحصيل تلقائي لضريبة التصرفات وضريبة عمولة الوساطة بشفافية بنكية كاملة.'],
+          ['briefcase', 'الوسيط العقاري', 'مش بننافس الوسطاء — عمولتك محفوظة في البنك وبتتحوّل على حسابك أوتوماتيك.'],
+          ['building-2', 'المطور العقاري', 'سجلات ملكية متوثّقة ومحدّثة + تحصيل أوتوماتيك لرسوم التنازل.'],
+          ['landmark', 'الدولة والبنوك', 'سداد أوتوماتيك لضريبة التصرفات العقارية وضريبة خدمات الوساطة تحت رقابة البنك المركزي.'],
         ],
         ovStagesTitle: 'كل مرحلة في عملية الريسيل خطوة بخطوة',
-        ovStagesSub: 'مين بيتحرك، الفلوس فين، وإيه المستند اللي بتستلمه في كل مرحلة من المراحل السبعة.',
+        ovStagesSub: 'مين بيعمل إيه، الفلوس فين، وإيه الورق اللي بتستلمه في كل خطوة من الـ 7 خطوات.',
         ovMoney: 'الفلوس', ovDoc: 'بتستلم', ovTryBtn: 'شوف إزاي فلوسك بتتحجز وبعدين بتتصرف',
         vid: {
-          pill: 'إزاي cleard. بتشتغل', title: 'إزاي فلوسك بتتحجز وبعدين بتتصرف',
-          sub: 'كل الأطراف متنسّقين حوالين حساب ضمان في بنك مصري مرخص — في 5 خطوات واضحة.',
+          pill: 'إزاي كليرد. بتشتغل', title: 'إزاي فلوسك بتتحجز وبعدين بتتصرف',
+          sub: 'كل الأطراف شغالين مع بعض على حساب ضمان واحد في بنك مصري مرخص — في 5 خطوات واضحة.',
           play: 'تشغيل', pause: 'إيقاف مؤقت', full: 'ملء الشاشة',
           scenes: [
-            ['الخطوة 1 · توثيق الوحدة', 'المطور بيأكد ملكية البائع وخلو الوحدة من أي متأخرات قبل ما أي فلوس تتحرك.'],
+            ['الخطوة 1 · توثيق الوحدة', 'المطور بيأكد إن الوحدة بتاعة البائع ومفيش عليها متأخرات قبل ما أي جنيه يتحرك.'],
             ['الخطوة 2 · الفلوس بتتحجز', 'المشتري بيحوّل الفلوس لحساب ضمان في بنك مصري مرخص. مفيش حد يقدر يلمسها لسه.'],
-            ['الخطوة 3 · التنازل والضرائب', 'التنازل الرسمي بيتنقل للمشتري والضرائب بتتحسب وتتسدد تلقائياً.'],
-            ['الخطوة 4 · الصرف الفوري للكل', 'حساب الضمان بيتفتح — البائع والوسيط ومصلحة الضرائب بياخدوا حقهم في نفس اللحظة.'],
-            ['تمّت العملية — cleard.', 'ملكية موثّقة، تحويل بنكي مضمون، ومخالصة ضريبية تلقائية في مكان واحد.'],
+            ['الخطوة 3 · التنازل والضرائب', 'التنازل الرسمي بيتنقل باسم المشتري والضرائب بتتحسب وتتدفع أوتوماتيك.'],
+            ['الخطوة 4 · الصرف الفوري للكل', 'حساب الضمان بيتفتح — البائع والوسيط ومصلحة الضرائب كل واحد بياخد حقه في نفس اللحظة.'],
+            ['خلصت بأمان — كليرد.', 'ملكية متوثّقة، تحويل بنكي مضمون، ومخالصة ضريبية أوتوماتيك في مكان واحد.'],
           ],
           nodes: { buyer: 'المشتري', seller: 'البائع', broker: 'الوسيط', dev: 'المطور', bank: 'بنك الضمان', state: 'مصلحة الضرائب' },
           M: {
-            s1Tag: 'توثيق الوحدة', s1Unit: 'فيراندا سهل حشيش · GA01-001', s1Checking: 'جاري التحقق…', s1Verified: 'موثّقة ✓', s1Ok: 'تم التأكيد ✓',
+            s1Tag: 'توثيق الوحدة', s1Unit: 'فيراندا سهل حشيش · وحدة ١٠١', s1Checking: 'جاري التحقق…', s1Verified: 'موثّقة ✓', s1Ok: 'تم التأكيد ✓',
             s1Checks: [
               ['سجل المطور', 'تأكيد الملكية والعقد الأصلي'],
-              ['توثيق البائع KYC', 'مطابقة البطاقة الشخصية والعقد'],
+              ['توثيق هوية البائع', 'مطابقة البطاقة الشخصية والعقد'],
               ['مالية المطور', 'خلو الوحدة من أي أقساط متأخرة'],
             ],
             s2Wire: 'إيداع بالضمان', s2WireSub: 'تحويل بنكي مباشر لحساب محمي ومستقل',
             s2Vault: 'بنك مصري مرخص', s2Locked: 'محجوزة ومحمية بالكامل',
             s3Assign: 'التنازل الرسمي', s3AssignSub: 'نقل ملكية الوحدة مباشرة باسم المشتري',
-            s3Tax: 'مخالصة ضريبية تلقائية', s3Tax1: '2.5% ضريبة التصرفات العقارية', s3Tax2: '5% ضريبة خدمات الوساطة', s3Qr: 'شهادة QR ✓',
-            s4Unlocked: 'صرف فوري لكل الأطراف معاً',
+            s3Tax: 'مخالصة ضريبية تلقائية', s3Tax1: '2.5% ضريبة التصرفات العقارية', s3Tax2: '5% ضريبة خدمات الوساطة', s3Qr: 'شهادة تحقق ✓',
+            s4Unlocked: 'كل واحد بياخد حقه في نفس اللحظة',
             s4SellerSub: 'تحويل بنكي مباشر لحسابك · بدون شيكات',
-            s4BrokerSub: 'عمولتك محمية وتتحولك تلقائياً',
-            s4StateSub: 'توريد الضرائب + شهادة مخالصة QR فورية',
+            s4BrokerSub: 'عمولتك محفوظة وبتتحوّل على حسابك أوتوماتيك',
+            s4StateSub: 'توريد الضرائب + شهادة مخالصة بكود تحقق فوري',
             s5Sub: 'كل طرف حقه مضمون. بدون مخاطرة. بدون شيكات مرتدة.',
-            s5Pills: ['ملكية موثّقة', 'تحويل بنكي مضمون', 'مخالصة ضريبية QR'],
+            s5Pills: ['ملكية موثّقة', 'تحويل بنكي مضمون', 'مخالصة ضريبية بكود تحقق'],
           },
           L: { cur: 'ج.م' },
         },
         ovx: {
-          stats: [['0.25%', 'رسوم تسوية بيدفعها الوسيط (مناصفة بين الطرفين في العمليات المباشرة)'], ['7', 'خطوات واضحة من التوثيق للصرف'], ['2.5% + 5%', 'ضرائب بتتدفع تلقائياً مع الإغلاق'], ['4', 'أطراف موثّقة: مشتري، بائع، وسيط، مطور']],
+          stats: [['0.25%', 'رسوم تسوية بيدفعها الوسيط (والنص بالنص لو البيعة مباشرة)'], ['7', 'خطوات واضحة من التوثيق للصرف'], ['2.5% + 5%', 'ضرائب بتتدفع أوتوماتيك وقت التقفيل'], ['4', 'أطراف موثّقة: مشتري، بائع، وسيط، مطور']],
           sidesTitle: 'مهما كان مكانك في العملية، حقك محمي',
           sellerTag: 'البائع / مالك الوحدة', sellerTitle: 'بيع وحدتك واستلم فلوسك بأمان',
-          sellerPts: ['فلوس المشتري بتتحجز في البنك قبل ما تسلّم أي حاجة', 'مخالصة الضرائب QR بتتصدرلك جاهزة', 'المبلغ بيوصل لحسابك مباشرة من غير شيكات'],
+          sellerPts: ['فلوس المشتري بتتحجز في البنك قبل ما تسلّم أي حاجة', 'مخالصة الضرائب بكود تحقق بتتصدرلك جاهزة', 'المبلغ بيوصل لحسابك مباشرة من غير شيكات'],
           sellerBtn: 'سجّل كبائع',
-          buyerTag: 'المشتري', buyerTitle: 'اشتري وأنت متأكد إن الوحدة نضيفة',
-          buyerPts: ['ملكية الوحدة بتتأكد من المطور نفسه', 'فلوسك في البنك لحد ما الوحدة تتنقل باسمك', 'استرداد تلقائي لو التنازل متمشيش'],
+          buyerTag: 'المشتري', buyerTitle: 'اشتري وأنت متأكد إن الوحدة سليمة وموثّقة',
+          buyerPts: ['ملكية الوحدة بتتأكد من المطور نفسه', 'فلوسك في البنك لحد ما الوحدة تتنقل باسمك', 'فلوسك بترجعلك تلقائي لو التنازل متمّش'],
           buyerBtn: 'سجّل كمشتري',
           cmpTitle: 'إيه الفرق بينها وبين الريسيل العادي؟',
           cmpHead: ['', 'الريسيل العادي', 'مع كليرد.'],
-          cmpRows: [['الفلوس فين', 'كاش أو شيكات بين الناس', 'حساب ضمان منفصل في بنك مرخص'], ['التأكد من الملكية', 'تثق في أوراق البائع', 'متحقق منها مع المطور'], ['عمولة الوسيط', 'بتتفاوض على التربيزة وبتحصل خلافات', 'مثبتة في العقد وبتتدفع تلقائياً'], ['الضرائب', 'غالباً بتتأجل أو بتضيع', '2.5% و 5% بتتدفع مع الإغلاق بإثبات QR'], ['لو التنازل متمشيش', 'تلاحق البائع', 'المشتري بياخد فلوسه تلقائياً'], ['الصرف', 'أيام من الكلام والمتابعة', 'لحظة واحدة وكل الأطراف بتستلم معاً']],
+          cmpRows: [['الفلوس فين', 'كاش أو شيكات بين الناس', 'حساب ضمان منفصل في بنك مرخص'], ['التأكد من الملكية', 'تثق في أوراق البائع', 'متحقق منها مع المطور'], ['عمولة الوسيط', 'بتتفاوض على الترابيزة وبتحصل خلافات', 'مثبتة في العقد وبتتدفع تلقائياً'], ['الضرائب', 'غالباً بتتأجل أو بتضيع', 'بتتدفع أوتوماتيك وقت التقفيل بشهادة تحقق'], ['لو التنازل متمّش', 'تلف ورا البائع', 'المشتري فلوسه بترجعله تلقائياً'], ['الصرف', 'أيام من الكلام والمتابعة', 'في نفس اللحظة كل واحد بياخد حقه']],
           exTitle: 'مثال حقيقي: عملية ريسيل بـ 10,000,000 جنيه',
           exSub: 'أرقام توضيحية بنسب المنصة: وسيط البائع 2.5%، وسيط المشتري 1.5%، ضريبة التصرفات 2.5%، ضريبة خدمات الوساطة 5%. رسوم التسوية 0.25% بيدفعها الوسيطان من عمولتهم (نص لكل واحد)، فالمشتري والبائع مبيدفعوش أي رسوم للمنصة. رسوم التنازل والشهر العقاري إضافية وبتختلف حسب الوحدة.',
           exRows: [['المشتري بيودّع في الضمان', '10,150,000 ج.م', 'الثمن + 1.5% عمولة وسيطه. من غير رسوم منصة'], ['البائع بيستلم', '9,500,000 ج.م', 'بعد 2.5% عمولة وضريبة 2.5%. من غير رسوم منصة'], ['وسيط البائع بيستلم', '225,000 ج.م', '2.5% بعد ضريبة 5% وبعد نص رسوم كليرد.'], ['وسيط المشتري بيستلم', '130,000 ج.م', '1.5% بعد ضريبة 5% وبعد نص رسوم كليرد.'], ['مصلحة الضرائب بتستلم', '270,000 ج.م', '2.5% تصرفات + 5% ضريبة وساطة'], ['رسوم تسوية كليرد.', '25,000 ج.م', '0.25% من الثمن، بيدفعها الوسطاء']],
           stdTitle: 'معيار كليرد.',
-          std: [['scale', 'محايدة', 'مبنعرض ولا بنبيع ولا بننافس الوسطاء.'], ['landmark', 'في البنك', 'الفلوس بتفضل في بنك شريك مرخص بس.'], ['receipt', 'ضرائب مخلّصة', 'الضرائب بتتدفع قبل ما حد يستلم.'], ['zap', 'مرة واحدة', 'كل الأطراف بتستلم في نفس اللحظة.']],
+          std: [['scale', 'محايدة', 'مبنعرضش ولا بنبيع ولا بننافس الوسطاء.'], ['landmark', 'في البنك', 'الفلوس بتفضل في بنك شريك مرخص بس.'], ['receipt', 'ضرائب مخلّصة', 'الضرائب بتتدفع قبل ما حد يستلم.'], ['zap', 'مرة واحدة', 'كل الأطراف بتستلم في نفس اللحظة.']],
           calcTitle: 'اعرف أرقامك في دقيقة', calcLabel: 'سعر البيع (ج.م)',
           calcSeller: 'البائع بيستلم', calcBuyer: 'المشتري بيودّع', calcTax: 'ضرائب بتتدفع عنك',
           calcNote: 'مع وسيط: عمولة 2.5% للبائع و1.5% للمشتري، والوسيط بيدفع رسوم 0.25%. عملية مباشرة: الرسوم مناصفة بين المشتري والبائع. بدون رسوم التنازل والشهر العقاري.',
@@ -435,25 +435,25 @@
           appTitle: 'سوق الريسيل كله في جيبك',
           appSub: 'تابع عمليتك ومستنداتك واستلام فلوسك من موبايلك. تطبيقات الموبايل قريباً.',
           appSoon: 'قريباً', appStore: 'أب ستور', play: 'جوجل بلاي',
-          ctaTitle: 'قلقان إن الريسيل فيه مخاطرة؟', ctaSub: 'سجّل، وثّق وحدتك، وقفّل العملية والبنك ممسك الفلوس.', ctaBtn: 'ابدأ دلوقتي',
-          fAbout: 'أول منصة في مصر لمقاصة إعادة بيع العقارات محمية بنكياً.',
+          ctaTitle: 'قلقان إن الريسيل فيه مخاطرة؟', ctaSub: 'سجّل، وثّق وحدتك، وقفّل العملية والبنك حاجز الفلوس.', ctaBtn: 'ابدأ دلوقتي',
+          fAbout: 'أول منصة في مصر بتأمّن وتقفّل بيع وشرا الريسيل في البنك.',
           fPlatform: 'المنصة', fParties: 'لكل طرف', fContact: 'الشركاء والبنوك',
-          fContactTxt: 'بنوك ومطورين ووسطاء: تكلم معانا عن الانضمام للمنظومة.', fContactBtn: 'كن شريكاً',
+          fContactTxt: 'بنوك ومطورين ووسطاء: تواصل معانا عشان تنضم للمنظومة.', fContactBtn: 'انضم كشريك',
           fRights: '© 2026 كليرد. جميع الحقوق محفوظة.', fNote: 'منصة تجريبية. كل الأرقام توضيحية.',
           fParty: [['seller', 'البائعين'], ['buyer', 'المشترين'], ['broker', 'الوسطاء'], ['developer', 'المطورين']],
         },
         ovStages: [
-          ['shield-check', '1', 'توثيق الوحدة', 'المطور', 'بنطابق بطاقة المالك مع العقد عند المطور، ونتأكد من الملكية وإن مفيش أقساط متأخرة.', 'لسه مفيش فلوس اتحركت', 'تصريح QR لعرض الوحدة'],
+          ['shield-check', '1', 'توثيق الوحدة', 'المطور', 'بنطابق بطاقة المالك مع العقد عند المطور، ونتأكد من الملكية وإن مفيش أقساط متأخرة.', 'لسه مفيش فلوس اتحركت', 'تصريح تحقق لعرض الوحدة'],
           ['file-signature', '2', 'عقد الوسيط', 'الوسيط', 'بنثبّت عقد الوسيط المسجّل: 2.5% على البائع + 1.5% على المشتري (يعني 4% إجمالي، وسيط واحد أو اتنين).', 'العمولات اتثبتت', 'شهادة عقد الوسيط'],
           ['wallet', '3', 'إيداع المشتري', 'المشتري ← البنك', 'المشتري بيحوّل الثمن + عمولته لحساب ضمان مستقل في بنك مرخص.', 'فلوس المشتري محجوزة في البنك', 'إيصال الإيداع البنكي'],
           ['lock', '4', 'تثبيت العمولة', 'البائع ← البنك', 'البائع بيأكد حصة العمولة 2.5% من متحصلاته، فمحدش يقدر يتخطى الوسيط.', 'العمولة محجوزة من المتحصلات', 'عقد الضمان الموقّع'],
           ['stamp', '5', 'التنازل الرسمي', 'المطور + الشهر العقاري', 'بيتم التنازل الرسمي وتسجيله بالشهر العقاري مع رسوم القانون 9/2022 ودمغة المحامين بحدودها القصوى.', 'رسوم التنازل والتسجيل اتدفعت', 'ملف النقل الرسمي'],
-          ['receipt', '6', 'مخالصة الضرائب', 'البنك ← الضرائب', 'البنك بيسدد ضريبة التصرفات 2.5% وضريبة خدمات الوساطة 5% لمصلحة الضرائب مباشرة.', 'الضرائب اتسددت تلقائياً', 'مخالصة ضريبية QR'],
+          ['receipt', '6', 'مخالصة الضرائب', 'البنك ← الضرائب', 'البنك بيسدد ضريبة التصرفات 2.5% وضريبة خدمات الوساطة 5% لمصلحة الضرائب مباشرة.', 'الضرائب اتسددت تلقائياً', 'مخالصة ضريبية بكود تحقق'],
           ['landmark', '7', 'الصرف الفوري', 'بنك الضمان', 'كل المستحقات بتتصرف في لحظة واحدة: صافي البائع، صافي كل وسيط بعد الضريبة، الرسوم، ورسوم كليرد 0.25%.', 'كل الأطراف استلمت مرة واحدة', 'ملف الإغلاق الرقمي'],
         ],
         obTitle: 'تسجيل الأطراف وتوثيق الوحدات',
-        obSub: 'الخطوة الأولى للأمان: توثيق هوية كل طرف والتأكد من ملكية الوحدة قبل تحريك أي جنيه.',
-        obRegTitle: '1. تسجيل وتوثيق الحساب (KYC)',
+        obSub: 'أول خطوة للأمان: بنتأكد من هوية كل طرف وملكية الوحدة قبل ما أي جنيه يتحرك.',
+        obRegTitle: '1. تسجيل وتوثيق الحساب ',
         obRegRoles: [
           ['buyer', 'مشتري'],
           ['seller', 'بائع'],
@@ -461,32 +461,32 @@
           ['developer', 'مطور عقاري'],
         ],
         obFields: {
-          buyer: [['الاسم بالكامل', 'أحمد حسن'], ['الرقم القومي / جواز السفر', '14 رقم'], ['رقم الموبايل', '0100 000 0000'], ['حساب البنك (IBAN)', 'EG89 0010 ...']],
-          seller: [['اسم المالك بالكامل', 'محمد علي'], ['الرقم القومي', '14 رقم'], ['رقم الموبايل', '0100 000 0000'], ['حساب استلام الثمن (IBAN)', 'EG89 0010 ...']],
-          broker: [['اسم الوسيط / الشركة', 'برايم للعقارات'], ['البطاقة الضريبية وسجل الوساطة', 'رقم التسجيل'], ['رقم الموبايل', '0100 000 0000'], ['حساب استلام العمولة (IBAN)', 'EG89 0010 ...']],
-          developer: [['اسم شركة التطوير', 'سيلينا للتطوير العقاري'], ['رقم السجل التجاري', 'السجل التجاري'], ['المفوض بالتوقيع', 'الاسم بالكامل'], ['حساب رسوم التنازل (IBAN)', 'EG89 0010 ...']],
+          buyer: [['الاسم بالكامل', 'أحمد حسن'], ['الرقم القومي / جواز السفر', '14 رقم'], ['رقم الموبايل', '0100 000 0000'], ['حساب البنك ', 'رقم حسابك البنكي']],
+          seller: [['اسم المالك بالكامل', 'محمد علي'], ['الرقم القومي', '14 رقم'], ['رقم الموبايل', '0100 000 0000'], ['حساب استلام الثمن ', 'رقم حسابك البنكي']],
+          broker: [['اسم الوسيط / الشركة', 'برايم للعقارات'], ['البطاقة الضريبية وسجل الوساطة', 'رقم التسجيل'], ['رقم الموبايل', '0100 000 0000'], ['حساب استلام العمولة ', 'رقم حسابك البنكي']],
+          developer: [['اسم شركة التطوير', 'سيلينا للتطوير العقاري'], ['رقم السجل التجاري', 'السجل التجاري'], ['المفوض بالتوقيع', 'الاسم بالكامل'], ['حساب رسوم التنازل ', 'رقم حسابك البنكي']],
         },
-        obRegBtn: 'إتمام التسجيل وتوثيق الهوية',
+        obRegBtn: 'سجّل ووثّق حسابك',
         obRegOk: (role, code) => `تم تفعيل حساب (${role}) الموثّق · كود التوثيق: ${code}`,
         obUnitTitle: '2. توثيق ملكية الوحدة (فحص من 3 طبقات)',
-        obUnitSub: 'رفع صورة العقد مجرد خطوة أولى — كليرد. تتأكد مباشرة من المطور أو الشهر العقاري قبل إصدار تصريح QR.',
+        obUnitSub: 'رفع صورة العقد مجرد خطوة أولى — كليرد. بتتأكد مباشرة من المطور أو الشهر العقاري قبل إصدار تصريح تحقق.',
         obUnitCode: 'المشروع وكود الوحدة',
         obUploadId: 'صورة البطاقة الشخصية للمالك',
-        obUploadContract: 'صورة عقد الوحدة / التنازل (PDF)',
+        obUploadContract: 'صورة عقد الوحدة / التنازل ',
         obUploadHint: 'اضغط لمحاكاة رفع المستند',
         obUploaded: 'تم الرفع ومطابقة البيانات آلياً',
-        obVerifyBtn: 'التحقق من المطور وإصدار تصريح QR',
+        obVerifyBtn: 'التحقق من المطور وإصدار تصريح تحقق',
         obVerSteps: [
           'الطبقة 1: مطابقة الرقم القومي مع اسم المالك في العقد آلياً',
           'الطبقة 2: تأكيد المطور للملكية وعدم وجود أقساط متأخرة',
-          'الطبقة 3: إصدار تصريح العرض الموثّق #CLR-2026-0481',
+          'الطبقة 3: إصدار تصريح العرض الموثّق رقم ٤٨١-٢٠٢٦',
         ],
         obGoDeal: 'شوف إزاي العملية بتتقفل ←',
         drTitle: 'غرفة إتمام عملية الريسيل (مباشر)',
         drSub: 'شوف عملية ريسيل حقيقية بتتم خطوة بخطوة — اضغط على أي دور أو شغل العرض الكامل.',
         demoBannerTitle: 'جاري تنفيذ التسوية المباشرة',
         demoDoneTitle: 'تمت العملية بنجاح 100% — كليرد!',
-        demoDoneSub: 'تم صرف جميع المستحقات في لحظة واحدة، وتوريد الضرائب بشهادة QR، وإتمام التنازل الرسمي.',
+        demoDoneSub: 'تم صرف جميع المستحقات في لحظة واحدة، وتوريد الضرائب بشهادة تحقق، وإتمام التنازل الرسمي.',
         demoOpenContract: 'فتح عقد الضمان للطباعة',
         demoReplay: 'إعادة العرض',
         brokerModeLabel: 'عدد الوسطاء',
@@ -536,18 +536,18 @@
           'رسوم التسوية 0.25%: رسوم كليرد. بيدفعها الوسيط لو موجود، ولو العملية مباشرة بتتقسم مناصفة بين المشتري والبائع.',
         ],
         docClauses: [
-          'حجز الأموال في البنك: يودع المشتري ثمن الوحدة وحصته من العمولة في حساب الضمان البنكي المستقل (EG89-0010-CLR-0481)، ولا يحق للبائع أو الوسيط أو منصة كليرد. سحب أي مبلغ قبل إتمام التنازل.',
+          'حجز الأموال في البنك: يودع المشتري ثمن الوحدة وحصته من العمولة في حساب الضمان البنكي المستقل (حساب الضمان البنكي)، ولا يحق للبائع أو الوسيط أو منصة كليرد. سحب أي مبلغ قبل إتمام التنازل.',
           'شروط الصرف الفوري: يقوم البنك بصرف جميع المستحقات في لحظة واحدة فقط بعد (أ) اعتماد المطور للتنازل الرسمي باسم المشتري، و(ب) توريد ضريبة التصرفات 2.5% وضريبة خدمات الوساطة 5% وإصدار شهادة QR.',
           'حماية الاسترداد والإلغاء: في حال تعثر التنازل أو تراجع البائع بعد المدة المتفق عليها (14–21 يوماً)، يعيد البنك كامل أموال المشتري لحسابه تلقائياً وفق شروط العقد.',
         ],
-        unitPill: 'فيراندا سهل حشيش · وحدة GA01-001',
+        unitPill: 'فيراندا سهل حشيش · وحدة ١٠١',
         unitTitle: 'شقة غرفتين بحديقة — إعادة بيع (ريسيل)',
-        unitMeta: 'كورت G · مبنى GA01 · 125 م² + حديقة 56 م² · سيلينا للتطوير العقاري',
+        unitMeta: 'عمارة ١ · دور أرضي · 125 م² + حديقة 56 م² · سيلينا للتطوير العقاري',
         priceLabel: 'سعر البيع (ج.م)',
         commLabel: 'عمولة الوسيط',
         tanazulLabel: 'رسوم التنازل للمطور (ج.م)',
         notaryLabel: 'الشهر العقاري ودمغة المحامين',
-        bankNote: 'بنك الضمان: <strong class="text-slate-800">بنك مصر / CIB</strong>',
+        bankNote: 'بنك الضمان: <strong class="text-slate-800">بنك مصر / البنك التجاري الدولي</strong>',
         kpi: {
           vault: 'حساب الضمان', vaultAwait: 'في انتظار الإيداع', vaultLocked: 'الأموال محجوزة', vaultTaxed: 'تم سداد الضرائب', vaultDone: 'تمت التسوية',
           broker: 'صافي الوسيط', brokerSub: 'بعد ضريبة 5%',
@@ -564,18 +564,18 @@
         issued: 'صادرة', pending: 'انتظار', done: 'مكتمل',
         ledgerTitle: 'سجل التسوية الفوري',
         emptyLog: 'اضغط الخطوة 1 بالأسفل أو <strong>تشغيل العرض الكامل</strong>.',
-        fmTitle: 'الرسوم الشفافة ونموذج عمل كليرد.',
-        fmSub: 'كليرد. منصة تسوية محايدة — ولا تنافس الوسطاء العقاريين.',
+        fmTitle: 'الرسوم الواضحة ونظام شغل كليرد.',
+        fmSub: 'كليرد. منصة تسوية محايدة — ومش بتنافس الوسطاء العقاريين.',
         fmCards: [
-          ['percent', 'رسوم تسوية 0.25% فقط', 'بيدفعها الوسيط من عمولته، فالمشتري والبائع مبيدفعوش حاجة زيادة. وفي العمليات المباشرة من غير وسيط بتتقسم مناصفة (0.125% لكل طرف). وبحد أقصى 75 ألف جنيه للوحدات الفاخرة.'],
-          ['landmark', 'مشاركة عائد الضمان البنكي', 'تبقى الأموال بالبنك خلال 14–21 يوماً لإتمام التنازل، ويشارك البنك جزءاً من العائد مع كليرد. بدون أي تكلفة إضافية على العميل.'],
-          ['layers', 'خدمات القيمة المضافة', 'فحص الملكية، تصاريح QR الموثّقة، اشتراكات شركات الوساطة، ربط API المطورين، وإحالات التمويل العقاري.'],
+          ['percent', 'رسوم تسوية 0.25% بس', 'بيدفعها الوسيط من عمولته، فالمشتري والبائع مش بيدفعوا أي جنيه زيادة. ولو البيعة مباشرة من غير وسيط بتتقسم النص بالنص (0.125% على كل طرف). وبحد أقصى 75 ألف جنيه للوحدات الكبيرة.'],
+          ['landmark', 'مشاركة عائد الضمان البنكي', 'الفلوس بتفضل في البنك خلال 14–21 يوم لحد ما التنازل يتم، والبنك بيشارك جزء من العائد مع كليرد. من غير أي تكلفة إضافية على العميل.'],
+          ['layers', 'خدمات القيمة المضافة', 'فحص الملكية، تصاريح QR الموثّقة، اشتراكات شركات الوساطة، الربط الإلكتروني مع المطورين، وإحالات التمويل العقاري.'],
         ],
         fmTableTitle: 'توزيع الرسوم على عملية ريسيل بقيمة 10 مليون جنيه',
         fmRows: [
-          ['البائع', 'صافي ثمن البيع', '9,500,000 ج.م', 'تحويل بنكي مضمون + مخالصة ضرائب QR (من غير رسوم منصة لو فيه وسيط)'],
-          ['الوسيط المعتمد', 'عمولة 2.5%–4% (2.5% بائع + 1.5% مشتري، بعد 5% ضريبة ورسوم 0.25%)', 'مضمونة 100%', 'كليرد. لا تنافس الوسيط أبداً'],
-          ['مصلحة الضرائب', '2.5% تصرفات + 5% ضريبة خدمات وساطة', '262.5 – 270 ألف', 'توريد تلقائي بشهادة QR فورية'],
+          ['البائع', 'صافي ثمن البيع', '9,500,000 ج.م', 'تحويل بنكي مضمون + مخالصة ضرائب بكود تحقق (من غير رسوم منصة لو فيه وسيط)'],
+          ['الوسيط المعتمد', 'عمولة 2.5%–4% (2.5% بائع + 1.5% مشتري، بعد 5% ضريبة ورسوم 0.25%)', 'مضمونة 100%', 'كليرد. مش بتنافس الوسيط أبداً'],
+          ['مصلحة الضرائب', '2.5% تصرفات + 5% ضريبة خدمات وساطة', '262.5 – 270 ألف', 'توريد تلقائي بشهادة تحقق فورية'],
           ['الشهر العقاري', 'رسوم القانون 9/2022 + دمغة المحامين', 'حتى حوالي 28,900 ج.م (تقديري)', 'تُحصّل رسمياً عند التسجيل'],
           ['منصة كليرد.', 'رسوم تسوية 0.25% (بيدفعها الوسيط؛ 0.125% لكل طرف في العمليات المباشرة)', '25,000 ج.م', 'بالإضافة لمشاركة عائد الضمان البنكي'],
         ],
@@ -704,34 +704,34 @@
     function renderOverview(T) {
       const X = T.ovx;
       return `
-        <!-- Original Asymmetric Light Hero + Deep Navy Escrow Ledger Card -->
-        <section class="relative overflow-hidden bg-[#E9EFF6] border-b border-slate-200/90" style="background-image: radial-gradient(720px 340px at 15% 0%, rgba(16,185,129,0.08), transparent 70%), radial-gradient(640px 320px at 90% 15%, rgba(15,35,71,0.06), transparent 70%);">
+        <!-- Original Asymmetric Deep Blue Hero + Frosted Escrow Blueprint Card -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-[#0B1B3A] via-[#0F2347] to-[#132E5E] text-white border-b border-white/10">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div class="lg:col-span-7 space-y-6">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                   <span>${T.ovPill}</span>
                 </div>
-                <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F2347]">${T.ovH1}</h1>
-                <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">${T.ovSub}</p>
+                <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-[-0.03em] leading-[1.12] text-white">${T.ovH1}</h1>
+                <p class="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">${T.ovSub}</p>
                 <div class="flex flex-wrap items-center gap-3 pt-2">
-                  <button onclick="goVideo()" class="px-6 py-3.5 rounded-full bg-[#0F2347] hover:bg-[#193566] text-white text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-md transition-colors">
-                    <i data-lucide="play-circle" class="w-4 h-4 text-emerald-400"></i>
+                  <button onclick="goVideo()" class="px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-lg transition-colors">
+                    <i data-lucide="play-circle" class="w-4 h-4"></i>
                     <span>${T.ovBtn1}</span>
                   </button>
-                  <button onclick="setTab('onboarding')" class="px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#0F2347] border border-slate-300 text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors">
-                    <i data-lucide="user-check" class="w-4 h-4 text-emerald-600"></i>
+                  <button onclick="setTab('onboarding')" class="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/18 text-white border border-white/20 text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors">
+                    <i data-lucide="user-check" class="w-4 h-4 text-emerald-300"></i>
                     <span>${T.ovBtn2}</span>
                   </button>
                 </div>
               </div>
 
-              <!-- Signature Deep Navy Escrow Blueprint Card -->
+              <!-- Signature Frosted Navy Escrow Blueprint Card -->
               <div class="lg:col-span-5">
-                <div class="rounded-[28px] bg-[#0F2347] text-white p-6 sm:p-7 shadow-2xl border border-slate-800 space-y-5">
+                <div class="rounded-[28px] bg-white/[0.06] backdrop-blur-md text-white p-6 sm:p-7 shadow-2xl border border-white/15 space-y-5">
                   <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                    <div class="text-xl font-extrabold tracking-[-0.04em]" dir="ltr">cleard<span class="text-emerald-400">.</span></div>
+                    <div class="text-xl font-extrabold tracking-[-0.04em]">${T.brandHtml}</div>
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                       <span>${state.lang === 'ar' ? 'حساب ضمان بنكي مرخص' : 'Licensed Bank Escrow'}</span>
@@ -773,18 +773,18 @@
           </div>
         </section>
 
-        <!-- Asymmetric 2+3 Bento Grid: Built for Every Party -->
-        <section class="bg-[#F5F8FB] border-b border-slate-200/90">
+        <!-- Asymmetric 2+3 Bento Grid on Deep Blue Banner (Calm on Eyes) -->
+        <section class="bg-[#0F2347] text-white border-b border-white/10">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-10">
-            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#0F2347]">${T.ovWhoTitle}</h2>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white">${T.ovWhoTitle}</h2>
             <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
               ${T.ovWho.map(([ic, title, desc], i) => `
-                <div class="${i < 2 ? 'md:col-span-3 bg-[#F8FAFC]' : 'md:col-span-2 bg-white'} rounded-[26px] border border-slate-200/90 p-7 space-y-4 shadow-2xs">
-                  <div class="w-12 h-12 rounded-2xl ${i < 2 ? 'bg-[#0F2347] text-emerald-400' : 'bg-emerald-50 text-emerald-600 border border-emerald-200'} flex items-center justify-center">
+                <div class="${i < 2 ? 'md:col-span-3 bg-white/[0.08]' : 'md:col-span-2 bg-white/[0.05]'} rounded-[26px] border border-white/12 p-7 space-y-4">
+                  <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center justify-center">
                     <i data-lucide="${ic}" class="w-6 h-6"></i>
                   </div>
-                  <div class="text-xl sm:text-2xl font-extrabold text-[#0F2347]">${title}</div>
-                  <p class="text-base text-slate-600 leading-relaxed">${desc}</p>
+                  <div class="text-xl sm:text-2xl font-extrabold text-white">${title}</div>
+                  <p class="text-base text-slate-200 leading-relaxed">${desc}</p>
                 </div>`).join('')}
             </div>
           </div>
@@ -896,11 +896,11 @@
           </div>
         </section>
 
-        <section class="bg-[#EEF2F7] border-b border-slate-200/90">
+        <section class="bg-[#10254B] text-white border-b border-white/10">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-8">
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#0F2347]">${X.stdTitle}</h2>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-white">${X.stdTitle}</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              ${X.std.map(([ic, t, d]) => `<div class="rounded-[24px] bg-white border border-slate-200 p-6 space-y-3 shadow-2xs"><div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center"><i data-lucide="${ic}" class="w-5 h-5 text-emerald-600"></i></div><div class="text-lg font-extrabold text-[#0F2347]">${t}</div><p class="text-sm text-slate-600 leading-relaxed">${d}</p></div>`).join('')}
+              ${X.std.map(([ic, t, d]) => `<div class="rounded-[24px] bg-white/[0.06] border border-white/12 p-6 space-y-3"><div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center"><i data-lucide="${ic}" class="w-5 h-5 text-emerald-300"></i></div><div class="text-lg font-extrabold text-white">${t}</div><p class="text-sm text-slate-200 leading-relaxed">${d}</p></div>`).join('')}
             </div>
           </div>
         </section>
@@ -1286,7 +1286,7 @@
             </svg>
           </div>
           <div class="mg-in space-y-1" style="animation-delay:0.15s">
-            <div class="text-3xl sm:text-4xl font-extrabold tracking-[-0.04em] text-[#0F2347]" dir="ltr">cleard<span class="text-emerald-500">.</span></div>
+            <div class="text-3xl sm:text-4xl font-extrabold tracking-[-0.04em] text-[#0F2347]">${T.brandHtml}</div>
             <div class="text-sm sm:text-base font-bold text-slate-600">${M.s5Sub}</div>
           </div>
           <div class="mg-in flex flex-wrap items-center justify-center gap-2 pt-1" style="animation-delay:0.3s">
@@ -1425,7 +1425,7 @@
                 <!-- Top scene indicator -->
                 <div class="relative z-10 px-4 pt-4 sm:px-6 sm:pt-5 flex items-center justify-between gap-2">
                   <div id="vidBadge" class="px-3.5 py-1.5 rounded-full bg-white/95 border border-slate-200 text-[#0F2347] text-xs sm:text-sm font-extrabold shadow-xs"></div>
-                  <div class="text-xs font-extrabold tracking-[-0.04em] text-[#0F2347]" dir="ltr">cleard<span class="text-emerald-500">.</span></div>
+                  <div class="text-xs font-extrabold tracking-[-0.04em] text-[#0F2347]">${T.brandHtml}</div>
                 </div>
                 <!-- Motion graphics stage -->
                 <div id="mgStage" class="relative z-10 flex-1 flex items-center justify-center py-4"></div>
@@ -1463,9 +1463,9 @@
 
       const navHtml = T.tabs.map(([id, lbl, ic]) => `
         <button onclick="setTab('${id}')" class="px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
-          state.tab === id ? 'bg-white text-[#0F2347] shadow-xs' : 'text-slate-600 hover:text-[#0F2347]'
+          state.tab === id ? 'bg-white text-[#0F2347] shadow-xs' : 'text-slate-200 hover:text-white hover:bg-white/10'
         }">
-          <i data-lucide="${ic}" class="w-3.5 h-3.5 ${state.tab === id ? 'text-emerald-600' : 'text-slate-400'}"></i>
+          <i data-lucide="${ic}" class="w-3.5 h-3.5 ${state.tab === id ? 'text-emerald-600' : 'text-emerald-300'}"></i>
           <span>${lbl}</span>
         </button>`).join('');
       document.getElementById('mainNav').innerHTML = navHtml;
