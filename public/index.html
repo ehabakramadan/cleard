@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cleard. — Egypt's First Bank-Protected Resale Clearing Platform</title>
+  <title>كليرد. — أول منصة مصرية بتأمّن بيع وشرا الريسيل في البنك</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
@@ -132,11 +132,12 @@
         ],
         ovWhoTitle: 'Built for Every Party in the Transaction',
         ovWho: [
-          ['shopping-bag', 'Buyer', 'Money stays locked in the bank until the unit is officially in your name.'],
+          ['shopping-bag', 'Buyer', 'Funds stay locked in the bank until the unit is officially in your name.'],
           ['wallet', 'Seller', 'Guaranteed bank wire + instant tax clearance QR.'],
           ['briefcase', 'Broker', 'We never compete with brokers — your commission is locked and paid automatically.'],
           ['building-2', 'Developer', 'Verified, up-to-date ownership records + automatic collection of transfer fees.'],
-          ['landmark', 'State & Banks', 'Automatic disposal tax + broker commission tax with full Central Bank traceability.'],
+          ['landmark', 'Escrow Bank', 'Ring-fenced escrow accounts operating under Central Bank of Egypt traceability.'],
+          ['receipt', 'Egyptian Tax Authority', 'Automatic Real Estate Disposal Tax + broker commission withholding tax remittance.'],
         ],
         ovStagesTitle: 'Every Stage of the Resale, Step by Step',
         ovStagesSub: 'Who acts, where the money sits, and what document you get at each of the 7 stages.',
@@ -154,7 +155,7 @@
           ],
           nodes: { buyer: 'Buyer', seller: 'Seller', broker: 'Broker', dev: 'Developer', bank: 'Escrow Bank', state: 'Tax Authority' },
           M: {
-            s1Tag: 'Unit Verification', s1Unit: 'Veranda Sahl Hasheesh · GA01-001', s1Checking: 'Verifying…', s1Verified: 'Verified ✓', s1Ok: 'Confirmed ✓',
+            s1Tag: 'Unit Verification', s1Unit: 'Palm Hills New Cairo · B14-204', s1Checking: 'Verifying…', s1Verified: 'Verified ✓', s1Ok: 'Confirmed ✓',
             s1Checks: [
               ['Developer Registry', 'Ownership & Title Check'],
               ['Seller KYC', 'National ID & Contract Match'],
@@ -163,7 +164,7 @@
             s2Wire: 'Escrow Deposit', s2WireSub: 'Direct bank transfer into ring-fenced account',
             s2Vault: 'Licensed Egyptian Bank', s2Locked: 'Locked & Protected',
             s3Assign: 'Official Assignment', s3AssignSub: 'Unit title transferred directly into Buyer name',
-            s3Tax: 'Automatic Tax Clearance', s3Tax1: '2.5% Disposal Tax', s3Tax2: '5% Broker Service Tax', s3Qr: 'QR Issued ✓',
+            s3Tax: 'Automatic Tax Clearance', s3Tax1: '2.5% Disposal Tax', s3Tax2: '5% Withholding Tax (of broker commission)', s3Qr: 'QR Issued ✓',
             s4Unlocked: 'Funds Released Simultaneously',
             s4SellerSub: 'Direct IBAN bank wire · Zero cheques',
             s4BrokerSub: 'Protected commission · Paid automatically',
@@ -174,7 +175,7 @@
           L: { cur: 'EGP' },
         },
         ovx: {
-          stats: [['0.25%', 'Clearing fee, paid by the broker (split buyer/seller on direct deals)'], ['7', 'Clear steps from verification to payout'], ['2.5% + 5%', 'Taxes paid automatically at closing'], ['4', 'Parties verified: buyer, seller, broker, developer']],
+          stats: [['0.25%', 'Clearing fee (paid by broker, or split buyer & seller on direct deals)'], ['7', 'Clear steps from verification to payout'], ['2.5%', 'Real Estate Disposal Tax remitted automatically to the Egyptian Tax Authority'], ['6', 'Parties coordinated: buyer, seller, broker, developer, bank, state']],
           sidesTitle: 'Whichever side you are on, you are protected',
           sellerTag: 'Seller / Unit owner', sellerTitle: 'Sell your unit and get paid safely',
           sellerPts: ['The buyer\'s money is locked in the bank before you hand over anything', 'Your tax clearance QR is issued for you', 'Payout goes straight to your IBAN, no cheques'],
@@ -182,19 +183,19 @@
           buyerTag: 'Buyer', buyerTitle: 'Buy knowing the unit is clean',
           buyerPts: ['Ownership is checked with the Developer', 'Your money stays in the bank until the unit is in your name', 'Automatic refund if the transfer fails'],
           buyerBtn: 'Register as a buyer',
-          cmpTitle: 'How is this different from a normal resale?',
-          cmpHead: ['', 'Normal resale', 'With cleard.'],
+          cmpTitle: 'Unprotected closing vs. cleard. bank clearing',
+          cmpHead: ['', 'Unprotected closing', 'With cleard.'],
           cmpRows: [['Where the money sits', 'Cash or cheques between people', 'Segregated licensed bank escrow'], ['Ownership check', 'Trust the seller\'s papers', 'Verified with the Developer'], ['Broker commission', 'Negotiated at the table, often disputed', 'Locked in the mandate, paid automatically'], ['Taxes', 'Often unpaid or paid later', '2.5% and 5% paid at closing with QR proof'], ['If the transfer fails', 'Chasing the seller', 'Buyer refunded automatically'], ['Payout', 'Days of back and forth', 'One moment, all parties at once']],
           exTitle: 'A real example: a EGP 10,000,000 resale',
           exSub: 'Illustrative numbers at the platform rates: 2.5% seller broker, 1.5% buyer broker, 2.5% disposal tax, 5% broker withholding tax. The 0.25% clearing fee is paid by the two brokers out of their commission (half each), so the buyer and seller pay no platform fee. Developer Assignment and Registry fees are extra and depend on the unit.',
-          exRows: [['Buyer pays into escrow', 'EGP 10,150,000', 'Price + 1.5% buyer broker. No platform fee'], ['Seller receives', 'EGP 9,500,000', 'After 2.5% broker and 2.5% tax. No platform fee'], ['Seller\'s broker receives', 'EGP 225,000', '2.5% less 5% tax less half the 0.25% fee'], ['Buyer\'s broker receives', 'EGP 130,000', '1.5% less 5% tax less half the 0.25% fee'], ['Tax Authority receives', 'EGP 270,000', '2.5% disposal tax + 5% broker tax'], ['cleard. clearing fee', 'EGP 25,000', '0.25% of the price, paid by the brokers']],
+          exRows: [['Buyer pays into escrow', 'EGP 10,150,000', 'Price + 1.5% buyer broker. No platform fee'], ['Seller receives', 'EGP 9,500,000', 'After 2.5% broker and 2.5% tax. No platform fee'], ['Seller\'s broker receives', 'EGP 225,000', '2.5% less 5% tax less half the 0.25% fee'], ['Buyer\'s broker receives', 'EGP 130,000', '1.5% less 5% tax less half the 0.25% fee'], ['Tax Authority receives', 'EGP 270,000', '2.5% Real Estate Disposal Tax + 5% of broker commission'], ['cleard. clearing fee', 'EGP 25,000', '0.25% of the price, paid by the brokers']],
           stdTitle: 'The cleard. standard',
           std: [['scale', 'Neutral', 'We never list, sell, or compete with brokers.'], ['landmark', 'Bank-held', 'Money sits only in a licensed partner bank.'], ['receipt', 'Tax-cleared', 'Taxes are paid before anyone is paid.'], ['zap', 'All at once', 'Every party is paid in the same moment.']],
           calcTitle: 'Know your numbers in one minute', calcLabel: 'Resale price (EGP)',
           calcSeller: 'Seller receives', calcBuyer: 'Buyer deposits', calcTax: 'Taxes paid for you',
           calcNote: 'With brokers: 2.5% seller broker and 1.5% buyer broker, and the broker pays the 0.25% fee. Direct deal: the fee is split buyer/seller. Excludes Developer Assignment and Registry fees.',
           calcMode: 'Is a broker involved?', calcWith: 'Yes, with broker(s)', calcWithout: 'No, direct deal',
-          appTitle: 'The whole resale market in your pocket',
+          appTitle: 'Track every pound and document from your phone',
           appSub: 'Follow your operation, documents and payout from your phone. The mobile apps are coming soon.',
           appSoon: 'Coming soon', appStore: 'App Store', play: 'Google Play',
           ctaTitle: 'Worried your resale is risky?', ctaSub: 'Register, verify your unit, and close with the bank holding the money.', ctaBtn: 'Start now',
@@ -227,7 +228,7 @@
           buyer: [['Full Name', 'Ahmed Hassan'], ['National ID / Passport', '14-digit National ID'], ['Mobile Number', '+20 100 000 0000'], ['Bank IBAN (Refunds)', 'EG89 0010 ...']],
           seller: [['Owner Full Name', 'Mohamed Ali'], ['National ID', '14-digit National ID'], ['Mobile Number', '+20 100 000 0000'], ['Receiving Bank IBAN', 'EG89 0010 ...']],
           broker: [['Broker / Agency Name', 'Prime Realty Egypt'], ['Tax Card & Brokerage Reg. No.', 'Tax / License #'], ['Mobile Number', '+20 100 000 0000'], ['Commission Bank IBAN', 'EG89 0010 ...']],
-          developer: [['Developer Company Name', 'Selena Development'], ['Commercial Register No.', 'CR #'], ['Authorized Signatory', 'Full Name'], ['Transfer Fee IBAN', 'EG89 0010 ...']],
+          developer: [['Developer Company Name', 'Palm Hills Developments'], ['Commercial Register No.', 'CR #'], ['Authorized Signatory', 'Full Name'], ['Transfer Fee IBAN', 'EG89 0010 ...']],
         },
         obRegBtn: 'Complete Verified Registration',
         obRegOk: (role, code) => `Verified ${role} account active · KYC ID: ${code}`,
@@ -304,9 +305,9 @@
           'Release Conditions: Bank releases funds simultaneously ONLY after (a) Developer confirms official Developer Assignment (contract transfer) to Buyer, and (b) ETA 2.5% Disposal Tax & 5% Broker Withholding Tax are remitted with QR clearance.',
           'Default & Refund Protection: If Developer transfer fails or Seller defaults past the agreed closing deadline (14–21 days), Bank refunds Buyer 100% of escrowed purchase price automatically under contract terms.',
         ],
-        unitPill: 'Veranda Sahl Hasheesh · Unit GA01-001',
+        unitPill: 'Palm Hills New Cairo · Unit B14-204',
         unitTitle: '2-Bedroom Garden Residence — Resale',
-        unitMeta: 'Court G · Bldg GA01 · 125 m² BUA + 56 m² Garden · Selena Development',
+        unitMeta: 'Court G · Bldg GA01 · 125 m² BUA + 56 m² Garden · Palm Hills Developments',
         priceLabel: 'Resale Price (EGP)',
         commLabel: 'Broker Commission',
         tanazulLabel: 'Developer Assignment Fee (EGP)',
@@ -374,7 +375,8 @@
           ['wallet', 'البائع', 'تحويل بنكي مضمون + شهادة مخالصة ضريبية فورية.'],
           ['briefcase', 'الوسيط العقاري', 'مش بننافس الوسطاء — عمولتك محفوظة في البنك وبتتحوّل على حسابك أوتوماتيك.'],
           ['building-2', 'المطور العقاري', 'سجلات ملكية متوثّقة ومحدّثة + تحصيل أوتوماتيك لرسوم التنازل.'],
-          ['landmark', 'الدولة والبنوك', 'سداد أوتوماتيك لضريبة التصرفات العقارية وضريبة خدمات الوساطة تحت رقابة البنك المركزي.'],
+          ['landmark', 'بنك الضمان', 'حسابات ضمان مستقلة ومحمية تحت رقابة البنك المركزي المصري.'],
+          ['receipt', 'مصلحة الضرائب المصرية', 'سداد أوتوماتيك لضريبة التصرفات العقارية وضريبة خصم عمولة الوسيط.'],
         ],
         ovStagesTitle: 'كل مرحلة في عملية الريسيل خطوة بخطوة',
         ovStagesSub: 'مين بيعمل إيه، الفلوس فين، وإيه الورق اللي بتستلمه في كل خطوة من الـ 7 خطوات.',
@@ -392,7 +394,7 @@
           ],
           nodes: { buyer: 'المشتري', seller: 'البائع', broker: 'الوسيط', dev: 'المطور', bank: 'بنك الضمان', state: 'مصلحة الضرائب' },
           M: {
-            s1Tag: 'توثيق الوحدة', s1Unit: 'فيراندا سهل حشيش · وحدة ١٠١', s1Checking: 'جاري التحقق…', s1Verified: 'موثّقة ✓', s1Ok: 'تم التأكيد ✓',
+            s1Tag: 'توثيق الوحدة', s1Unit: 'بالم هيلز التجمع الخامس · وحدة ٢٠٤', s1Checking: 'جاري التحقق…', s1Verified: 'موثّقة ✓', s1Ok: 'تم التأكيد ✓',
             s1Checks: [
               ['سجل المطور', 'تأكيد الملكية والعقد الأصلي'],
               ['توثيق هوية البائع', 'مطابقة البطاقة الشخصية والعقد'],
@@ -401,7 +403,7 @@
             s2Wire: 'إيداع بالضمان', s2WireSub: 'تحويل بنكي مباشر لحساب محمي ومستقل',
             s2Vault: 'بنك مصري مرخص', s2Locked: 'محجوزة ومحمية بالكامل',
             s3Assign: 'التنازل الرسمي', s3AssignSub: 'نقل ملكية الوحدة مباشرة باسم المشتري',
-            s3Tax: 'مخالصة ضريبية تلقائية', s3Tax1: '2.5% ضريبة التصرفات العقارية', s3Tax2: '5% ضريبة خدمات الوساطة', s3Qr: 'شهادة تحقق ✓',
+            s3Tax: 'مخالصة ضريبية تلقائية', s3Tax1: '2.5% ضريبة التصرفات العقارية', s3Tax2: '5% من عمولة الوسيط (ضريبة خصم)', s3Qr: 'شهادة تحقق ✓',
             s4Unlocked: 'كل واحد بياخد حقه في نفس اللحظة',
             s4SellerSub: 'تحويل بنكي مباشر لحسابك · بدون شيكات',
             s4BrokerSub: 'عمولتك محفوظة وبتتحوّل على حسابك أوتوماتيك',
@@ -412,7 +414,7 @@
           L: { cur: 'ج.م' },
         },
         ovx: {
-          stats: [['0.25%', 'رسوم تسوية بيدفعها الوسيط (والنص بالنص لو البيعة مباشرة)'], ['7', 'خطوات واضحة من التوثيق للصرف'], ['2.5% + 5%', 'ضرائب بتتدفع أوتوماتيك وقت التقفيل'], ['4', 'أطراف موثّقة: مشتري، بائع، وسيط، مطور']],
+          stats: [['0.25%', 'رسوم التسوية (بيدفعها الوسيط، أو النص بالنص لو البيعة مباشرة)'], ['7', 'خطوات واضحة من التوثيق لحد الصرف'], ['2.5%', 'ضريبة التصرفات العقارية بتتدفع أوتوماتيك لمصلحة الضرائب المصرية'], ['6', 'أطراف على نظام واحد: مشتري، بائع، وسيط، مطور، بنك، ضرائب']],
           sidesTitle: 'مهما كان مكانك في العملية، حقك محمي',
           sellerTag: 'البائع / مالك الوحدة', sellerTitle: 'بيع وحدتك واستلم فلوسك بأمان',
           sellerPts: ['فلوس المشتري بتتحجز في البنك قبل ما تسلّم أي حاجة', 'مخالصة الضرائب بكود تحقق بتتصدرلك جاهزة', 'المبلغ بيوصل لحسابك مباشرة من غير شيكات'],
@@ -420,20 +422,20 @@
           buyerTag: 'المشتري', buyerTitle: 'اشتري وأنت متأكد إن الوحدة سليمة وموثّقة',
           buyerPts: ['ملكية الوحدة بتتأكد من المطور نفسه', 'فلوسك في البنك لحد ما الوحدة تتنقل باسمك', 'فلوسك بترجعلك تلقائي لو التنازل متمّش'],
           buyerBtn: 'سجّل كمشتري',
-          cmpTitle: 'إيه الفرق بينها وبين الريسيل العادي؟',
-          cmpHead: ['', 'الريسيل العادي', 'مع كليرد.'],
+          cmpTitle: 'الفرق بين التقفيل العادي والتقفيل عبر كليرد.',
+          cmpHead: ['', 'التقفيل العادي (كاش / شيكات)', 'التقفيل مع كليرد.'],
           cmpRows: [['الفلوس فين', 'كاش أو شيكات بين الناس', 'حساب ضمان منفصل في بنك مرخص'], ['التأكد من الملكية', 'تثق في أوراق البائع', 'متحقق منها مع المطور'], ['عمولة الوسيط', 'بتتفاوض على الترابيزة وبتحصل خلافات', 'مثبتة في العقد وبتتدفع تلقائياً'], ['الضرائب', 'غالباً بتتأجل أو بتضيع', 'بتتدفع أوتوماتيك وقت التقفيل بشهادة تحقق'], ['لو التنازل متمّش', 'تلف ورا البائع', 'المشتري فلوسه بترجعله تلقائياً'], ['الصرف', 'أيام من الكلام والمتابعة', 'في نفس اللحظة كل واحد بياخد حقه']],
           exTitle: 'مثال حقيقي: عملية ريسيل بـ 10,000,000 جنيه',
-          exSub: 'أرقام توضيحية بنسب المنصة: وسيط البائع 2.5%، وسيط المشتري 1.5%، ضريبة التصرفات 2.5%، ضريبة خدمات الوساطة 5%. رسوم التسوية 0.25% بيدفعها الوسيطان من عمولتهم (نص لكل واحد)، فالمشتري والبائع مبيدفعوش أي رسوم للمنصة. رسوم التنازل والشهر العقاري إضافية وبتختلف حسب الوحدة.',
-          exRows: [['المشتري بيودّع في الضمان', '10,150,000 ج.م', 'الثمن + 1.5% عمولة وسيطه. من غير رسوم منصة'], ['البائع بيستلم', '9,500,000 ج.م', 'بعد 2.5% عمولة وضريبة 2.5%. من غير رسوم منصة'], ['وسيط البائع بيستلم', '225,000 ج.م', '2.5% بعد ضريبة 5% وبعد نص رسوم كليرد.'], ['وسيط المشتري بيستلم', '130,000 ج.م', '1.5% بعد ضريبة 5% وبعد نص رسوم كليرد.'], ['مصلحة الضرائب بتستلم', '270,000 ج.م', '2.5% تصرفات + 5% ضريبة وساطة'], ['رسوم تسوية كليرد.', '25,000 ج.م', '0.25% من الثمن، بيدفعها الوسطاء']],
+          exSub: 'أرقام توضيحية بنسب المنصة: وسيط البائع 2.5%، وسيط المشتري 1.5%، ضريبة التصرفات العقارية 2.5%، وضريبة خصم 5% من عمولة الوسيط (مش من سعر الوحدة). رسوم التسوية 0.25% بيدفعها الوسيطان من عمولتهم (نص لكل واحد)، فالمشتري والبائع مبيدفعوش أي رسوم للمنصة. رسوم التنازل والشهر العقاري إضافية وبتختلف حسب الوحدة.',
+          exRows: [['المشتري بيودّع في الضمان', '10,150,000 ج.م', 'الثمن + 1.5% عمولة وسيطه. من غير رسوم منصة'], ['البائع بيستلم', '9,500,000 ج.م', 'بعد 2.5% عمولة وضريبة 2.5%. من غير رسوم منصة'], ['وسيط البائع بيستلم', '225,000 ج.م', '2.5% بعد خصم 5% من العمولة ونص رسوم كليرد.'], ['وسيط المشتري بيستلم', '130,000 ج.م', '1.5% بعد خصم 5% من العمولة ونص رسوم كليرد.'], ['مصلحة الضرائب بتستلم', '270,000 ج.م', '2.5% تصرفات عقارية + 5% من عمولة الوسيط'], ['رسوم تسوية كليرد.', '25,000 ج.م', '0.25% من الثمن، بيدفعها الوسطاء']],
           stdTitle: 'معيار كليرد.',
           std: [['scale', 'محايدة', 'مبنعرضش ولا بنبيع ولا بننافس الوسطاء.'], ['landmark', 'في البنك', 'الفلوس بتفضل في بنك شريك مرخص بس.'], ['receipt', 'ضرائب مخلّصة', 'الضرائب بتتدفع قبل ما حد يستلم.'], ['zap', 'مرة واحدة', 'كل الأطراف بتستلم في نفس اللحظة.']],
           calcTitle: 'اعرف أرقامك في دقيقة', calcLabel: 'سعر البيع (ج.م)',
           calcSeller: 'البائع بيستلم', calcBuyer: 'المشتري بيودّع', calcTax: 'ضرائب بتتدفع عنك',
           calcNote: 'مع وسيط: عمولة 2.5% للبائع و1.5% للمشتري، والوسيط بيدفع رسوم 0.25%. عملية مباشرة: الرسوم مناصفة بين المشتري والبائع. بدون رسوم التنازل والشهر العقاري.',
           calcMode: 'هل فيه وسيط؟', calcWith: 'أيوه، فيه وسيط', calcWithout: 'لأ، عملية مباشرة',
-          appTitle: 'سوق الريسيل كله في جيبك',
-          appSub: 'تابع عمليتك ومستنداتك واستلام فلوسك من موبايلك. تطبيقات الموبايل قريباً.',
+          appTitle: 'تابع فلوسك وورقك لحظة بلحظة من موبايلك',
+          appSub: 'شوف حجز الفلوس في البنك والموافقات والتحويل الفوري أول بأول. تطبيقات الموبايل قريباً.',
           appSoon: 'قريباً', appStore: 'أب ستور', play: 'جوجل بلاي',
           ctaTitle: 'قلقان إن الريسيل فيه مخاطرة؟', ctaSub: 'سجّل، وثّق وحدتك، وقفّل العملية والبنك حاجز الفلوس.', ctaBtn: 'ابدأ دلوقتي',
           fAbout: 'أول منصة في مصر بتأمّن وتقفّل بيع وشرا الريسيل في البنك.',
@@ -443,13 +445,13 @@
           fParty: [['seller', 'البائعين'], ['buyer', 'المشترين'], ['broker', 'الوسطاء'], ['developer', 'المطورين']],
         },
         ovStages: [
-          ['shield-check', '1', 'توثيق الوحدة', 'المطور', 'بنطابق بطاقة المالك مع العقد عند المطور، ونتأكد من الملكية وإن مفيش أقساط متأخرة.', 'لسه مفيش فلوس اتحركت', 'تصريح تحقق لعرض الوحدة'],
-          ['file-signature', '2', 'عقد الوسيط', 'الوسيط', 'بنثبّت عقد الوسيط المسجّل: 2.5% على البائع + 1.5% على المشتري (يعني 4% إجمالي، وسيط واحد أو اتنين).', 'العمولات اتثبتت', 'شهادة عقد الوسيط'],
-          ['wallet', '3', 'إيداع المشتري', 'المشتري ← البنك', 'المشتري بيحوّل الثمن + عمولته لحساب ضمان مستقل في بنك مرخص.', 'فلوس المشتري محجوزة في البنك', 'إيصال الإيداع البنكي'],
-          ['lock', '4', 'تثبيت العمولة', 'البائع ← البنك', 'البائع بيأكد حصة العمولة 2.5% من متحصلاته، فمحدش يقدر يتخطى الوسيط.', 'العمولة محجوزة من المتحصلات', 'عقد الضمان الموقّع'],
-          ['stamp', '5', 'التنازل الرسمي', 'المطور + الشهر العقاري', 'بيتم التنازل الرسمي وتسجيله بالشهر العقاري مع رسوم القانون 9/2022 ودمغة المحامين بحدودها القصوى.', 'رسوم التنازل والتسجيل اتدفعت', 'ملف النقل الرسمي'],
-          ['receipt', '6', 'مخالصة الضرائب', 'البنك ← الضرائب', 'البنك بيسدد ضريبة التصرفات 2.5% وضريبة خدمات الوساطة 5% لمصلحة الضرائب مباشرة.', 'الضرائب اتسددت تلقائياً', 'مخالصة ضريبية بكود تحقق'],
-          ['landmark', '7', 'الصرف الفوري', 'بنك الضمان', 'كل المستحقات بتتصرف في لحظة واحدة: صافي البائع، صافي كل وسيط بعد الضريبة، الرسوم، ورسوم كليرد 0.25%.', 'كل الأطراف استلمت مرة واحدة', 'ملف الإغلاق الرقمي'],
+          ['shield-check', '1', 'توثيق الوحدة', 'المطور', 'التأكد من ملكية البائع وخلو الوحدة من المتأخرات.', 'لسه مفيش فلوس اتحركت', 'تصريح تحقق للوحدة'],
+          ['file-signature', '2', 'تثبيت العمولة', 'الوسيط', 'تسجيل عمولة الوسيط رسمياً عشان حقه يبقى محفوظ.', 'العمولة اتثبتت في العقد', 'شهادة عقد الوساطة'],
+          ['wallet', '3', 'إيداع المشتري', 'المشتري ← البنك', 'المشتري بيودع الفلوس في حساب ضمان ببنك مرخص.', 'الفلوس محجوزة في البنك', 'إيصال الإيداع البنكي'],
+          ['lock', '4', 'تأكيد التقفيل', 'البائع ← البنك', 'توقيع اتفاقية الضمان وتحديد مستحقات كل طرف.', 'كل المبالغ محجوزة بأمان', 'عقد الضمان الرقمي'],
+          ['stamp', '5', 'التنازل الرسمي', 'المطور + الشهر العقاري', 'نقل ملكية الوحدة رسمياً باسم المشتري.', 'سداد رسوم التنازل والتسجيل', 'ملف نقل الملكية'],
+          ['receipt', '6', 'سداد الضرائب', 'البنك ← مصلحة الضرائب', 'سداد 2.5% تصرفات عقارية و5% من عمولة الوسيط أوتوماتيك.', 'الضرائب اتدفعت أوتوماتيك', 'شهادة مخالصة ضريبية'],
+          ['landmark', '7', 'الصرف الفوري', 'بنك الضمان', 'كل واحد بياخد حقه تحويل بنكي في نفس اللحظة.', 'كل الأطراف استلمت مع بعض', 'ملف التقفيل النهائي'],
         ],
         obTitle: 'تسجيل الأطراف وتوثيق الوحدات',
         obSub: 'أول خطوة للأمان: بنتأكد من هوية كل طرف وملكية الوحدة قبل ما أي جنيه يتحرك.',
@@ -464,7 +466,7 @@
           buyer: [['الاسم بالكامل', 'أحمد حسن'], ['الرقم القومي / جواز السفر', '14 رقم'], ['رقم الموبايل', '0100 000 0000'], ['حساب البنك ', 'رقم حسابك البنكي']],
           seller: [['اسم المالك بالكامل', 'محمد علي'], ['الرقم القومي', '14 رقم'], ['رقم الموبايل', '0100 000 0000'], ['حساب استلام الثمن ', 'رقم حسابك البنكي']],
           broker: [['اسم الوسيط / الشركة', 'برايم للعقارات'], ['البطاقة الضريبية وسجل الوساطة', 'رقم التسجيل'], ['رقم الموبايل', '0100 000 0000'], ['حساب استلام العمولة ', 'رقم حسابك البنكي']],
-          developer: [['اسم شركة التطوير', 'سيلينا للتطوير العقاري'], ['رقم السجل التجاري', 'السجل التجاري'], ['المفوض بالتوقيع', 'الاسم بالكامل'], ['حساب رسوم التنازل ', 'رقم حسابك البنكي']],
+          developer: [['اسم شركة التطوير', 'بالم هيلز للتطوير العقاري'], ['رقم السجل التجاري', 'السجل التجاري'], ['المفوض بالتوقيع', 'الاسم بالكامل'], ['حساب رسوم التنازل ', 'رقم حسابك البنكي']],
         },
         obRegBtn: 'سجّل ووثّق حسابك',
         obRegOk: (role, code) => `تم تفعيل حساب (${role}) الموثّق · كود التوثيق: ${code}`,
@@ -510,11 +512,11 @@
         ],
         roleCards: {
           developer: ['1. واجهة المطور', 'يوثق ملكية الوحدة وخلوها من المتأخرات ويعتمد التنازل الرسمي إلكترونياً.'],
-          broker: ['2. واجهة الوسيط المعتمد', 'عمولتك محجوزة بالضمان وتتحولك تلقائياً (بعد خصم 5% ضريبة خدمات وساطة).'],
+          broker: ['2. واجهة الوسيط المعتمد', 'عمولتك محجوزة بالضمان وتتحولك تلقائياً (بعد خصم 5% ضريبة من العمولة).'],
           buyer: ['3. واجهة المشتري', 'أموالك محجوزة بالبنك ومش بتتصرف إلا بعد نقل الوحدة باسمك رسمياً.'],
           seller: ['4. واجهة البائع', 'تحويل بنكي مضمون بعد ضريبة 2.5% والعمولة — بدون أي شيكات.'],
           registry: ['5. واجهة الشهر العقاري', 'استلام ملف نقل ملكية مكتمل وفق القانون 9/2022 مع سداد الرسوم والدمغة.'],
-          eta: ['6. واجهة مصلحة الضرائب', 'تحصيل 2.5% تصرفات + 5% ضريبة خدمات وساطة تلقائياً وإصدار مخالصة QR.'],
+          eta: ['6. واجهة مصلحة الضرائب', 'تحصيل 2.5% تصرفات عقارية + 5% من عمولة الوسيط تلقائياً وإصدار مخالصة QR.'],
           bank: ['7. واجهة بنك الضمان', 'إدارة حساب الضمان تحت رقابة المركزي وتنفيذ الصرف الفوري لجميع الأطراف.'],
         },
         showAll: 'عرض الكل',
@@ -530,19 +532,19 @@
         docNotesTitle: 'كل مبلغ بيتدفع عشان إيه',
         docNotes: [
           'ضريبة التصرفات 2.5%: بدفعها البائع لمصلحة الضرائب من قيمة البيع.',
-          'ضريبة خدمات الوساطة 5%: بتتخصم من عمولة كل وسيط وتتدفع لمصلحة الضرائب.',
+          'ضريبة 5% من عمولة الوسيط (مش من سعر الوحدة): بتتخصم من عمولة الوسيط بس وتتدفع لمصلحة الضرائب المصرية.',
           'رسوم التنازل: بيأخدها المطور عشان ينقل الوحدة باسم المشتري.',
           'الشهر العقاري ودمغة المحامين: رسوم التسجيل الرسمي ودمغة النقابة، والاتنين لهم حد أقصى، والمبالغ المعروضة تقديرية ولسه هتتراجع.',
           'رسوم التسوية 0.25%: رسوم كليرد. بيدفعها الوسيط لو موجود، ولو العملية مباشرة بتتقسم مناصفة بين المشتري والبائع.',
         ],
         docClauses: [
           'حجز الأموال في البنك: يودع المشتري ثمن الوحدة وحصته من العمولة في حساب الضمان البنكي المستقل (حساب الضمان البنكي)، ولا يحق للبائع أو الوسيط أو منصة كليرد. سحب أي مبلغ قبل إتمام التنازل.',
-          'شروط الصرف الفوري: يقوم البنك بصرف جميع المستحقات في لحظة واحدة فقط بعد (أ) اعتماد المطور للتنازل الرسمي باسم المشتري، و(ب) توريد ضريبة التصرفات 2.5% وضريبة خدمات الوساطة 5% وإصدار شهادة QR.',
+          'شروط الصرف الفوري: يقوم البنك بصرف جميع المستحقات في لحظة واحدة فقط بعد (أ) اعتماد المطور للتنازل الرسمي باسم المشتري، و(ب) توريد ضريبة التصرفات 2.5% وضريبة 5% من عمولة الوسيط وإصدار شهادة QR.',
           'حماية الاسترداد والإلغاء: في حال تعثر التنازل أو تراجع البائع بعد المدة المتفق عليها (14–21 يوماً)، يعيد البنك كامل أموال المشتري لحسابه تلقائياً وفق شروط العقد.',
         ],
-        unitPill: 'فيراندا سهل حشيش · وحدة ١٠١',
+        unitPill: 'بالم هيلز التجمع الخامس · وحدة ٢٠٤',
         unitTitle: 'شقة غرفتين بحديقة — إعادة بيع (ريسيل)',
-        unitMeta: 'عمارة ١ · دور أرضي · 125 م² + حديقة 56 م² · سيلينا للتطوير العقاري',
+        unitMeta: 'عمارة ١٤ · الدور الثاني · 125 م² + حديقة 56 م² · بالم هيلز للتطوير العقاري',
         priceLabel: 'سعر البيع (ج.م)',
         commLabel: 'عمولة الوسيط',
         tanazulLabel: 'رسوم التنازل للمطور (ج.م)',
@@ -550,8 +552,8 @@
         bankNote: 'بنك الضمان: <strong class="text-slate-800">بنك مصر / البنك التجاري الدولي</strong>',
         kpi: {
           vault: 'حساب الضمان', vaultAwait: 'في انتظار الإيداع', vaultLocked: 'الأموال محجوزة', vaultTaxed: 'تم سداد الضرائب', vaultDone: 'تمت التسوية',
-          broker: 'صافي الوسيط', brokerSub: 'بعد ضريبة 5%',
-          tax: 'إجمالي الضرائب', taxSub: '2.5% بيع + 5% وسيط',
+          broker: 'صافي الوسيط', brokerSub: 'بعد خصم 5% من العمولة',
+          tax: 'إجمالي الضرائب', taxSub: '2.5% تصرفات + 5% من العمولة',
           seller: 'صافي البائع', sellerSub: 'بعد الضريبة والعمولة',
         },
         chartTitle: 'التوزيع الكامل للأموال والرسوم (كل الأطراف)',
@@ -575,7 +577,7 @@
         fmRows: [
           ['البائع', 'صافي ثمن البيع', '9,500,000 ج.م', 'تحويل بنكي مضمون + مخالصة ضرائب بكود تحقق (من غير رسوم منصة لو فيه وسيط)'],
           ['الوسيط المعتمد', 'عمولة 2.5%–4% (2.5% بائع + 1.5% مشتري، بعد 5% ضريبة ورسوم 0.25%)', 'مضمونة 100%', 'كليرد. مش بتنافس الوسيط أبداً'],
-          ['مصلحة الضرائب', '2.5% تصرفات + 5% ضريبة خدمات وساطة', '262.5 – 270 ألف', 'توريد تلقائي بشهادة تحقق فورية'],
+          ['مصلحة الضرائب', '2.5% تصرفات عقارية + 5% من عمولة الوسيط', '262.5 – 270 ألف', 'توريد تلقائي بشهادة تحقق فورية'],
           ['الشهر العقاري', 'رسوم القانون 9/2022 + دمغة المحامين', 'حتى حوالي 28,900 ج.م (تقديري)', 'تُحصّل رسمياً عند التسجيل'],
           ['منصة كليرد.', 'رسوم تسوية 0.25% (بيدفعها الوسيط؛ 0.125% لكل طرف في العمليات المباشرة)', '25,000 ج.م', 'بالإضافة لمشاركة عائد الضمان البنكي'],
         ],
@@ -583,7 +585,7 @@
     };
 
     let state = {
-      lang: 'en',
+      lang: 'ar',
       tab: 'overview',
       regRole: 'buyer',
       regDone: false,
@@ -696,7 +698,7 @@
         { id: 3, role: 'buyer', actor: 'Buyer → Bank', title: 'Buyer Wires Funds to Escrow', desc: `Deposits ${fmt(p + cSide)} (${none ? 'price + half the cleard. fee' : 'price + 1.5% buyer commission'}).`, action: `Wire ${fmt(p + cSide)}`, log: () => `Buyer wired ${fmt(p + cSide)} into licensed bank escrow.` },
         { id: 4, role: 'seller', actor: 'Seller → Bank', title: 'Seller Locks Commission Share', desc: none ? `Earmarks half the cleard. fee (${fmt(khalesFee / 2)}) from sale proceeds.` : `Earmarks 2.5% (${fmt(sellerComm)}) from sale proceeds for ${dual ? 'Seller Broker' : 'Broker'}. The cleard. fee is deducted from the broker commission.`, action: 'Lock Commission', log: () => `Full ${fmt(cTotal)} broker commission secured.` },
         { id: 5, role: 'registry', actor: 'Developer + Registry', title: 'Official Transfer & Registry Filing', desc: `Developer Assignment (${fmt(state.devFee)}) + Registry & Bar stamp (${fmt(notaryFee)}).`, action: 'Approve Transfer', log: () => 'Developer Assignment done; Registry Ref #SA-88310 filed.' },
-        { id: 6, role: 'eta', actor: 'Bank → Tax Authority', title: 'Auto-Remit Taxes + QR Clearance', desc: `2.5% sale tax (${fmt(saleTax)}) + 5% broker tax (${fmt(brokerTax)}).`, action: `Remit ${fmt(totalTax)}`, log: () => `Remitted ${fmt(totalTax)} to ETA; QR Clearance #ETA-99214 issued.` },
+        { id: 6, role: 'eta', actor: 'Bank → Tax Authority', title: 'Auto-Remit Taxes + QR Clearance', desc: `2.5% sale tax (${fmt(saleTax)}) + 5% tax on broker commission (${fmt(brokerTax)}).`, action: `Remit ${fmt(totalTax)}`, log: () => `Remitted ${fmt(totalTax)} to ETA; QR Clearance #ETA-99214 issued.` },
         { id: 7, role: 'bank', actor: 'Escrow Bank', title: 'Instant Multi-Party Payout', desc: none ? `Seller Net ${fmt(sellerNet)}.` : dual ? `Seller ${fmt(sellerNet)} · Seller Broker ${fmt(sellerBrokerNet)} · Buyer Broker ${fmt(buyerBrokerNet)}.` : `Seller Net ${fmt(sellerNet)} · Broker Net ${fmt(brokerNet)}.`, action: 'Execute Payout', log: () => `SETTLED: Seller ${fmt(sellerNet)} · Broker ${fmt(brokerNet)} · ETA ${fmt(totalTax)}.` },
       ];
     }
@@ -777,9 +779,9 @@
         <section class="bg-[#0F2347] text-white border-b border-white/10">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-10">
             <h2 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white">${T.ovWhoTitle}</h2>
-            <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
-              ${T.ovWho.map(([ic, title, desc], i) => `
-                <div class="${i < 2 ? 'md:col-span-3 bg-white/[0.08]' : 'md:col-span-2 bg-white/[0.05]'} rounded-[26px] border border-white/12 p-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${T.ovWho.map(([ic, title, desc]) => `
+                <div class="bg-white/[0.06] rounded-[26px] border border-white/12 p-7 space-y-4">
                   <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center justify-center">
                     <i data-lucide="${ic}" class="w-6 h-6"></i>
                   </div>
@@ -1035,7 +1037,7 @@
               </div>
               <label class="block">
                 <span class="text-xs font-bold text-slate-700">${T.obUnitCode}</span>
-                <input type="text" value="Veranda Sahl Hasheesh · GA01-001" class="mt-1 w-full h-10 px-3 rounded-xl border border-slate-300 text-xs font-bold text-slate-900" />
+                <input type="text" value="Palm Hills New Cairo · B14-204" class="mt-1 w-full h-10 px-3 rounded-xl border border-slate-300 text-xs font-bold text-slate-900" />
               </label>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button type="button" onclick="simUpload('id')" class="p-4 rounded-xl border-2 border-dashed text-start cursor-pointer transition-colors ${
